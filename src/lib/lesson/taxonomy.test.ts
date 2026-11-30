@@ -1,7 +1,7 @@
 /** 知识图谱小学数学映射：知识点数量、单元映射有效、每点都有诊断题。 */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TAXONOMY_TOPICS, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
+import { TAXONOMY_TOPICS, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
 import { PEP_MATH, PEP_MATH_2012 } from "./curriculum.ts";
 
 function allUnitIds(): Set<string> {
@@ -88,5 +88,58 @@ describe("诊断回溯 traceBack", () => {
     // 注入的小图里不存在的先修 id 跳过。
     const dangling: TaxonomyTopic[] = [mini("A", ["丢了的点", "B"]), mini("B", [])];
     assert.deepEqual(traceBack("A", 3, dangling).map((t) => t.id), ["B"]);
+  });
+});
+
+describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
+  const mini = (id: string, prereqIds: string[], name = id): TaxonomyTopic => ({
+    id, name, grade: 3, semester: "上", chapter: "", domain: "", type: "",
+    description: "", mastery_criteria: ["掌握标准"], diagnostic_question: { question: `问 ${name}`, answer: `答 ${name}` },
+    standards: [], kaiqiao_unit: null, match_quality: "", match_note: "",
+    prerequisites: prereqIds.map((pid) => ({ id: pid, name: pid, strength: "hard" as const })),
+  });
+  const order = (topics: TaxonomyTopic[]) => topoSortTopics(topics).map((t) => t.id);
+
+  it("无先修边时返回原顺序", () => {
+    const tops = [mini("a", []), mini("b", []), mini("c", [])];
+    assert.deepEqual(order(tops), ["a", "b", "c"]);
+  });
+  it("先修点排在前面，且不破坏其余相对顺序", () => {
+    const tops = [mini("a", ["c"]), mini("b", []), mini("c", [])];
+    assert.deepEqual(order(tops), ["b", "c", "a"]);
+  });
+  it("环安全：环内节点按原顺序追加，不死循环", () => {
+    const tops = [mini("a", ["b"]), mini("b", ["a"]), mini("c", [])];
+    assert.deepEqual(order(tops), ["c", "a", "b"]);
+  });
+  it("指向集合外的先修点不影响本集合内的排序", () => {
+    const tops = [mini("a", ["外面的点"]), mini("b", [])];
+    assert.deepEqual(order(tops), ["a", "b"]);
+  });
+  it("真实单元：pep24-3a-8（分数的初步认识）的排序遵守先修边", () => {
+    const tops = topicsByUnit("pep24-3a-8");
+    assert.equal(tops.length, 5);
+    const sorted = topoSortTopics(tops);
+    assert.deepEqual(sorted.map((t) => t.name), ["认识二分之一", "认识几分之一", "认识几分之几", "简单的分数大小比较", "同分母分数的加减法"]);
+    for (const t of sorted) {
+      const pos = sorted.findIndex((x) => x.id === t.id);
+      for (const p of t.prerequisites.map((x) => x.id)) {
+        const pPos = sorted.findIndex((x) => x.id === p);
+        if (pPos >= 0) assert.ok(pPos < pos, `${t.name} 应排在先修点 ${p} 之后`);
+      }
+    }
+  });
+  it("母题选取：取排序后第一个有诊断题的点；没有诊断题时返回 undefined", () => {
+    const tops = topicsByUnit("pep24-3a-8");
+    assert.equal(modelTopic(tops)?.name, "认识二分之一");
+    const noDiag = [mini("a", [])];
+    noDiag[0].diagnostic_question = { question: "", answer: "" };
+    assert.equal(modelTopic(noDiag), undefined);
+    assert.equal(modelTopic([]), undefined);
+  });
+  it("答案分句：无分句返回单步，有分句按“；”“。”拆", () => {
+    assert.deepEqual(splitAnswerSteps("把整体平均分成了几份"), ["把整体平均分成了几份"]);
+    assert.deepEqual(splitAnswerSteps("先算 3×4＝12；再算 12＋5＝17。"), ["先算 3×4＝12", "再算 12＋5＝17"]);
+    assert.deepEqual(splitAnswerSteps(""), [""]);
   });
 });

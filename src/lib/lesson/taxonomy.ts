@@ -51,6 +51,46 @@ export function topicById(id: string): TaxonomyTopic | undefined {
   return TOPIC_BY_ID.get(id);
 }
 
+/**
+ * 按先修边拓扑排序：先修点排在前面。
+ * 无边时返回原顺序；环内节点按原顺序追加（环安全，不死循环）；
+ * 指向集合外的先修点不参与本集合内的排序。
+ */
+export function topoSortTopics(topics: TaxonomyTopic[]): TaxonomyTopic[] {
+  const ids = new Set(topics.map((t) => t.id));
+  const done = new Set<string>();
+  const out: TaxonomyTopic[] = [];
+  let progress = true;
+  while (out.length < topics.length && progress) {
+    progress = false;
+    for (const t of topics) {
+      if (done.has(t.id)) continue;
+      const pres = t.prerequisites.map((p) => p.id).filter((id) => ids.has(id));
+      if (pres.every((id) => done.has(id))) {
+        done.add(t.id);
+        out.push(t);
+        progress = true;
+      }
+    }
+  }
+  // 一整轮都没排上（环）：剩余节点按原顺序追加。
+  for (const t of topics) if (!done.has(t.id)) out.push(t);
+  return out;
+}
+
+/** 取本单元的母题：拓扑排序后第一个有诊断题的知识点；没有返回 undefined。 */
+export function modelTopic(topics: TaxonomyTopic[]): TaxonomyTopic | undefined {
+  return topoSortTopics(topics).find(
+    (t) => t.diagnostic_question.question.trim() && t.diagnostic_question.answer.trim(),
+  );
+}
+
+/** 把诊断题答案按自然分句拆成步骤（按“；”“。”断句）；没有分句时返回单步。 */
+export function splitAnswerSteps(answer: string): string[] {
+  const parts = answer.split(/[；。]/).map((s) => s.trim()).filter(Boolean);
+  return parts.length > 0 ? parts : [answer];
+}
+
 /** 取某知识点的先修 id 列表（按数据原顺序；soft/hard 不区分）。 */
 function prereqIds(topic: TaxonomyTopic): string[] {
   return topic.prerequisites.map((p) => p.id);

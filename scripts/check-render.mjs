@@ -63,6 +63,7 @@ try {
   for (const grade of [1,2,4,5,6]) {
     useMath.getState().setGrade(grade); useMath.getState().go('map');
     const html=render('按知识点练');
+    assert.ok(html.includes('计算专练'), '题库页应有计算专练入口');
     for (const chapter of chaptersOfGrade(grade)) assert.ok(html.includes(chapter.name), chapter.id);
     assert.equal((html.match(/class="unit-card"/g)??[]).length,chaptersOfGrade(grade).length);
   }
@@ -77,7 +78,7 @@ try {
   useMath.getState().setGrade(3); useMath.getState().go('class');
   const classHtml = render('互动课堂');
   for (const text of ['一年级', '六年级', '上册', '下册', '数学', '科学', '人教版（2024 新版）', '分数的初步认识', '导入学习资料', '课堂练习记录']) assert.ok(classHtml.includes(text), text);
-  const { LessonView } = await server.ssrLoadModule('/src/components/lesson/classroom.tsx');
+  const { LessonView, UnitHandout } = await server.ssrLoadModule('/src/components/lesson/classroom.tsx');
   const { DEMO_LIST, defaultParams } = await server.ssrLoadModule('/src/lib/lesson/demos.ts');
   const stages = await server.ssrLoadModule('/src/components/lesson/stages-math.tsx');
   const sci = await server.ssrLoadModule('/src/components/lesson/stages-science.tsx');
@@ -94,6 +95,17 @@ try {
     if (demo.subject === 'science') for (const text of ['实验目的', '所需器材', '实验步骤', '观察结果', '结果解释', '想一想']) assert.ok(html.includes(text), `${demo.id}: ${text}`);
     lessonCount++;
   }
+  // v0.20：单元讲义（逐点自测/讲义切换、母题精讲、练一练按钮）与计算专练渲染
+  const { topicsByUnit } = await server.ssrLoadModule('/src/lib/lesson/taxonomy.ts');
+  const fractionHtml = renderToString(createElement(LessonView, { demo: 'fraction', grade: 3, unitTitle: '分数的初步认识', unitId: 'pep24-3a-8', onBack() {} }));
+  for (const text of ['本单元知识点', '逐点自测', '单元讲义', '认识几分之一', '练一练 · 4 题']) assert.ok(fractionHtml.includes(text), `课堂页应含 ${text}`);
+  const handoutHtml = renderToString(createElement(UnitHandout, { topics: topicsByUnit('pep24-3a-8'), onPractice() {} }));
+  for (const text of ['母题精讲', '认识二分之一', '先学《认识二分之一》，再学《认识几分之一》。', '练一练 · 4 题']) assert.ok(handoutHtml.includes(text), `讲义应含 ${text}`);
+  // 无题单元：母题精讲隐藏，不报错
+  assert.ok(!renderToString(createElement(UnitHandout, { topics: [], onPractice() {} })).includes('母题精讲'));
+  const { CalcDrill } = await server.ssrLoadModule('/src/components/lesson/calc-drill.tsx');
+  const drillHtml = renderToString(createElement(CalcDrill, { grade: 3 }));
+  for (const text of ['开始专练', '三年级', '表内乘法']) assert.ok(drillHtml.includes(text), `计算专练应含 ${text}`);
   const stageOf = { 'add-sub': stages.AddSubStage, 'group-share': stages.GroupShareStage, fraction: stages.FractionStage, 'perimeter-area': stages.PerimeterAreaStage, angle: stages.AngleStage, law: stages.LawStage, 'decimal-mul': stages.DecimalMulStage, balance: stages.BalanceStage, circle: stages.CircleStage, cylinder: stages.CylinderStage, magnet: sci.MagnetStage, shadow: sci.ShadowStage, circuit: sci.CircuitStage, pendulum: sci.PendulumStage, water: more.WaterStage, shapes: more.ShapesStage, rmb: more.RmbStage, ruler: more.RulerStage, clock: more.ClockStage, parallel: more.ParallelStage, chance: more.ChanceStage, 'number-line': more.NumberLineStage, percent: more.PercentStage, pigeonhole: more.PigeonholeStage, scale: more.ScaleStage, 'make-ten': v10.MakeTenStage, 'bar-chart': v10.BarChartStage, 'poly-area': v10.PolyAreaStage, 'decimal-div': v12.DecimalDivStage, 'fraction-mul': v12.FractionMulStage, lever: lab.LeverStage, slope: lab.SlopeStage, sound: lab.SoundStage, earth: lab.EarthStage, friction: lab.FrictionStage, plant: lab.PlantStage , sticks: plus.SticksStage, abacus: plus.AbacusStage, 'column-add': plus.ColumnAddStage, 'column-mul': plus.ColumnMulStage, 'long-div': plus.LongDivStage, 'mixed-ops': plus.MixedOpsStage, 'bar-model': plus.BarModelStage, units: plus.UnitsStage, calendar: plus.CalendarStage, views: plus.ViewsStage, position: plus.PositionStage, transform: plus.TransformStage, triangle: plus.TriangleStage, decimal: plus.DecimalStage, tally: plus.TallyStage, 'line-chart': plus.LineChartStage, factors: plus.FactorsStage, cuboid: plus.CuboidStage, 'fraction-add': plus.FractionAddStage, 'fraction-div': plus.FractionDivStage, combos: plus.CombosStage, 'chicken-rabbit': plus.ChickenRabbitStage, 'tree-plant': plus.TreePlantStage, 'odd-one': plus.OddOneStage, venn: plus.VennStage, 'id-code': plus.IdCodeStage, 'square-numbers': plus.SquareNumbersStage, optimize: plus.OptimizeStage, pattern: plus.PatternStage, logic: plus.LogicStage };
   for (const demo of DEMO_LIST) assert.ok(stageOf[demo.id], `缺少演示画面：${demo.id}`);
   for (const demo of DEMO_LIST) {

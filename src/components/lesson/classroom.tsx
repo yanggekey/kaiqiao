@@ -4,7 +4,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } 
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
-import { topicsByUnit, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { modelTopic, splitAnswerSteps, topicsByUnit, topoSortTopics, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -169,6 +169,49 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
   </>;
 }
 
+/** 母题精讲：取本单元代表题（拓扑排序后第一个有诊断题的知识点），
+ *  步骤只取该题答案的自然分段；无分句时单步展示；无题时不渲染。 */
+function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
+  const topic = useMemo(() => modelTopic(topics), [topics]);
+  const [step, setStep] = useState(0);
+  const steps = useMemo(() => (topic ? splitAnswerSteps(topic.diagnostic_question.answer) : []), [topic]);
+  useEffect(() => { setStep(0); }, [topic?.id]);
+  if (!topic) return null;
+  const last = step >= steps.length - 1;
+  return <section className="diag-traceback" aria-label="母题精讲">
+    <h3>母题精讲 · {topic.name}</h3>
+    <p className="lesson-topic-diag">题目：{topic.diagnostic_question.question}</p>
+    <ol>{steps.slice(0, step + 1).map((s, i) => <li key={i}>第 {i + 1} 步：{s}</li>)}</ol>
+    {last && steps.length > 1 ? <p>答案：{topic.diagnostic_question.answer}</p> : null}
+    <div className="quiz-actions">
+      {last ? null : <button type="button" onClick={() => setStep((s) => s + 1)}>下一步</button>}
+      {step > 0 ? <button type="button" onClick={() => setStep(0)}>重新看</button> : null}
+    </div>
+  </section>;
+}
+
+/** 单元讲义：本单元知识点按先修边拓扑排序，每点一节；
+ *  串联文字只写先修边事实（“先学 XX，再学 YY”），顺序本身就是“串”。 */
+export function UnitHandout({ topics, onPractice }: { topics: TaxonomyTopic[]; onPractice: (t: TaxonomyTopic) => void }) {
+  const sorted = useMemo(() => topoSortTopics(topics), [topics]);
+  return <div className="lesson-handout" aria-label="单元讲义">
+    <ModelProblem topics={sorted} />
+    <ol>{sorted.map((t, i) => {
+      const prev = i > 0 ? sorted[i - 1] : undefined;
+      const linked = prev && t.prerequisites.some((p) => p.id === prev.id);
+      return <li key={t.id}>
+        {linked && prev ? <p className="lesson-handout-link">{`先学《${prev.name}》，再学《${t.name}》。`}</p> : null}
+        <strong>{t.name}</strong>
+        {t.description ? <p>{t.description}</p> : null}
+        <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
+        <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
+        <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
+        <button type="button" className="topic-practice-btn" onClick={() => onPractice(t)}>练一练 · 4 题</button>
+      </li>;
+    })}</ol>
+  </div>;
+}
+
 export function LessonView(props: LessonProps) {
   // 切课/年级有独立的课堂状态及请求域，旧课堂的 cleanup 会取消其请求。
   return <LessonSession key={`${props.demo}:${props.grade}`} {...props} />;
@@ -189,6 +232,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   const [showQuiz, setShowQuiz] = useState(false);
   const [lastWrong, setLastWrong] = useState<QuizRecord | undefined>();
   const [practiceTopic, setPracticeTopic] = useState<TaxonomyTopic | null>(null);
+  const [handout, setHandout] = useState(false);
   const steps = useMemo(() => lessonScript(demo, params, grade, tutor.variant), [demo, params, grade, tutor.variant]);
   const unitTopics = useMemo(() => (unitId ? topicsByUnit(unitId) : []), [unitId]);
   const [player, rawDispatch] = useReducer((s: ReturnType<typeof initialPlayer>, a: PlayerAction) => reducePlayer(steps, s, a), undefined, initialPlayer);
@@ -340,11 +384,16 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
     {unitTopics.length > 0 ? <section className="lesson-topics" aria-label="本单元知识点">
       <h2>本单元知识点</h2>
       <p className="lesson-topics-note">教材同步：人教版 2024 新版（四、五、六年级下册沿用 2012 旧版目录），本单元共 {unitTopics.length} 个知识点。</p>
-      <ol>{unitTopics.map((t) => <li key={t.id}>
-        <strong>{t.name}</strong>
-        <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
-        <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
-      </li>)}</ol>
+      <div className="theme-tabs" role="group" aria-label="本单元知识点视图">
+        <button type="button" aria-pressed={!handout} onClick={() => setHandout(false)}>逐点自测</button>
+        <button type="button" aria-pressed={handout} onClick={() => setHandout(true)}>单元讲义</button>
+      </div>
+      {handout ? <UnitHandout topics={unitTopics} onPractice={setPracticeTopic} />
+        : <ol>{unitTopics.map((t) => <li key={t.id}>
+          <strong>{t.name}</strong>
+          <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
+          <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
+        </li>)}</ol>}
     </section> : null}
     {practiceTopic ? <TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /> : null}
     <div ref={quizRef}>{showQuiz ? <Quiz demo={demo} grade={grade} nextLevel={tutor.level} setNextLevel={(level) => setTutor((t) => ({ ...t, level }))} nonce={quizNonce} onRecord={(r) => { aiRequests.cancel(); if (!r.ok) setLastWrong(r); const store = safeLocalStorage(); recordAnswer(store, demo, r.ok); recordActivity(store, r.ok); }} />

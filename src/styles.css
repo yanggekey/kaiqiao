@@ -633,6 +633,9 @@ summary::-webkit-details-marker { display: none; }
 .diag-traceback>p{font-size:13px;color:#2d4729;margin:6px 0 0}
 .diag-traceback ol{margin:8px 0 0;padding-left:18px;display:grid;gap:10px}
 .diag-traceback-first{margin-left:8px;padding:1px 8px;border-radius:999px;background:#285847;color:#fff;font-size:12px;white-space:nowrap}
+.diag-traceback h3{font-size:14px;color:#24402a;margin:0}
+.lesson-handout{margin-top:12px}
+.lesson-handout-link{font-size:13px;color:#456e40}
 .taxonomy-unit{margin-top:20px;padding:16px;border:1px solid #dce5d1;border-radius:16px;background:#fff}
 .taxonomy-unit h2{font-size:17px;color:#24402a;margin:0 0 10px}
 .taxonomy-unit h2 small{font-size:13px;color:#636e58;font-weight:400}
