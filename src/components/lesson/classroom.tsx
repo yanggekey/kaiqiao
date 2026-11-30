@@ -4,7 +4,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } 
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
-import { topicsByUnit } from "@/lib/lesson/taxonomy";
+import { topicsByUnit, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -23,6 +23,10 @@ import { boardAt } from "@/lib/lesson/timeline";
 import { clearLesson, peekLesson } from "@/lib/lesson/today";
 import { recordActivity } from "@/lib/activity";
 import { Quiz, type QuizRecord } from "./quiz";
+import { TopicPractice } from "./topic-practice";
+
+/** 图谱题库和课堂同属一个按需加载的包（见 screens.ts），离线也能用。 */
+export { TaxonomyBank } from "./taxonomy-bank";
 import { AddSubStage, AngleStage, BalanceStage, CircleStage, CylinderStage, DecimalMulStage, FractionStage, GroupShareStage, LawStage, PerimeterAreaStage, type StageProps } from "./stages-math";
 import { CircuitStage, MagnetStage, PendulumStage, ShadowStage } from "./stages-science";
 import { BarChartStage, MakeTenStage, PolyAreaStage } from "./stages-v10";
@@ -148,6 +152,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   const [quizNonce, setQuizNonce] = useState(0);
   const [showQuiz, setShowQuiz] = useState(false);
   const [lastWrong, setLastWrong] = useState<QuizRecord | undefined>();
+  const [practiceTopic, setPracticeTopic] = useState<TaxonomyTopic | null>(null);
   const steps = useMemo(() => lessonScript(demo, params, grade, tutor.variant), [demo, params, grade, tutor.variant]);
   const unitTopics = useMemo(() => (unitId ? topicsByUnit(unitId) : []), [unitId]);
   const [player, rawDispatch] = useReducer((s: ReturnType<typeof initialPlayer>, a: PlayerAction) => reducePlayer(steps, s, a), undefined, initialPlayer);
@@ -304,8 +309,10 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
         <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
         <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
         <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
+        <button type="button" className="topic-practice-btn" onClick={() => setPracticeTopic(t)}>练一练 · 4 题</button>
       </li>)}</ol>
     </section> : null}
+    {practiceTopic ? <TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /> : null}
     <div ref={quizRef}>{showQuiz ? <Quiz demo={demo} grade={grade} nextLevel={tutor.level} setNextLevel={(level) => setTutor((t) => ({ ...t, level }))} nonce={quizNonce} onRecord={(r) => { aiRequests.cancel(); if (!r.ok) setLastWrong(r); const store = safeLocalStorage(); recordAnswer(store, demo, r.ok); recordActivity(store, r.ok); }} />
       : <button type="button" className="quiz-start" onClick={() => ask("quiz")}>开始随堂练习</button>}</div>
   </div>;

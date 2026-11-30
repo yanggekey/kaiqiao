@@ -623,6 +623,13 @@ summary::-webkit-details-marker { display: none; }
 .lesson-topic-diag{margin:6px 0 0;font-size:13px;color:#2d4729}
 .lesson-topics details{font-size:13px;color:#2d4729;margin-top:4px}
 .lesson-topics summary{cursor:pointer;color:#456e40}
+.topic-practice-btn{min-height:44px;margin-top:8px;padding:0 14px;border:1px solid #d3dfc6;border-radius:10px;background:#fff;font-size:13px;color:#456e40}
+.taxonomy-unit{margin-top:20px;padding:16px;border:1px solid #dce5d1;border-radius:16px;background:#fff}
+.taxonomy-unit h2{font-size:17px;color:#24402a;margin:0 0 10px}
+.taxonomy-unit h2 small{font-size:13px;color:#636e58;font-weight:400}
+.taxonomy-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.taxonomy-topic{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #d3dfc6;border-radius:10px;background:#fff;font-size:14px;color:#2d4729;text-align:left}
+.taxonomy-topic small{font-size:12px;color:#456e40;white-space:nowrap}
 .quiz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
 .quiz-prompt{font-size:18px;line-height:1.7;color:#24402a}
 .quiz-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
