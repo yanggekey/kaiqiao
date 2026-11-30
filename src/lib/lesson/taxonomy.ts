@@ -21,7 +21,8 @@ export interface TaxonomyTopic {
   kaiqiao_unit: string | null;
   match_quality: string;
   match_note: string;
-  prerequisites: string[];
+  /** 先修知识点（数据原样是对象数组；strength 是 soft/hard 强弱标注，回溯时不区分，全部同等对待） */
+  prerequisites: { id: string; name: string; strength: "soft" | "hard" }[];
 }
 
 interface TaxonomyFile {
@@ -41,4 +42,46 @@ export const TAXONOMY_TOPICS: TaxonomyTopic[] = data.topics;
 /** 取某一课程单元对应的知识点（按 kaiqiao_unit 匹配）。 */
 export function topicsByUnit(unitId: string): TaxonomyTopic[] {
   return TAXONOMY_TOPICS.filter((t) => t.kaiqiao_unit === unitId);
+}
+
+const TOPIC_BY_ID = new Map(TAXONOMY_TOPICS.map((t) => [t.id, t]));
+
+/** 按 id 取知识点，不存在返回 undefined。 */
+export function topicById(id: string): TaxonomyTopic | undefined {
+  return TOPIC_BY_ID.get(id);
+}
+
+/** 取某知识点的先修 id 列表（按数据原顺序；soft/hard 不区分）。 */
+function prereqIds(topic: TaxonomyTopic): string[] {
+  return topic.prerequisites.map((p) => p.id);
+}
+
+/**
+ * 沿先修边广度优先回溯：最近先修点在前，最远在后。
+ * 环安全：visited 集合保证同一知识点只出现一次（A→B→A 不死循环）；
+ * 不存在的 id 跳过；深度不超过 maxDepth；无先修点返回 []。
+ * `topics` 仅供测试注入小图，默认用全量图谱。
+ */
+export function traceBack(topicId: string, maxDepth = 3, topics: TaxonomyTopic[] = TAXONOMY_TOPICS): TaxonomyTopic[] {
+  const byId = topics === TAXONOMY_TOPICS ? TOPIC_BY_ID : new Map(topics.map((t) => [t.id, t]));
+  const out: TaxonomyTopic[] = [];
+  const visited = new Set<string>([topicId]);
+  let frontier: string[] = [topicId];
+  for (let depth = 1; depth <= maxDepth && frontier.length > 0; depth++) {
+    const next: string[] = [];
+    for (const id of frontier) {
+      const topic = byId.get(id);
+      if (!topic) continue;
+      for (const pre of prereqIds(topic)) {
+        if (visited.has(pre)) continue;
+        visited.add(pre);
+        const preTopic = byId.get(pre);
+        if (!preTopic) continue;
+        out.push(preTopic);
+        next.push(pre);
+      }
+    }
+    frontier = next;
+  }
+  return out;
 }

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } 
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
-import { topicsByUnit, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { topicsByUnit, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -133,6 +133,41 @@ function ClassLogCard({ log, onClear }: { log: ClassLog; onClear: () => void }) 
 }
 
 type LessonProps = { demo: DemoId; grade: Grade; unitTitle: string; unitId?: string; onBack: () => void; preset?: Params };
+
+/** 诊断题交互自测：展开答案后自己判断对错（不做文本自动比对）；答错沿先修边回溯，列出要先补的知识点。 */
+function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void }) {
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [result, setResult] = useState<"ok" | "no" | null>(null);
+  const chain = useMemo(() => (result === "no" ? traceBack(topic.id) : []), [result, topic.id]);
+  const answer = (ok: boolean) => {
+    if (result !== null) return;
+    recordActivity(safeLocalStorage(), ok);
+    setResult(ok ? "ok" : "no");
+  };
+  return <>
+    <p className="lesson-topic-diag">诊断题：{topic.diagnostic_question.question}</p>
+    <details open={showAnswer} onToggle={(e) => setShowAnswer(e.currentTarget.open)}><summary>看答案</summary><p>{topic.diagnostic_question.answer}</p></details>
+    {showAnswer ? <div className="diag-check" role="group" aria-label="你答对了吗">
+      <span>你答对了吗？</span>
+      <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(true)}>答对了</button>
+      <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(false)}>没答对</button>
+    </div> : null}
+    {result === "ok" ? <p className="diag-check-ok" role="status">答对了，真棒！继续练一练巩固一下吧。</p> : null}
+    {result === "no" ? <div className="diag-traceback" role="status">
+      <strong>先补前面的知识点</strong>
+      {chain.length === 0 ? <>
+        <p>这个知识点没有前置知识点，直接练一练巩固。</p>
+        <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>
+      </> : <ol>{chain.map((t, i) => <li key={t.id}>
+        <strong>{t.name}</strong>{i === chain.length - 1 ? <span className="diag-traceback-first">最先补</span> : null}
+        <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
+        <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
+        <button type="button" className="topic-practice-btn" onClick={() => onPractice(t)}>练一练 · 4 题</button>
+      </li>)}</ol>}
+    </div> : null}
+  </>;
+}
+
 export function LessonView(props: LessonProps) {
   // 切课/年级有独立的课堂状态及请求域，旧课堂的 cleanup 会取消其请求。
   return <LessonSession key={`${props.demo}:${props.grade}`} {...props} />;
@@ -307,8 +342,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
       <ol>{unitTopics.map((t) => <li key={t.id}>
         <strong>{t.name}</strong>
         <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
-        <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
-        <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
+        <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
         <button type="button" className="topic-practice-btn" onClick={() => setPracticeTopic(t)}>练一练 · 4 题</button>
       </li>)}</ol>
     </section> : null}
