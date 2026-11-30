@@ -536,6 +536,7 @@ summary::-webkit-details-marker { display: none; }
 .class-unit>div:nth-child(2){flex:1;display:grid;gap:3px;min-width:0}
 .class-unit strong{font-size:15px;color:#2d4729}
 .class-unit small{font-size:12px;color:#636e58}
+.class-unit-topics{font-size:12px;color:#5c7350}
 .class-unit-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef3e6;font-size:13px;color:#456e40;flex:none}
 .class-unit-actions{display:flex;flex-wrap:wrap;gap:6px}
 .class-open,.class-practice{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;font-size:14px;white-space:nowrap}
@@ -613,6 +614,15 @@ summary::-webkit-details-marker { display: none; }
 .experiment dt{color:#636e58}.experiment dd{margin:0;color:#2d4729}.experiment dd ol{margin:0;padding-left:18px}
 .experiment .is-safety dd{color:#a24a33}
 .experiment-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff7e3;font-size:13px;color:#7a6326;line-height:1.7}
+.lesson-topics{margin-top:20px;padding:16px;border:1px solid #dce5d1;border-radius:16px;background:#fff}
+.lesson-topics h2{font-size:18px;color:#24402a;margin:0 0 8px}
+.lesson-topics-note{font-size:13px;color:#636e58;margin:0 0 12px}
+.lesson-topics ol{margin:0;padding-left:18px;display:grid;gap:12px}
+.lesson-topics li>strong{font-size:15px;color:#2d4729}
+.lesson-topics ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#2d4729;line-height:1.7}
+.lesson-topic-diag{margin:6px 0 0;font-size:13px;color:#2d4729}
+.lesson-topics details{font-size:13px;color:#2d4729;margin-top:4px}
+.lesson-topics summary{cursor:pointer;color:#456e40}
 .quiz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
 .quiz-prompt{font-size:18px;line-height:1.7;color:#24402a}
 .quiz-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } 
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
+import { topicsByUnit } from "@/lib/lesson/taxonomy";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -68,11 +69,15 @@ export function Classroom() {
   const [term, setTerm] = useState<Term>("上");
   const [subject, setSubject] = useState<Subject>("math");
   const [editionId, setEditionId] = useState("pep-math");
-  const [open, setOpen] = useState<{ demo: DemoId; unit: string; grade?: Grade; preset?: Params } | null>(() => peekLesson());
+  const [open, setOpen] = useState<{ demo: DemoId; unit: string; unitId?: string; grade?: Grade; preset?: Params } | null>(() => peekLesson());
   useEffect(() => { clearLesson(); }, []);
   const editions = editionsFor(subject);
   const edition = EDITIONS.find((e) => e.id === editionId && e.subject === subject) ?? editions[0];
   const { units, fallbackNote } = resolveUnits(edition, grade, term);
+  const unitTopics = useMemo(() => {
+    if (subject !== "math") return new Map<string, ReturnType<typeof topicsByUnit>>();
+    return new Map(units.map((u) => [u.id, topicsByUnit(u.id)]));
+  }, [subject, units]);
   const style = gradeStyle(grade);
   const go = useMath((s) => s.go);
   const setStoreGrade = useMath((s) => s.setGrade);
@@ -80,7 +85,7 @@ export function Classroom() {
   const [log, setLog] = useState<ClassLog>({});
   useEffect(() => { setLog(loadClassLog(safeLocalStorage())); }, [open]);
 
-  if (open) return <LessonView demo={open.demo} grade={open.grade ?? grade} unitTitle={open.unit} preset={open.preset} onBack={() => { setOpen(null); window.scrollTo({ top: 0, behavior: "instant" }); }} />;
+  if (open) return <LessonView demo={open.demo} grade={open.grade ?? grade} unitTitle={open.unit} unitId={open.unitId} preset={open.preset} onBack={() => { setOpen(null); window.scrollTo({ top: 0, behavior: "instant" }); }} />;
 
   const chooseSubject = (s: Subject) => { setSubject(s); setEditionId(editionsFor(s)[0].id); };
   return <div className="page-enter classroom">
@@ -98,12 +103,15 @@ export function Classroom() {
     {fallbackNote ? <p className="class-fallback" role="note">{fallbackNote}</p> : null}
     {!edition.ready ? <div className="class-empty"><BookOpen size={22} /><p>{edition.name}目录还没有录入。为避免把不同版本的内容混在一起，这里暂不显示课程。</p></div>
       : units.length === 0 ? <div className="class-empty"><FlaskConical size={22} /><p>{GRADE_LABEL[grade]}{term}册的{SUBJECT_LABEL[subject]}暂时没有互动实验。{subject === "science" ? "可以换个学期看看。" : ""}</p></div>
-      : <ol className="class-units">{units.map((u, i) => <li key={u.id} className={cn("class-unit", u.demos?.length && "has-demo")}>
+      : <ol className="class-units">{units.map((u, i) => {
+        const topics = unitTopics.get(u.id) ?? [];
+        return <li key={u.id} className={cn("class-unit", u.demos?.length && "has-demo")}>
           <span className="class-unit-no">{i + 1}</span>
-          <div><strong>{u.title}</strong>{u.demos?.length ? <small>{/复习/.test(u.title) ? `回看本册 ${u.demos.length} 节互动课` : u.demos.map((d) => DEMOS[d].title).join("、")}</small> : <small>{subject === "math" ? "暂无互动课，可去题库练习" : ""}</small>}</div>
-          {u.demos?.length ? <div className="class-unit-actions">{u.demos.map((d) => <button key={d} type="button" className="class-open" onClick={() => { setOpen({ demo: d, unit: u.title, preset: u.preset }); window.scrollTo({ top: 0, behavior: "instant" }); }}><Presentation size={16} />{u.demos!.length > 1 ? DEMOS[d].title.split("：")[0] : "上课"}</button>)}</div>
+          <div><strong>{u.title}</strong>{u.demos?.length ? <small>{/复习/.test(u.title) ? `回看本册 ${u.demos.length} 节互动课` : u.demos.map((d) => DEMOS[d].title).join("、")}</small> : <small>{subject === "math" ? "暂无互动课，可去题库练习" : ""}</small>}{topics.length > 0 ? <small className="class-unit-topics">知识点：{topics.map((t) => t.name).join("、")}</small> : null}</div>
+          {u.demos?.length ? <div className="class-unit-actions">{u.demos.map((d) => <button key={d} type="button" className="class-open" onClick={() => { setOpen({ demo: d, unit: u.title, unitId: u.id, preset: u.preset }); window.scrollTo({ top: 0, behavior: "instant" }); }}><Presentation size={16} />{u.demos!.length > 1 ? DEMOS[d].title.split("：")[0] : "上课"}</button>)}</div>
             : subject === "math" ? <button type="button" className="class-practice" onClick={() => { setStoreGrade(grade); go("map"); }}>去题库</button> : null}
-        </li>)}</ol>}
+        </li>;
+      })}</ol>}
     {grade === 3 && subject === "math" ? <section className="class-lab-entry"><Lightbulb size={20} /><div><strong>三年级理解实验室</strong><small>18 个知识单元，配分步讲解、动手小实验和单元小测</small></div><button type="button" onClick={() => { setStoreGrade(3); go("learn"); }}>进入理解实验室</button></section> : null}
     <ClassLogCard log={log} onClear={() => { clearClassLog(safeLocalStorage()); setLog({}); }} />
     <ImportPanel grade={grade} onOpen={(demo) => { const g = DEMOS[demo].grades.includes(grade) ? grade : DEMOS[demo].grades[0]; setOpen({ demo, unit: "导入资料", grade: g }); window.scrollTo({ top: 0, behavior: "instant" }); }} />
@@ -120,13 +128,13 @@ function ClassLogCard({ log, onClear }: { log: ClassLog; onClear: () => void }) 
   </section>;
 }
 
-type LessonProps = { demo: DemoId; grade: Grade; unitTitle: string; onBack: () => void; preset?: Params };
+type LessonProps = { demo: DemoId; grade: Grade; unitTitle: string; unitId?: string; onBack: () => void; preset?: Params };
 export function LessonView(props: LessonProps) {
   // 切课/年级有独立的课堂状态及请求域，旧课堂的 cleanup 会取消其请求。
   return <LessonSession key={`${props.demo}:${props.grade}`} {...props} />;
 }
 
-function LessonSession({ demo, grade, unitTitle, onBack, preset }: LessonProps) {
+function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: LessonProps) {
   const trackedStart = useRef(false);
   useEffect(() => { if (!trackedStart.current) { trackedStart.current = true; track("lesson_start", grade); } }, [grade]);
   const def = DEMOS[demo];
@@ -141,6 +149,7 @@ function LessonSession({ demo, grade, unitTitle, onBack, preset }: LessonProps) 
   const [showQuiz, setShowQuiz] = useState(false);
   const [lastWrong, setLastWrong] = useState<QuizRecord | undefined>();
   const steps = useMemo(() => lessonScript(demo, params, grade, tutor.variant), [demo, params, grade, tutor.variant]);
+  const unitTopics = useMemo(() => (unitId ? topicsByUnit(unitId) : []), [unitId]);
   const [player, rawDispatch] = useReducer((s: ReturnType<typeof initialPlayer>, a: PlayerAction) => reducePlayer(steps, s, a), undefined, initialPlayer);
   const quizRef = useRef<HTMLDivElement>(null);
   const stepsRef = useRef(steps);
@@ -286,6 +295,16 @@ function LessonSession({ demo, grade, unitTitle, onBack, preset }: LessonProps) 
         <div><dt>想一想</dt><dd>{def.experiment.think}</dd></div>
       </dl>
       <p className="experiment-note">{def.experiment.virtualNote}</p>
+    </section> : null}
+    {unitTopics.length > 0 ? <section className="lesson-topics" aria-label="本单元知识点">
+      <h2>本单元知识点</h2>
+      <p className="lesson-topics-note">教材同步：人教版 2024 新版（四、五、六年级下册沿用 2012 旧版目录），本单元共 {unitTopics.length} 个知识点。</p>
+      <ol>{unitTopics.map((t) => <li key={t.id}>
+        <strong>{t.name}</strong>
+        <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
+        <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
+        <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
+      </li>)}</ol>
     </section> : null}
     <div ref={quizRef}>{showQuiz ? <Quiz demo={demo} grade={grade} nextLevel={tutor.level} setNextLevel={(level) => setTutor((t) => ({ ...t, level }))} nonce={quizNonce} onRecord={(r) => { aiRequests.cancel(); if (!r.ok) setLastWrong(r); const store = safeLocalStorage(); recordAnswer(store, demo, r.ok); recordActivity(store, r.ok); }} />
       : <button type="button" className="quiz-start" onClick={() => ask("quiz")}>开始随堂练习</button>}</div>
