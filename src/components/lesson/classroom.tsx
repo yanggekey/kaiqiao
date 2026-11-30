@@ -152,6 +152,7 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
       <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(true)}>答对了</button>
       <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(false)}>没答对</button>
     </div> : null}
+    <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>
     {result === "ok" ? <p className="diag-check-ok" role="status">答对了，真棒！继续练一练巩固一下吧。</p> : null}
     {result === "no" ? <div className="diag-traceback" role="status">
       <strong>先补前面的知识点</strong>
@@ -343,7 +344,6 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
         <strong>{t.name}</strong>
         <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
         <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
-        <button type="button" className="topic-practice-btn" onClick={() => setPracticeTopic(t)}>练一练 · 4 题</button>
       </li>)}</ol>
     </section> : null}
     {practiceTopic ? <TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /> : null}
