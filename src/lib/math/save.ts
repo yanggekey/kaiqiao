@@ -179,11 +179,41 @@ export function salvageSave(value: unknown): { data: PersistShape; dropped: numb
 }
 
 /** 与主存档分开保存的课堂记录、最近 60 天每日题数。旧备份没有这一段时为 null。 */
-export type BackupExtras = { classLog: Record<string, ClassLogEntry>; activity: Activity; review?: ReviewData };
+export type BackupExtras = { classLog: Record<string, ClassLogEntry>; activity: Activity; review?: ReviewData; topup?: TopupState };
+
+/** 充值记录的本机存储键。与 site/www.yanghat.cn/topup-core.js 的 STORAGE_KEY
+ *  同值：改一处要同步另一处，否则备份和充值页读不到同一份记录。 */
+export const TOPUP_KEY = "kaiqiao.topup.v1";
+
+export type TopupOrder = { id: string; points: number; payableFen: number; createdAt: number; redeemed: boolean };
+export type TopupState = { balance: number; orders: TopupOrder[] };
+
+/** 充值记录校验：与 topup-core.js 的 readState 同口径（订单号 KQ + 4 位、点数
+ *  100–5000 且为 100 的倍数、对账分 1–9 分、订单不重号）。形状不对就拒绝，
+ *  不静默丢掉已付款的订单。 */
+export function parseTopup(value: unknown): TopupState {
+  if (!record(value)) throw new Error("充值记录格式不正确，原有记录未改变。");
+  const v = value as { balance?: unknown; orders?: unknown };
+  if (typeof v.balance !== "number" || !Number.isSafeInteger(v.balance) || v.balance < 0) throw new Error("充值余额格式不正确，原有记录未改变。");
+  if (!Array.isArray(v.orders)) throw new Error("充值订单格式不正确，原有记录未改变。");
+  const seen = new Set<string>();
+  const orders: TopupOrder[] = [];
+  for (const o of v.orders) {
+    if (!record(o) || typeof o.id !== "string" || !/^KQ[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/.test(o.id) || seen.has(o.id)
+      || typeof o.points !== "number" || !Number.isInteger(o.points) || o.points < 100 || o.points > 5000 || o.points % 100 !== 0
+      || typeof o.payableFen !== "number" || !Number.isInteger(o.payableFen) || o.payableFen - o.points < 1 || o.payableFen - o.points > 9
+      || typeof o.createdAt !== "number" || !Number.isSafeInteger(o.createdAt) || typeof o.redeemed !== "boolean") {
+      throw new Error("充值订单格式不正确，原有记录未改变。");
+    }
+    seen.add(o.id);
+    orders.push({ id: o.id, points: o.points, payableFen: o.payableFen, createdAt: o.createdAt, redeemed: o.redeemed });
+  }
+  return { balance: v.balance, orders };
+}
 
 export function exportBackup(data: PersistShape, extras?: BackupExtras | null): string {
   const payload: Record<string, unknown> = { app: "kaiqiao", format: 1, exportedAt: new Date().toISOString(), data: parseSave(data) };
-  if (extras) payload.extras = { classLog: classLogForBackup(extras.classLog), activity: activityForBackup(extras.activity), ...(extras.review ? { review: parseReview(extras.review) } : {}) };
+  if (extras) payload.extras = { classLog: classLogForBackup(extras.classLog), activity: activityForBackup(extras.activity), ...(extras.review ? { review: parseReview(extras.review) } : {}), ...(extras.topup ? { topup: parseTopup(extras.topup) } : {}) };
   return JSON.stringify(payload, null, 2);
 }
 
@@ -195,7 +225,7 @@ export function readBackup(raw: string): { data: PersistShape; extras: BackupExt
   const data = parseSave(backup.data);
   if (backup.extras === undefined || backup.extras === null) return { data, extras: null };
   if (!record(backup.extras) || !("classLog" in backup.extras) || !("activity" in backup.extras)) throw new Error("这份备份的课堂记录或每日题数不完整，没有恢复任何内容。");
-  return { data, extras: { classLog: classLogForBackup(backup.extras.classLog), activity: activityForBackup(backup.extras.activity), ...(backup.extras.review !== undefined ? { review: parseReview(backup.extras.review) } : {}) } };
+  return { data, extras: { classLog: classLogForBackup(backup.extras.classLog), activity: activityForBackup(backup.extras.activity), ...(backup.extras.review !== undefined ? { review: parseReview(backup.extras.review) } : {}), ...(backup.extras.topup !== undefined ? { topup: parseTopup(backup.extras.topup) } : {}) } };
 }
 
 export function importBackup(raw: string): PersistShape {

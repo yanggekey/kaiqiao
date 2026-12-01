@@ -84,6 +84,11 @@ export function Classroom() {
   }, [subject, units]);
   const style = gradeStyle(grade);
   const go = useMath((s) => s.go);
+  const navNonce = useMath((s) => s.navNonce);
+  // 同一页内再点导航（例如在某节课里点左侧“课堂”）也要回到课堂目录：
+  // go 会把 navNonce 加一，这里听到就收起正在上的课。
+  const firstNav = useRef(true);
+  useEffect(() => { if (firstNav.current) { firstNav.current = false; return; } setOpen(null); }, [navNonce]);
   const setStoreGrade = useMath((s) => s.setGrade);
   const setStoreGradeQuiet = useMath((s) => s.setGradeQuiet);
 
@@ -240,6 +245,9 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   const unitTopics = useMemo(() => (unitId ? topicsByUnit(unitId) : []), [unitId]);
   const [player, rawDispatch] = useReducer((s: ReturnType<typeof initialPlayer>, a: PlayerAction) => reducePlayer(steps, s, a), undefined, initialPlayer);
   const quizRef = useRef<HTMLDivElement>(null);
+  // 练一练面板挂在知识点列表之后：点开后直接滚到面板跟前，否则看起来像点了没反应。
+  const practiceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (practiceTopic) practiceRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, [practiceTopic, reduceMotion]);
   const stepsRef = useRef(steps);
   stepsRef.current = steps;
   const live = useRef(player);
@@ -398,7 +406,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
           <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
         </li>)}</ol>}
     </section> : null}
-    {practiceTopic ? <TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /> : null}
+    {practiceTopic ? <div ref={practiceRef}><TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /></div> : null}
     <div ref={quizRef}>{showQuiz ? <Quiz demo={demo} grade={grade} nextLevel={tutor.level} setNextLevel={(level) => setTutor((t) => ({ ...t, level }))} nonce={quizNonce} onRecord={(r) => { aiRequests.cancel(); if (!r.ok) setLastWrong(r); const store = safeLocalStorage(); recordAnswer(store, demo, r.ok); recordActivity(store, r.ok); }} />
       : <button type="button" className="quiz-start" onClick={() => ask("quiz")}>开始随堂练习</button>}</div>
   </div>;

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
 import { TAXONOMY_TOPICS, topicsByUnit, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { recordActivity } from "@/lib/activity";
@@ -28,12 +28,16 @@ export function TaxonomyBank({ grade }: { grade: Grade }) {
     return out;
   }, [edition, grade]);
   const total = groups.reduce((n, g) => n + g.topics.length, 0);
+  // 练一练面板挂在全部单元列表之后：点开后直接滚到面板跟前，否则在长列表里
+  // 看起来像点了没反应。
+  const practiceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (active) practiceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [active]);
   return <div>
     <p className="gentle-note">教材同步的固定题：每个知识点 4 道，答完给解析。{total} 个知识点，计入“这一周”和学情“最近 7 天”，不计入累计答题和闯关星星。</p>
     {groups.map((g) => <section key={g.key} className="taxonomy-unit" aria-label={g.title}>
       <h2>{g.title}<small> · {g.sub}</small></h2>
       <div className="taxonomy-topics">{g.topics.map((t) => <button key={t.id} type="button" className="taxonomy-topic" onClick={() => setActive(t)}><span>{t.name}</span><small>练 4 题</small></button>)}</div>
     </section>)}
-    {active ? <TopicPractice topicId={active.id} topicName={active.name} onClose={() => setActive(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /> : null}
+    {active ? <div ref={practiceRef}><TopicPractice topicId={active.id} topicName={active.name} onClose={() => setActive(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /></div> : null}
   </div>;
 }

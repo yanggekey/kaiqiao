@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import {
   PEOPLE, PLACES8, TALLY_NAMES, VIEW_SHAPES, WEEK, WEEKDAYS, abacus, barModel, calendar, chickenRabbit, columnAdd, columnMul, combos, cuboid, decimal, factors,
-  fractionAdd, fractionDiv, idCode, lineChart, logic, longDiv, mixedOps, oddOne, optimize, pattern, position, squareNumbers, sticks, tally, tallyMarks, transform,
+  fractionAdd, fractionDiv, idCode, lineChart, logic, longDiv, mixedOps, mixedOpsUnderline, oddOne, optimize, pattern, position, squareNumbers, sticks, tally, tallyMarks, transform,
   treePlant, triangle, units, venn, views,
 } from "@/lib/lesson/plus";
 import { UNIT_KINDS } from "@/lib/lesson/demo-defs-plus";
@@ -110,11 +110,11 @@ export function LongDivStage(props: StageProps) {
 
 /** 混合运算：递等式 */
 export function MixedOpsStage(props: StageProps) {
-  const { params } = props, r = mixedOps(params), reveal = rv(props);
+  const { params } = props, r = mixedOps(params), reveal = rv(props), u = mixedOpsUnderline(r.expr, r.first);
   return <Fig label={`${r.expr} = ${r.result}`}>
     <Txt x={40} y={34} c="stage-hint">{r.rule}</Txt>
     <Mono x={60} y={84} size={26} anchor="start">{r.expr}</Mono>
-    {reveal >= 2 ? <><rect x={56} y={92} width={Math.max(60, r.expr.length * 16 * (r.first.length / r.expr.length))} height="4" fill={C.gold} /><Txt x={60} y={116} fill={C.red}>先算 {r.first} = {r.mid}</Txt></> : null}
+    {reveal >= 2 ? <><rect x={u.x} y={92} width={u.width} height="4" fill={C.gold} /><Txt x={60} y={116} fill={C.red}>先算 {r.first} = {r.mid}</Txt></> : null}
     {reveal >= 2 ? <Mono x={60} y={150} size={24} anchor="start" fill={C.blue}>= {r.line}</Mono> : null}
     {reveal >= 3 ? <Mono x={60} y={190} size={24} anchor="start" fill={C.ink}>= {r.result}</Mono> : null}
   </Fig>;

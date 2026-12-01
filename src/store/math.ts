@@ -25,7 +25,7 @@ import type { AnswerLog, Grade, PlayKind, Question, Screen, WrongItem } from "..
 
 import { ACTIVITY_KEY, activityForBackup } from "../lib/activity.ts";
 import { CLASS_LOG_KEY, classLogForBackup } from "../lib/lesson/class-log.ts";
-import { SAVE_KEY, SAVE_VERSION, UNREADABLE_KEY, emptyPersist, parseSave, salvageSave, type BackupExtras, type PersistShape } from "../lib/math/save.ts";
+import { SAVE_KEY, SAVE_VERSION, TOPUP_KEY, UNREADABLE_KEY, emptyPersist, parseSave, parseTopup, salvageSave, type BackupExtras, type PersistShape } from "../lib/math/save.ts";
 import { safeLocalStorage } from "../lib/safe-storage.ts";
 
 type Session = {
@@ -70,6 +70,8 @@ type MathState = PersistShape & {
   storageNotice: string | null;
   /** 恢复备份后加一，让仍挂在页面上的一周记录、课堂汇总重新读取。 */
   archiveEpoch: number;
+  /** 点一次导航加一：同一页内再点也能让页面回到目录（例如课堂里再点“课堂”）。 */
+  navNonce: number;
   setGrade: (grade: Grade) => void;
   /** 只改练习年级，不动当前页面与进行中的练习：供课堂页切年级时同步顶栏用。setGrade 会回首页、清掉进行中的练习，课堂内切年级不能用它。 */
   setGradeQuiet: (grade: Grade) => void;
@@ -204,6 +206,7 @@ export const useMath = create<MathState>((set, get) => ({
   storageBlocked: false,
   storageNotice: null,
   archiveEpoch: 0,
+  navNonce: 0,
   hydrate: () => {
     const apply = (data: PersistShape) => {
       const content = localStorage.getItem(REVIEW_CONTENT_KEY);
@@ -284,6 +287,7 @@ export const useMath = create<MathState>((set, get) => ({
       for (const q of checked.wrong) reviewData = enqueueReview(reviewData, q, Date.now());
       const writes: [string, string][] = [[SAVE_KEY, JSON.stringify(checked)], [REVIEW_CONTENT_KEY, JSON.stringify(reviewData.content)], [REVIEW_SCHEDULE_KEY, JSON.stringify(reviewData.schedule)]];
       if (extrasChecked) writes.push([CLASS_LOG_KEY, JSON.stringify(extrasChecked.classLog)], [ACTIVITY_KEY, JSON.stringify(extrasChecked.activity)]);
+      if (extras?.topup) writes.push([TOPUP_KEY, JSON.stringify(parseTopup(extras.topup))]);
       const prev: Record<string, string | null> = {};
       for (const [key] of writes) prev[key] = localStorage.getItem(key);
       try {
@@ -304,7 +308,7 @@ export const useMath = create<MathState>((set, get) => ({
     set({ muted });
     get().persist();
   },
-  go: (screen) => set({ screen, session: null, duel: null, sprintRemain: 0 }),
+  go: (screen) => set({ screen, session: null, duel: null, sprintRemain: 0, navNonce: get().navNonce + 1 }),
   startLevel: (chapterId, level) => {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter || !isLevelUnlocked(get().stars, chapterId, level)) return;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { readNum, calendar, longDiv, columnAdd, columnMul, views, mixedOps, fractionAdd, fractionDiv, treePlant, oddOne, chickenRabbit, position, factors } from "./plus.ts";
+import { readNum, calendar, longDiv, columnAdd, columnMul, views, mixedOps, mixedOpsUnderline, fractionAdd, fractionDiv, treePlant, oddOne, chickenRabbit, position, factors } from "./plus.ts";
 import { normalizeParams } from "./demo-defs.ts";
 
 describe("v0.16 新课的计算", () => {
@@ -32,6 +32,18 @@ describe("v0.16 新课的计算", () => {
     assert.equal(mixedOps(normalizeParams("mixed-ops", { form: 1, a: 30, b: 6, c: 4 })).result, 54);
     const p = normalizeParams("mixed-ops", { form: 3, a: 31, b: 6, c: 4 });
     assert.equal((p.a - p.b) % p.c, 0, "除法能整除");
+  });
+  it("混合运算下划线只划先算段", () => {
+    // 30 + 6 × 4 先算 6 × 4：下划线从“6”的位置起画，不能从式子开头划。
+    const r = mixedOps(normalizeParams("mixed-ops", { form: 1, a: 30, b: 6, c: 4 }));
+    assert.equal(r.expr, "30 + 6 × 4");
+    assert.deepEqual(mixedOpsUnderline(r.expr, r.first), { x: 136, width: 80 });
+    // 只有加减时先算段在开头，下划线从式子开头起画。
+    const r0 = mixedOps(normalizeParams("mixed-ops", { form: 0, a: 30, b: 6, c: 4 }));
+    assert.deepEqual(mixedOpsUnderline(r0.expr, r0.first), { x: 56, width: 96 });
+    // 有括号时先算段在括号后，下划线从第二字起画。
+    const r2 = mixedOps(normalizeParams("mixed-ops", { form: 2, a: 30, b: 6, c: 4 }));
+    assert.deepEqual(mixedOpsUnderline(r2.expr, r2.first), { x: 72, width: 96 });
   });
   it("分数、植树、找次品、鸡兔同笼、方向、因数", () => {
     assert.equal(fractionAdd({ op: 0, n1: 1, d1: 2, n2: 1, d2: 3 }).result, "5/6");

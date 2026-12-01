@@ -104,6 +104,15 @@ export function mixedOps(p: Params) {
   return forms[p.form];
 }
 
+/** 混合运算板书下划线：只划“先算”的那一段。板书是等宽字（每字约 16px），
+ *  从 x=56 起；先算段不在开头时（例如 30 + 6 × 4 先算 6 × 4），下划线也要
+ *  从那一段的开头起画，不能从式子开头划，否则会把“30 +”也划进去，
+ *  孩子容易看错运算顺序。 */
+export function mixedOpsUnderline(expr: string, first: string) {
+  const at = expr.indexOf(first);
+  return { x: 56 + (at > 0 ? at * 16 : 0), width: Math.max(60, first.length * 16) };
+}
+
 export function barModel(p: Params) {
   const big = Math.max(p.a, p.b), small = Math.min(p.a, p.b);
   return { diff: big - small, total: p.a + p.b, times: p.a * p.k, more: p.a > p.b ? "红花" : p.a < p.b ? "黄花" : "", less: p.a > p.b ? "黄花" : p.a < p.b ? "红花" : "" };

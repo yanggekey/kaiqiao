@@ -207,7 +207,7 @@ export function Review() {
       <h2>今日到期复习 · {due.length} 题</h2>
       <p>{due.length ? "包含逾期题。独立作答后更新下次日期，同组关联题延后到明天。" : pending.length ? `今天暂无到期题。下次：${new Date(nextDue!).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' })}（北京时间）` : "还没有复习队列。普通练习中的错题与巩固题，会安排在次日复习。"}</p>
       <Button onClick={due.length ? s.startDueReview : s.startDaily}>{due.length ? "开始今日复习" : "去普通练习"}<ArrowRight /></Button>
-      <p className="footnote">按北京时间安排；试验间隔为次日 / 3 天 / 7 天。主动再练不推进已有到期日；当天看过答案或再练后，复习不升级阶段，次日再来。</p>
+      <p className="footnote">按北京时间算。错题会在第 2 天、第 4 天、第 8 天回来找你（也就是隔 1 天、隔 3 天、隔 7 天）。你自己点“主动再练”不会改它回来的日子；当天看过答案或练过，它不会升级，明天再来。</p>
     </section>
     <PageHeading eyebrow={`${GRADE_LABEL[s.selectedGrade]} · 把难点变熟悉`} title="错题本" description="先重做原题，再练同考点。原题答对后移出错题本，仍保留在跨天复习队列。" action={wrong.length ? <Button onClick={s.startReview}><RotateCcw />主动再练<ArrowRight /></Button> : undefined} />
     {!wrong.length ? <section className="empty-state"><span className="empty-illustration"><BookOpen size={40} /><Check size={23} /></span><h2>还没有错题，轻装出发。</h2><p>练习里暂时没答对的题，会收进这里。<br />每次弄懂一道，就是一次进步。</p><Button size="lg" onClick={s.startDaily}>去练一组<ArrowRight /></Button></section> : <>

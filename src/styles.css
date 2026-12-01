@@ -531,14 +531,14 @@ summary::-webkit-details-marker { display: none; }
 .class-source{margin:12px 2px 0;font-size:12px;color:#636e58;line-height:1.7}
 .class-empty{display:flex;gap:12px;align-items:center;margin-top:18px;padding:22px;border:1px dashed #cad9bc;border-radius:16px;color:#5c7350;font-size:14px;line-height:1.7}
 .class-units{display:grid;gap:10px;margin-top:18px;padding:0;list-style:none}
-.class-unit{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e3eadb;border-radius:14px;background:#fff}
+.class-unit{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e3eadb;border-radius:14px;background:#fff}
 .class-unit.has-demo{border-color:#c9dbb8;background:#f6faef}
-.class-unit>div:nth-child(2){flex:1;display:grid;gap:3px;min-width:0}
+.class-unit>div:nth-child(2){flex:1;display:grid;gap:3px;min-width:min(220px,100%)}
 .class-unit strong{font-size:15px;color:#2d4729}
 .class-unit small{font-size:12px;color:#636e58}
 .class-unit-topics{font-size:12px;color:#5c7350}
 .class-unit-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef3e6;font-size:13px;color:#456e40;flex:none}
-.class-unit-actions{display:flex;flex-wrap:wrap;gap:6px}
+.class-unit-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .class-open,.class-practice{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;font-size:14px;white-space:nowrap}
 .class-open{background:#285847;color:#fff}
 .class-practice{border:1px solid #d3dfc6;background:#fff;color:#456e40}
@@ -827,7 +827,7 @@ summary::-webkit-details-marker { display: none; }
 .confirm-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .confirm-actions button { flex: 1 1 120px; height: auto; min-height: 44px; white-space: normal; }
 
-.help-dialog{width:min(520px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid var(--line,#cbd5c0);border-radius:16px;padding:24px;background:var(--paper,#fffefa);color:var(--ink,#243f34);font:inherit}.help-dialog::backdrop{background:#0007}.help-dialog h2{font-size:24px;margin:0 0 12px}.help-dialog strong{display:block;padding:8px;background:#fff1b8;color:#342b13}.help-dialog p{margin:12px 0;line-height:1.8}.help-dialog label{display:block}.help-dialog textarea{display:block;width:100%;min-height:100px;padding:10px;border:1px solid var(--line,#abb5a0);border-radius:8px;background:var(--white,#fff);color:inherit;font:inherit;resize:vertical}.help-dialog button,.help-button{min-height:44px;padding:8px 16px;border:1px solid var(--line,#abb5a0);border-radius:8px;background:var(--white,#fff);color:inherit;font:inherit;cursor:pointer}.help-dialog button{margin:12px 8px 0 0}.help-dialog button:disabled{opacity:.6;cursor:wait}.help-dialog a{display:block;overflow-wrap:anywhere;text-decoration:underline}.help-answer{white-space:pre-wrap;overflow-wrap:anywhere}.help-dialog :focus-visible,.help-button:focus-visible{outline:3px solid #b07827;outline-offset:3px}
+.help-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid var(--line,#cbd5c0);border-radius:16px;padding:24px;background:var(--paper,#fffefa);color:var(--ink,#243f34);font:inherit;box-shadow:0 20px 70px #263e3440}.help-dialog::backdrop{background:#0007}.help-dialog h2{font-size:24px;margin:0 0 12px}.help-dialog strong{display:block;padding:8px;background:#fff1b8;color:#342b13}.help-dialog p{margin:12px 0;line-height:1.8}.help-dialog label{display:block}.help-dialog textarea{display:block;width:100%;min-height:100px;padding:10px;border:1px solid var(--line,#abb5a0);border-radius:8px;background:var(--white,#fff);color:inherit;font:inherit;resize:vertical}.help-dialog button,.help-button{min-height:44px;padding:8px 16px;border:1px solid var(--line,#abb5a0);border-radius:8px;background:var(--white,#fff);color:inherit;font:inherit;cursor:pointer}.help-dialog button{margin:12px 8px 0 0}.help-dialog button:disabled{opacity:.6;cursor:wait}.help-dialog a{display:block;overflow-wrap:anywhere;text-decoration:underline}.help-answer{white-space:pre-wrap;overflow-wrap:anywhere}.help-dialog :focus-visible,.help-button:focus-visible{outline:3px solid #b07827;outline-offset:3px}
 
 .help-log{max-height:240px;overflow:auto;padding-left:1.5em;white-space:pre-wrap;overflow-wrap:anywhere}.help-log li{margin:8px 0}
 

@@ -91,8 +91,10 @@ if (stage && toggle && stage.querySelectorAll('.scene').length === stage.querySe
   function show(next) {
     index = (next + scenes.length) % scenes.length;
     elapsed = 0;
-    scenes.forEach(scene => scene.classList.remove('is-current'));
+    // 旧段直接藏起来，不跟新段做 0.45 秒交叉淡入淡出，否则两段文字会短暂重叠。
+    scenes.forEach(scene => { scene.classList.remove('is-current'); scene.style.visibility = 'hidden'; });
     void stage.getBoundingClientRect(); // 重新挂上 is-current 以从头播放本段动画
+    scenes[index].style.visibility = '';
     scenes[index].classList.add('is-current');
     chapters.forEach(button => {
       if (Number(button.dataset.promoScene) === index) button.setAttribute('aria-current', 'step');

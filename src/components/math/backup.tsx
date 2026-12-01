@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { downloadText } from "@/lib/download";
 import { readStoredActivity } from "@/lib/activity";
 import { readStoredClassLog } from "@/lib/lesson/class-log";
-import { SAVE_KEY, UNREADABLE_KEY } from "@/lib/math/save";
+import { SAVE_KEY, TOPUP_KEY, UNREADABLE_KEY, parseTopup } from "@/lib/math/save";
 import { todayStamp } from "@/lib/math/progress";
 import { useMath } from "@/store/math";
 
@@ -38,8 +38,15 @@ export function Backup() {
       const log = readStoredClassLog(store), activity = readStoredActivity(store);
       if (!log.ok || !activity.ok || storageBlocked) throw new Error("存档无法完整读取，请先下载原始存档，避免导出不完整备份。");
       const state = useMath.getState();
-      const data = { [SAVE_KEY]: state, [CLASS_LOG_KEY]: JSON.parse(store.getItem(CLASS_LOG_KEY) ?? "{}"), [ACTIVITY_KEY]: JSON.parse(store.getItem(ACTIVITY_KEY) ?? "{}"),
+      const data: Record<string, unknown> = { [SAVE_KEY]: state, [CLASS_LOG_KEY]: JSON.parse(store.getItem(CLASS_LOG_KEY) ?? "{}"), [ACTIVITY_KEY]: JSON.parse(store.getItem(ACTIVITY_KEY) ?? "{}"),
         [REVIEW_CONTENT_KEY]: state.reviewData.content, [REVIEW_SCHEDULE_KEY]: state.reviewData.schedule };
+      // 点数余额和充值订单一起进备份：清缓存、换设备后能从备份找回来。
+      // 读不懂就报错，不静默丢掉已付款的订单。
+      const topupRaw = store.getItem(TOPUP_KEY);
+      if (topupRaw !== null) {
+        try { data[TOPUP_KEY] = parseTopup(JSON.parse(topupRaw)); }
+        catch { throw new Error("本机充值记录无法读取，请先联系客服，不要清理浏览器数据。"); }
+      }
       const backup = createPracticeBackup(data, location.origin);
       const text = JSON.stringify(backup, null, 2);
       if (new TextEncoder().encode(text).length > BACKUP_LIMIT) throw new Error("备份超过 2 MB，未导出，请联系反馈邮箱协助。");
@@ -66,7 +73,7 @@ export function Backup() {
       <a className="text-xs underline" href="mailto:hello@yanghat.cn?subject=%E5%BC%80%E7%AA%8D%E5%8F%8D%E9%A6%88">意见反馈：hello@yanghat.cn</a>
       <p className="text-xs leading-relaxed text-muted-foreground">不用注册，不收集个人信息；练习记录只保存在本机浏览器，换设备或清理浏览器数据前请先导出备份。默认不启用联网 AI；主动使用 AI 时会发送课堂内容、提问及相关错题作答，发送前会自动隐去疑似姓名、电话等，但仍请勿在提问中填写个人信息。自备接口会向所填服务商发送请求。</p>
       <h3 id="backup-title" className="flex items-center gap-2 text-[15px]"><ShieldCheck size={17} className="text-primary" />备份与恢复</h3>
-      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">记录只在本机浏览器，建议定期导出备份。备份包含今日复习题目与到期日、练习、课堂记录和最近 60 天的每日题数。换设备或清理浏览器前，先保存一份。</p>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">记录只在本机浏览器，建议定期导出备份。备份包含今日复习题目与到期日、练习、课堂记录、最近 60 天的每日题数，以及点数余额和充值订单。换设备或清理浏览器前，先保存一份。</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Button variant="secondary" className="text-xs" onClick={exportCurrent}><Download />导出备份</Button>
         <Button variant="outline" className="text-xs" disabled={reading} onClick={() => fileInput.current?.click()}><FolderOpen />{reading ? "正在读取…" : "导入备份"}</Button>
@@ -80,7 +87,7 @@ export function Backup() {
       {pending ? (
         <div className="mt-3 rounded-xl bg-secondary p-3">
           <p className="text-sm">备份：{pending.data.selectedGrade} 年级 · 累计 {pending.data.stats.answered} 题 · {pending.data.wrong.length} 道错题</p>
-          <p className="mt-2 text-xs leading-relaxed">{pending.extras ? <>同时包含课堂记录 {Object.keys(pending.extras?.classLog ?? {}).length} 节、最近有答题的 {Object.values(pending.extras?.activity ?? {}).filter((d) => d.n > 0).length} 天。</> : <>旧备份没有课堂和每日题数，将保留本机这两项记录。</>}导入会替换本机所有年级的练习记录，不会合并。请先导出当前备份。</p>
+          <p className="mt-2 text-xs leading-relaxed">{pending.extras ? <>同时包含课堂记录 {Object.keys(pending.extras?.classLog ?? {}).length} 节、最近有答题的 {Object.values(pending.extras?.activity ?? {}).filter((d) => d.n > 0).length} 天{pending.extras?.topup ? <>、点数余额 {pending.extras.topup.balance} 点、充值订单 {pending.extras.topup.orders.length} 笔</> : null}。</> : <>旧备份没有课堂和每日题数，将保留本机这两项记录。</>}导入会替换本机所有年级的练习记录，不会合并。请先导出当前备份。</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <ConfirmAction title="导入备份？" description={`导入会覆盖本机现有练习记录，不会合并。备份时间：${pending.exportedAt ? new Date(pending.exportedAt).toLocaleString('zh-CN') : '旧备份未记录时间'}；累计 ${pending.data.stats.answered} 题，${pending.data.wrong.length} 道错题，课堂 ${Object.keys(pending.extras?.classLog ?? {}).length} 节，复习 ${Object.keys(pending.extras?.review?.schedule ?? {}).length} 道。确定导入？`} confirmLabel="确认导入" onConfirm={() => {
               if (restore(pending.data, pending.extras)) { setPending(null); note("已恢复备份。"); }
