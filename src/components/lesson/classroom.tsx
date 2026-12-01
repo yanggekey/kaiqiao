@@ -173,9 +173,11 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
  *  步骤只取该题答案的自然分段；无分句时单步展示；无题时不渲染。 */
 function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
   const topic = useMemo(() => modelTopic(topics), [topics]);
-  const [step, setStep] = useState(0);
+  // 初始 -1：步骤未揭示，先点“看解答”再逐条出现；单步答案也一样，
+  // 否则多数单元（答案只有一句话）会静态显示“第 1 步”，看起来像坏了。
+  const [step, setStep] = useState(-1);
   const steps = useMemo(() => (topic ? splitAnswerSteps(topic.diagnostic_question.answer) : []), [topic]);
-  useEffect(() => { setStep(0); }, [topic?.id]);
+  useEffect(() => { setStep(-1); }, [topic?.id]);
   if (!topic) return null;
   const last = step >= steps.length - 1;
   return <section className="diag-traceback" aria-label="母题精讲">
@@ -184,8 +186,8 @@ function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
     <ol>{steps.slice(0, step + 1).map((s, i) => <li key={i}>第 {i + 1} 步：{s}</li>)}</ol>
     {last && steps.length > 1 ? <p>答案：{topic.diagnostic_question.answer}</p> : null}
     <div className="quiz-actions">
-      {last ? null : <button type="button" onClick={() => setStep((s) => s + 1)}>下一步</button>}
-      {step > 0 ? <button type="button" onClick={() => setStep(0)}>重新看</button> : null}
+      {last ? null : <button type="button" onClick={() => setStep((s) => s + 1)}>{step < 0 ? "看解答" : "下一步"}</button>}
+      {step >= 0 ? <button type="button" onClick={() => setStep(-1)}>重新看</button> : null}
     </div>
   </section>;
 }
