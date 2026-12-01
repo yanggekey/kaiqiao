@@ -6,7 +6,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `src/lib/lesson/taxonomy-primary-math.json` | 294 个小学数学知识点：名称、年级、学期、章节、领域、类型、描述、掌握标准、诊断题、课标引用、开窍单元映射（`kaiqiao_unit`）、先修边（478 条，hard 413 / soft 65） |
+| `src/lib/lesson/taxonomy-primary-math.json` | 294 个小学数学知识点：名称、年级、学期、章节、领域、类型、描述、掌握标准、诊断题、课标引用、开窍单元映射（`kaiqiao_unit`）、先修边（478 条，hard 413 / soft 65）；另有开窍自写的 90 个单元母题多步解答（`solution_steps`，v0.20.1 新增，末步与原诊断题答案一致，上游数据无此字段） |
 | `src/lib/lesson/taxonomy-questions.json` | 1,176 道小学数学题，每点 4 道（基础 2 + 标准 1 + 挑战 1），带解析与验算式 |
 
 ## 覆盖

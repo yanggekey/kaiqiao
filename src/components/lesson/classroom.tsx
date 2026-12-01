@@ -4,7 +4,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } 
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
-import { modelTopic, splitAnswerSteps, topicsByUnit, topoSortTopics, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { modelSteps, modelTopic, topicsByUnit, topoSortTopics, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -170,13 +170,13 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
 }
 
 /** 母题精讲：取本单元代表题（拓扑排序后第一个有诊断题的知识点），
- *  步骤只取该题答案的自然分段；无分句时单步展示；无题时不渲染。 */
+ *  步骤优先用自写的 solution_steps（无时退回答案自然分句）；无题时不渲染。 */
 function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
   const topic = useMemo(() => modelTopic(topics), [topics]);
   // 初始 -1：步骤未揭示，先点“看解答”再逐条出现；单步答案也一样，
   // 否则多数单元（答案只有一句话）会静态显示“第 1 步”，看起来像坏了。
   const [step, setStep] = useState(-1);
-  const steps = useMemo(() => (topic ? splitAnswerSteps(topic.diagnostic_question.answer) : []), [topic]);
+  const steps = useMemo(() => (topic ? modelSteps(topic) : []), [topic]);
   useEffect(() => { setStep(-1); }, [topic?.id]);
   if (!topic) return null;
   const last = step >= steps.length - 1;

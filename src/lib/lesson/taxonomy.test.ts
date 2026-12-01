@@ -1,7 +1,7 @@
 /** 知识图谱小学数学映射：知识点数量、单元映射有效、每点都有诊断题。 */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TAXONOMY_TOPICS, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
+import { TAXONOMY_TOPICS, modelSteps, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
 import { PEP_MATH, PEP_MATH_2012 } from "./curriculum.ts";
 
 function allUnitIds(): Set<string> {
@@ -141,5 +141,24 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     assert.deepEqual(splitAnswerSteps("把整体平均分成了几份"), ["把整体平均分成了几份"]);
     assert.deepEqual(splitAnswerSteps("先算 3×4＝12；再算 12＋5＝17。"), ["先算 3×4＝12", "再算 12＋5＝17"]);
     assert.deepEqual(splitAnswerSteps(""), [""]);
+  });
+  it("母题步骤：优先用自写的 solution_steps，末步与诊断题答案一致", () => {
+    const tops = topicsByUnit("pep24-3a-8");
+    const topic = modelTopic(tops)!;
+    assert.deepEqual(modelSteps(topic), ["平均分成 2 份，每份是 2 份中的 1 份", "1/2"]);
+    const bare = { ...topic, solution_steps: undefined };
+    assert.deepEqual(modelSteps(bare), ["1/2"]);
+  });
+  it("全部 90 个单元母题都有至少两步解答，末步即诊断题答案", () => {
+    const units = [...new Set(TAXONOMY_TOPICS.map((t) => t.kaiqiao_unit).filter(Boolean))];
+    assert.equal(units.length, 90);
+    for (const unit of units) {
+      const topic = modelTopic(topicsByUnit(unit!));
+      assert.ok(topic, `单元 ${unit} 没有母题`);
+      const steps = modelSteps(topic!);
+      assert.ok(steps.length >= 2, `母题 ${topic!.id} 只有 ${steps.length} 步`);
+      assert.equal(steps[steps.length - 1], topic!.diagnostic_question.answer);
+      assert.ok(steps.every((s) => s.trim().length > 0), `母题 ${topic!.id} 有空步骤`);
+    }
   });
 });

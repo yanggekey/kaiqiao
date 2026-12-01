@@ -16,6 +16,8 @@ export interface TaxonomyTopic {
   description: string;
   mastery_criteria: string[];
   diagnostic_question: TaxonomyDiagnosticQuestion;
+  /** 开窍自写的多步解答（仅各单元母题知识点有；末步与诊断题答案一致）。上游数据无此字段。 */
+  solution_steps?: string[];
   standards: string[];
   /** 对应的开窍课程单元 id（如 pep24-3a-6）；未挂上的为 null（沪教版特色内容） */
   kaiqiao_unit: string | null;
@@ -89,6 +91,13 @@ export function modelTopic(topics: TaxonomyTopic[]): TaxonomyTopic | undefined {
 export function splitAnswerSteps(answer: string): string[] {
   const parts = answer.split(/[；。]/).map((s) => s.trim()).filter(Boolean);
   return parts.length > 0 ? parts : [answer];
+}
+
+/** 母题精讲的步骤：优先用自写的 solution_steps；没有时退回答案自然分句。 */
+export function modelSteps(topic: TaxonomyTopic): string[] {
+  const steps = (topic.solution_steps ?? []).map((s) => s.trim()).filter(Boolean);
+  if (steps.length > 0) return steps;
+  return splitAnswerSteps(topic.diagnostic_question.answer);
 }
 
 /** 取某知识点的先修 id 列表（按数据原顺序；soft/hard 不区分）。 */
