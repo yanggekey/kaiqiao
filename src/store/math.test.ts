@@ -76,6 +76,18 @@ describe("练习状态与计分", () => {
     state().setGrade(5);
     assert.equal(state().dailyByGrade["5"], undefined);
   });
+  it("课堂内切年级只同步练习年级，不回首页、不清进行中的练习", () => {
+    state().setGrade(3); state().go("class"); state().startDaily();
+    assert.equal(state().screen, "play");
+    assert.ok(state().session);
+    state().setGradeQuiet(4);
+    assert.equal(state().selectedGrade, 4);
+    assert.equal(state().screen, "play");
+    assert.ok(state().session);
+    assert.equal(JSON.parse(storage.get(SAVE_KEY)!).selectedGrade, 4);
+    state().setGradeQuiet(7 as Grade);
+    assert.equal(state().selectedGrade, 4);
+  });
   it("空白限时结束不计打卡，大时间间隔立即结算且不重复", () => {
     state().startSprint(); state().tickSprint(500);
     assert.equal(state().screen, "result");

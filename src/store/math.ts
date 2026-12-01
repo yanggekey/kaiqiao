@@ -71,6 +71,8 @@ type MathState = PersistShape & {
   /** 恢复备份后加一，让仍挂在页面上的一周记录、课堂汇总重新读取。 */
   archiveEpoch: number;
   setGrade: (grade: Grade) => void;
+  /** 只改练习年级，不动当前页面与进行中的练习：供课堂页切年级时同步顶栏用。setGrade 会回首页、清掉进行中的练习，课堂内切年级不能用它。 */
+  setGradeQuiet: (grade: Grade) => void;
   restore: (data: PersistShape, extras?: BackupExtras | null) => boolean;
   hydrate: () => void;
   persist: () => void;
@@ -259,6 +261,11 @@ export const useMath = create<MathState>((set, get) => ({
   setGrade: (grade) => {
     if (![1, 2, 3, 4, 5, 6].includes(grade)) return;
     set({ selectedGrade: grade, session: null, duel: null, sprintRemain: 0, screen: "home" });
+    get().persist();
+  },
+  setGradeQuiet: (grade) => {
+    if (![1, 2, 3, 4, 5, 6].includes(grade)) return;
+    set({ selectedGrade: grade });
     get().persist();
   },
   restore: (data, extras = null) => {

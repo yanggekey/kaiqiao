@@ -1,5 +1,5 @@
-const CACHE = 'kaiqiao-79b319975159';
-const ASSETS = ["./","./index.html","./manifest.webmanifest","./assets/index-B1w_B3Pw.js","./assets/index-WghXAq1J.css","./assets/classroom-0ZQZHqX3.js"];
+const CACHE = 'kaiqiao-c975f76e3d07';
+const ASSETS = ["./","./index.html","./manifest.webmanifest","./assets/index-Bp0-N7oj.js","./assets/index-WghXAq1J.css","./assets/classroom-DclSqYBg.js"];
 // 新版本装好后等待，不自动接管；页面提示后由用户点「更新」（SKIP_WAITING），或所有标签页关闭后自然生效。
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
