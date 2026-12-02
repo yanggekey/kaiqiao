@@ -13,14 +13,14 @@ try {
     const meta = Object.fromEntries([...doc.head.querySelectorAll('meta[name], meta[property]')].map(node => [node.getAttribute('name') || node.getAttribute('property'), node.content]));
     return { title: doc.title, meta };
   }, html);
-  assert.equal(head.title, '全览数学练习_小学1-6年级人教版跟练｜养习');
+  assert.equal(head.title, '全览数学｜小学1-6年级人教版同步练习');
   assert.ok(head.meta.description.length <= 80);
   for (const key of ['og:title', 'twitter:title']) assert.equal(head.meta[key], head.title);
   for (const key of ['og:description', 'twitter:description']) assert.equal(head.meta[key], head.meta.description);
   assert.equal(head.meta['og:url'], 'https://www.yanghat.cn/');
   assert.equal(head.meta['og:type'], 'website');
-  assert.equal(head.meta['og:site_name'], '养习');
-  assert.equal(head.meta['og:image'], 'https://www.yanghat.cn/assets/og-cover-20261029.jpg');
+  assert.equal(head.meta['og:site_name'], '全览数学');
+  assert.equal(head.meta['og:image'], 'https://www.yanghat.cn/assets/og-cover-20261203.jpg');
   assert.equal(head.meta['twitter:image'], head.meta['og:image']);
   assert.equal(head.meta['og:image:width'], '1200');
   assert.equal(head.meta['og:image:height'], '630');
