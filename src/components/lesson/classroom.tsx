@@ -2,8 +2,8 @@ import { track } from "@/lib/telemetry";
 import { ConfirmAction } from "@/components/ui/confirm-action";
 import { useEffect, useMemo, useReducer, useRef, useState, type ComponentType } from "react";
 import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageCircle, Presentation, ShieldAlert } from "lucide-react";
-import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params } from "@/lib/lesson/demos";
-import { EDITIONS, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
+import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
+import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
 import { modelSteps, modelTopic, topicsByUnit, topoSortTopics, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { hasTopicQuestions } from "@/lib/lesson/taxonomy-questions";
 import { gradeStyle } from "@/lib/lesson/grade-style";
@@ -72,12 +72,9 @@ export function Classroom() {
   const storeGrade = useMath((s) => s.selectedGrade);
   const [grade, setGrade] = useState<Grade>(storeGrade);
   const [term, setTerm] = useState<Term>("上");
-  const subject = "math" as const;
+  const [subject, setSubject] = useState<Subject>("math");
   const [editionId, setEditionId] = useState("pep-math");
-  const [open, setOpen] = useState<{ demo: DemoId; unit: string; unitId?: string; grade?: Grade; preset?: Params } | null>(() => {
-    const pending = peekLesson();
-    return pending && DEMOS[pending.demo].subject === "math" ? pending : null;
-  });
+  const [open, setOpen] = useState<{ demo: DemoId; unit: string; unitId?: string; grade?: Grade; preset?: Params } | null>(() => peekLesson());
   useEffect(() => { clearLesson(); }, []);
   const editions = editionsFor(subject);
   const edition = EDITIONS.find((e) => e.id === editionId && e.subject === subject) ?? editions[0];
@@ -101,12 +98,14 @@ export function Classroom() {
 
   if (open) return <LessonView demo={open.demo} grade={open.grade ?? grade} unitTitle={open.unit} unitId={open.unitId} preset={open.preset} onBack={() => { setOpen(null); window.scrollTo({ top: 0, behavior: "instant" }); }} />;
 
+  const chooseSubject = (s: Subject) => { setSubject(s); setEditionId(editionsFor(s)[0].id); };
   return <div className="page-enter classroom">
     <PageHeading eyebrow="看见知识 · 动手操作 · 讲给自己听" title="互动课堂" description="选年级、学期和教材，打开带动画板书的课。每节课都能暂停、回放，也能自己动手试。" />
     <section className="class-picker" aria-label="选择课程">
       <div className="class-row" role="group" aria-label="年级">{([1, 2, 3, 4, 5, 6] as Grade[]).map((g) => <button key={g} type="button" aria-pressed={grade === g} onClick={() => { track("grade_select", g); setGrade(g); setStoreGradeQuiet(g); }}>{GRADE_LABEL[g]}</button>)}</div>
       <div className="class-row">
         <div role="group" aria-label="学期" className="class-seg">{(["上", "下"] as Term[]).map((t) => <button key={t} type="button" aria-pressed={term === t} onClick={() => setTerm(t)}>{`${t}册`}</button>)}</div>
+        <div role="group" aria-label="学科" className="class-seg">{(["math", "science"] as Subject[]).map((s) => <button key={s} type="button" aria-pressed={subject === s} onClick={() => chooseSubject(s)}>{SUBJECT_LABEL[s]}</button>)}</div>
         <label className="class-edition">教材<select value={edition.id} onChange={(e) => setEditionId(e.target.value)}>{editions.map((e) => <option key={e.id} value={e.id}>{e.name}{e.ready ? "" : "（暂未录入）"}</option>)}</select></label>
       </div>
       <p className="class-note">{style.label}：{style.tone}</p>
@@ -114,7 +113,7 @@ export function Classroom() {
     <p className="class-source">{edition.note}</p>
     {fallbackNote ? <p className="class-fallback" role="note">{fallbackNote}</p> : null}
     {!edition.ready ? <div className="class-empty"><BookOpen size={22} /><p>{edition.name}目录还没有录入。为避免把不同版本的内容混在一起，这里暂不显示课程。</p></div>
-      : units.length === 0 ? <div className="class-empty"><FlaskConical size={22} /><p>{GRADE_LABEL[grade]}{term}册暂时没有互动课。</p></div>
+      : units.length === 0 ? <div className="class-empty"><FlaskConical size={22} /><p>{GRADE_LABEL[grade]}{term}册的{SUBJECT_LABEL[subject]}暂时没有互动实验。{subject === "science" ? "可以换个学期看看。" : ""}</p></div>
       : <ol className="class-units">{units.map((u, i) => {
         const topics = unitTopics.get(u.id) ?? [];
         return <li key={u.id} className={cn("class-unit", u.demos?.length && "has-demo")}>
@@ -126,7 +125,7 @@ export function Classroom() {
       })}</ol>}
     {grade === 3 && subject === "math" ? <section className="class-lab-entry"><Lightbulb size={20} /><div><strong>三年级理解实验室</strong><small>18 个知识单元，配分步讲解、动手小实验和单元小测</small></div><button type="button" onClick={() => { setStoreGrade(3); go("learn"); }}>进入理解实验室</button></section> : null}
     <ClassLogCard log={log} onClear={() => { clearClassLog(safeLocalStorage()); setLog({}); }} />
-    <ImportPanel grade={grade} onOpen={(demo) => { if (DEMOS[demo].subject !== "math") return; const g = DEMOS[demo].grades.includes(grade) ? grade : DEMOS[demo].grades[0]; setOpen({ demo, unit: "导入资料", grade: g }); window.scrollTo({ top: 0, behavior: "instant" }); }} />
+    <ImportPanel grade={grade} onOpen={(demo) => { const g = DEMOS[demo].grades.includes(grade) ? grade : DEMOS[demo].grades[0]; setOpen({ demo, unit: "导入资料", grade: g }); window.scrollTo({ top: 0, behavior: "instant" }); }} />
   </div>;
 }
 
@@ -355,7 +354,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   return <div className={cn("page-enter lesson-view", reduceMotion && "reduce-motion")}>
     <button type="button" className="back-button" onClick={() => { aiRequests.cancel(); onBack(); }}><ArrowLeft size={17} />返回课程目录</button>
     <header className="lesson-head">
-      <p className="eyebrow">{GRADE_LABEL[grade]} · 数学 · {unitTitle}</p>
+      <p className="eyebrow">{GRADE_LABEL[grade]} · {def.subject === "math" ? "数学" : "科学"} · {unitTitle}</p>
       <h1>{def.title}</h1>
       <p>{def.summary}</p>
     </header>

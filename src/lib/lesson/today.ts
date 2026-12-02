@@ -29,10 +29,17 @@ function pick<T>(list: T[], d: Date, salt: number): T | undefined {
   return list[(dayIndex(d) + salt) % list.length];
 }
 
-/** 当天推荐：一节本年级的数学互动课。科学实验资源仍保留在仓库中，但不进入推荐。 */
-export function todayPicks(grade: Grade, d: Date): { math?: DemoDef } {
+/** 当天推荐：一节本年级的数学互动课 + 一个科学实验（本年级没有就取最接近的年级）。 */
+export function todayPicks(grade: Grade, d: Date): { math?: DemoDef; science?: DemoDef } {
   const math = DEMO_LIST.filter((x) => x.subject === "math" && x.grades.includes(grade));
-  return { math: pick(math, d, grade) };
+  let science = DEMO_LIST.filter((x) => x.subject === "science" && x.grades.includes(grade));
+  if (!science.length) {
+    const dist = (x: DemoDef) => Math.min(...x.grades.map((g) => Math.abs(g - grade)));
+    const all = DEMO_LIST.filter((x) => x.subject === "science");
+    const best = Math.min(...all.map(dist));
+    science = all.filter((x) => dist(x) === best);
+  }
+  return { math: pick(math, d, grade), science: pick(science, d, grade * 3 + 1) };
 }
 
 export function sameDay(a: Date, b: Date): boolean {
@@ -51,10 +58,7 @@ export function classSummary(log: ClassLog, now: Date): { today: boolean; attemp
 
 /** 从首页跳到课堂并直接打开某节课。只在内存中传递，不写入存档。 */
 let pending: { demo: DemoId; grade: Grade; unit: string } | null = null;
-export function requestLesson(demo: DemoId, grade: Grade, unit = "今日推荐"): void {
-  if (DEMOS[demo].subject !== "math") return;
-  pending = { demo, grade, unit };
-}
+export function requestLesson(demo: DemoId, grade: Grade, unit = "今日推荐"): void { pending = { demo, grade, unit }; }
 export function peekLesson() { return pending; }
 export function clearLesson(): void { pending = null; }
 
@@ -62,7 +66,7 @@ export function clearLesson(): void { pending = null; }
 export function lessonFromSearch(search: string): { demo: DemoId; grade: Grade } | null {
   const q = new URLSearchParams(search);
   const demo = q.get("lesson");
-  if (!isDemoId(demo) || DEMOS[demo].subject !== "math") return null;
+  if (!isDemoId(demo)) return null;
   const g = Number(q.get("grade"));
   const grades = DEMOS[demo].grades;
   return { demo, grade: (grades.includes(g as Grade) ? g : grades[0]) as Grade };

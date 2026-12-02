@@ -45,10 +45,10 @@ try {
   for (const t of ['上一节互动课', '完成每日练习']) await page.locator('.plan-step', { hasText: t }).waitFor();
   ok('首页显示今日学习计划三步与完成进度环');
   await page.screenshot({ path: `${out}/home-desktop.png`, fullPage: true });
-  const pickTitle = (await page.locator('.pick-math strong').innerText()).trim();
-  await page.locator('.pick-math').click();
+  const pickTitle = (await page.locator('.pick-science strong').innerText()).trim();
+  await page.locator('.pick-science').click();
   await page.getByRole('heading', { name: pickTitle }).waitFor();
-  ok(`点“今日推荐”数学互动课，直接打开《${pickTitle}》`);
+  ok(`点“今日推荐”科学实验，直接打开《${pickTitle}》`);
   await page.getByLabel('语音朗读老师的话').check();
   await page.getByRole('button', { name: '下一步' }).click();
   const said = await page.evaluate(() => window.__said);

@@ -8,17 +8,14 @@ import { LEARNING_UNITS } from "../math/units.ts";
 
 const read = (p: string) => readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8");
 const readme = read("README.md"), changelog = read("CHANGELOG.md"), usage = read("USAGE.md"), notes = read("public/使用说明.txt"), pkg = JSON.parse(read("package.json"));
-const math = DEMO_LIST.filter((d) => d.subject === "math").length;
+const math = DEMO_LIST.filter((d) => d.subject === "math").length, science = DEMO_LIST.filter((d) => d.subject === "science").length;
 
 describe("文档与实际功能一致", () => {
-  it("数学演示、出题模块、知识单元的数量，文档不再把产品写成科学课", () => {
-    assert.ok(readme.includes(`${math} 个数学演示`), "README 开头");
+  it("数学演示、科学实验、出题模块、知识单元的数量", () => {
+    assert.ok(readme.includes(`${math} 个数学演示、${science} 个科学实验`), "README 开头");
     assert.ok(readme.includes(`${CHAPTERS.length} 个出题模块、${LEARNING_UNITS.length} 个三年级原创知识单元`));
-    assert.ok(usage.includes(`${math} 个数学演示`), "USAGE");
-    assert.ok(notes.includes(`${math} 个数学演示`), "使用说明.txt");
-    for (const [name, doc] of [["README", readme], ["USAGE", usage], ["使用说明.txt", notes]]) {
-      assert.doesNotMatch(doc, /科学实验|科学小实验|数学与科学|数学或科学/, name);
-    }
+    assert.ok(usage.includes(`${math} 个数学演示和 ${science} 个科学实验`), "USAGE");
+    assert.ok(notes.includes(`${math} 个数学演示和 ${science} 个科学实验`), "使用说明.txt");
   });
   it("版本号一致", () => {
     assert.ok(usage.startsWith(`# 开窍数学 v${pkg.version} 使用指南`));

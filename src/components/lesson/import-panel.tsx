@@ -57,7 +57,7 @@ export function ImportPanel({ grade, onOpen }: { grade: Grade; onOpen: (demo: De
           {it.status === "needs-confirm" ? <label className="import-confirm"><input type="checkbox" checked={!!confirmed[it.line]} onChange={(e) => setConfirmed((c) => ({ ...c, [it.line]: e.target.checked }))} />我已核对原文无误</label> : null}
         </div>
         <span className="import-badge">{STATUS[it.status]}</span>
-        {it.demo && it.status === "ok" && DEMOS[it.demo].subject === "math" ? <button type="button" className="import-open" onClick={() => onOpen(it.demo!)}><Presentation size={14} />{DEMOS[it.demo].title}</button> : null}
+        {it.demo && it.status === "ok" ? <button type="button" className="import-open" onClick={() => onOpen(it.demo!)}><Presentation size={14} />{DEMOS[it.demo].title}</button> : null}
       </li>)}</ol>
     </div> : null}
   </section>;

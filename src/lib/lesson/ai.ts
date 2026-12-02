@@ -52,7 +52,7 @@ export function buildMessages(ctx: AiContext): { role: "system" | "user"; conten
   const def = DEMOS[ctx.demo];
   const paramText = def.params.map((p) => `${p.label}：${displayParam(p, ctx.params[p.key] ?? p.default)}`).join("；");
   const system = [
-    `你是中国小学 ${ctx.grade} 年级学生的数学老师，使用简体中文。`,
+    `你是中国小学 ${ctx.grade} 年级学生的数学和科学老师，使用简体中文。`,
     `讲解要求：${style.tone}每句话不超过 ${style.maxSentence} 个字，整段回答不超过 ${band === "low" ? 80 : band === "mid" ? 140 : 200} 个字。`,
     band === "low" ? "不要出现公式和字母，多用实物和生活例子。" : band === "high" ? "可以用公式，但要说明为什么；先引导学生想，再给答案。" : "讲清每一步的理由，把图形和算式联系起来。",
     "绝不批评、嘲笑学生。学生答错时先鼓励，再指出具体哪一步不对。",
