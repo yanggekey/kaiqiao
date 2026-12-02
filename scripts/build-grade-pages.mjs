@@ -8,7 +8,7 @@ const root='site/www.yanghat.cn';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names=['一','二','三','四','五','六'];
 for(let grade=1;grade<=6;grade++){
- const title=`小学${names[grade-1]}年级数学与科学目录｜养习开窍数学`;
+ const title=`小学${names[grade-1]}年级数学目录｜养习开窍数学`;
  const description=`浏览小学${names[grade-1]}年级上下册单元及互动课，参考人教版、教科版目录编排；请选择学校实际进度，目录对应尚需逐课核对。`;
  const canonical=`https://www.yanghat.cn/grade/${grade}/`;
  let content='';

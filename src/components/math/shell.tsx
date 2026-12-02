@@ -56,7 +56,7 @@ export function AppShell({ screen, children }: { screen: Screen; children: React
     <div className="workspace">
       {!focus ? <header className="topbar">
         <div className="mobile-brand"><LogoMark /><strong>开窍数学</strong></div>
-        <span className="desktop-context">小学数学与科学 · 学习空间</span>
+        <span className="desktop-context">小学数学 · 学习空间</span>
         <div className="topbar-actions"><HelpDialog /><GradePicker /><button type="button" className="icon-button" aria-label={muted ? "打开声音" : "关闭声音"} aria-pressed={!muted} onClick={() => { unlockAudio(); setMuted(!muted); }}>{muted ? <VolumeX size={19} /> : <Volume2 size={19} />}</button></div>
       </header> : null}
       <main className="main-content" ref={main} tabIndex={-1} aria-label="学习内容">
