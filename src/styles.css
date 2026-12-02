@@ -787,6 +787,34 @@ summary::-webkit-details-marker { display: none; }
 @media (max-width: 760px) { .week-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; } .week-bars { gap: 6px; } .week-bar { height: 70px; } }
 @media (prefers-reduced-motion: reduce) { .week-bar i { transition: none; } }
 
+/* 小灯笼打卡 */
+.lantern-card { margin-top: 18px; }
+.lantern-head { display: flex; gap: 16px; align-items: center; }
+.lantern-head .mascot { width: 74px; }
+.lantern-head h2 { margin: 0 0 4px; font-size: 18px; }
+.lantern-lead { margin: 0; font-size: 13px; line-height: 1.7; color: #476247; }
+.lantern-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.lantern-dots li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lantern-dots span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f1f4ec; color: #9aa591; font-size: 13px; }
+.lantern-dots li.is-lit span { background: #f0c96d; color: #7a5a17; }
+.lantern-dots li.is-today span { outline: 2px solid #285847; outline-offset: 2px; }
+.lantern-dots li.is-rest span { background: #eaf1e9; color: #285847; }
+.lantern-dots small { font-size: 10px; color: #616d66; }
+.lantern-dots li.is-today small { color: #285847; font-weight: 700; }
+.lantern-nums { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 13px; color: #476247; }
+.lantern-nums strong { color: #263e34; font-size: 15px; }
+.lantern-note { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: #68765e; }
+.lantern-rest { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef1eb; font-size: 12px; color: #476247; }
+.lantern-rest-days { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.lantern-rest-days button { min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid #d8e0d2; background: #fff; color: #476247; font-size: 12px; }
+.lantern-rest-days button[aria-pressed="true"] { background: #285847; border-color: #285847; color: #fff; }
+.lantern-rest-days button:disabled { opacity: .45; }
+.lantern-toast { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #fdf3d7; color: #7a5a17; font-size: 13px; line-height: 1.6; }
+.lantern-toast button { margin-left: auto; flex-shrink: 0; padding: 4px 10px; border-radius: 999px; border: 1px solid #d9c48a; background: #fff; color: #7a5a17; font-size: 12px; }
+.lantern-result { margin-top: 14px; padding: 16px; border-radius: 18px; background: #fdf6e3; color: #7a5a17; }
+.lantern-result .mascot { width: 84px; margin: 0 auto 4px; }
+.lantern-result p { margin: 0; font-size: 14px; line-height: 1.7; }
+
 /* v0.12 小数除法 */
 .ddiv{gap:12px}
 .ddiv-tip{margin:0;font-size:14px;color:#476247;text-align:center}

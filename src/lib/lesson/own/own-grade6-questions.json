@@ -1,0 +1,3808 @@
+[
+  {
+    "id": "own_g6_q001",
+    "point_id": "own_g6_001",
+    "kind": "frac_arith",
+    "stem": "9/10 × 5 = （ ）",
+    "answer": "9/2",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(9/10)*5"
+    }
+  },
+  {
+    "id": "own_g6_q002",
+    "point_id": "own_g6_001",
+    "kind": "frac_arith",
+    "stem": "1/3 × 4 = （ ）",
+    "answer": "4/3",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/3)*4"
+    }
+  },
+  {
+    "id": "own_g6_q003",
+    "point_id": "own_g6_001",
+    "kind": "frac_arith",
+    "stem": "一本书有 24 页，小红第一天看了它的 7/8，第一天看了多少页？",
+    "answer": "21",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "24*(7/8)"
+    }
+  },
+  {
+    "id": "own_g6_q004",
+    "point_id": "own_g6_001",
+    "kind": "frac_arith",
+    "stem": "5/8 × 4 = （ ）",
+    "answer": "5/2",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(5/8)*4"
+    }
+  },
+  {
+    "id": "own_g6_q005",
+    "point_id": "own_g6_002",
+    "kind": "frac_arith",
+    "stem": "3/8 × 1/3 = （ ）",
+    "answer": "1/8",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(3/8)*(1/3)"
+    }
+  },
+  {
+    "id": "own_g6_q006",
+    "point_id": "own_g6_002",
+    "kind": "frac_arith",
+    "stem": "2/9 × 1/2 = （ ）",
+    "answer": "1/9",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(2/9)*(1/2)"
+    }
+  },
+  {
+    "id": "own_g6_q007",
+    "point_id": "own_g6_002",
+    "kind": "frac_compare",
+    "stem": "在○里填上＞、＜或＝：7/10 × 1/2 ○ 7/10",
+    "answer": "<",
+    "verify": {
+      "kind": "frac_compare",
+      "a": "7/20",
+      "b": "7/10"
+    }
+  },
+  {
+    "id": "own_g6_q008",
+    "point_id": "own_g6_002",
+    "kind": "frac_arith",
+    "stem": "果园里有 32 棵果树，苹果树占了它的 1/4，苹果树有多少棵？",
+    "answer": "8",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "32*(1/4)"
+    }
+  },
+  {
+    "id": "own_g6_q009",
+    "point_id": "own_g6_003",
+    "kind": "frac_arith",
+    "stem": "5/9 × 3/4 = （ ）",
+    "answer": "5/12",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(5/9)*(3/4)"
+    }
+  },
+  {
+    "id": "own_g6_q010",
+    "point_id": "own_g6_003",
+    "kind": "frac_arith",
+    "stem": "1/6 × 3/10 = （ ）",
+    "answer": "1/20",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/6)*(3/10)"
+    }
+  },
+  {
+    "id": "own_g6_q011",
+    "point_id": "own_g6_003",
+    "kind": "frac_missing",
+    "stem": "2/5 × （ ） = 7/25",
+    "answer": "7/10",
+    "verify": {
+      "kind": "frac_missing",
+      "op": "*",
+      "a": "2/5",
+      "b": null,
+      "total": "7/25",
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g6_q012",
+    "point_id": "own_g6_003",
+    "kind": "frac_arith",
+    "stem": "一桶油重 27 千克，用去了它的 1/9，用去了多少千克？",
+    "answer": "3",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "27*(1/9)"
+    }
+  },
+  {
+    "id": "own_g6_q013",
+    "point_id": "own_g6_004",
+    "kind": "frac_arith",
+    "stem": "1/8 × 1/8 ＋ 3/8 = （ ）",
+    "answer": "25/64",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/8)*(1/8)+(3/8)"
+    }
+  },
+  {
+    "id": "own_g6_q014",
+    "point_id": "own_g6_004",
+    "kind": "frac_arith",
+    "stem": "9/10 × 5/8 － 3/10 = （ ）",
+    "answer": "21/80",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(9/10)*(5/8)-(3/10)"
+    }
+  },
+  {
+    "id": "own_g6_q015",
+    "point_id": "own_g6_004",
+    "kind": "frac_arith",
+    "stem": "5/9 ＋ 3/10 × 1/8 = （ ）",
+    "answer": "427/720",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(5/9)+(3/10)*(1/8)"
+    }
+  },
+  {
+    "id": "own_g6_q016",
+    "point_id": "own_g6_004",
+    "kind": "frac_arith",
+    "stem": "一堆煤有 100 吨，第一天运走了它的 1/10，第二天运走了第一天的 3/5，第二天运走了多少吨？",
+    "answer": "6",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "100*(1/10)*(3/5)"
+    }
+  },
+  {
+    "id": "own_g6_q017",
+    "point_id": "own_g6_005",
+    "kind": "frac_arith",
+    "stem": "一本书有 25 页，小红第一天看了它的 3/5，第一天看了多少页？",
+    "answer": "15",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "25*(3/5)"
+    }
+  },
+  {
+    "id": "own_g6_q018",
+    "point_id": "own_g6_005",
+    "kind": "frac_arith",
+    "stem": "一桶油重 45 千克，用去了它的 2/9，用去了多少千克？",
+    "answer": "10",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "45*(2/9)"
+    }
+  },
+  {
+    "id": "own_g6_q019",
+    "point_id": "own_g6_005",
+    "kind": "frac_arith",
+    "stem": "一根绳子长 27 米，用去了它的 5/9，用去了多少米？",
+    "answer": "15",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "27*(5/9)"
+    }
+  },
+  {
+    "id": "own_g6_q020",
+    "point_id": "own_g6_005",
+    "kind": "frac_arith",
+    "stem": "1/5 × 9/10 = （ ）",
+    "answer": "9/50",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/5)*(9/10)"
+    }
+  },
+  {
+    "id": "own_g6_q021",
+    "point_id": "own_g6_006",
+    "kind": "frac_arith",
+    "stem": "一堆煤有 150 吨，第一天运走了它的 1/5，第二天运走了第一天的 4/5，第二天运走了多少吨？",
+    "answer": "24",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "150*(1/5)*(4/5)"
+    }
+  },
+  {
+    "id": "own_g6_q022",
+    "point_id": "own_g6_006",
+    "kind": "frac_arith",
+    "stem": "一堆煤有 180 吨，第一天运走了它的 5/6，第二天运走了第一天的 7/10，第二天运走了多少吨？",
+    "answer": "105",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "180*(5/6)*(7/10)"
+    }
+  },
+  {
+    "id": "own_g6_q023",
+    "point_id": "own_g6_006",
+    "kind": "frac_arith",
+    "stem": "一本书有 150 页，小红第一天看了它的 9/10，第二天看了余下的 1/5，第二天看了多少页？",
+    "answer": "3",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "150*(1-9/10)*(1/5)"
+    }
+  },
+  {
+    "id": "own_g6_q024",
+    "point_id": "own_g6_006",
+    "kind": "frac_arith",
+    "stem": "一根绳子长 180 米，第一次用去它的 1/6，第二次用去第一次的 1/6，第二次用去多少米？",
+    "answer": "5",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "180*(1/6)*(1/6)"
+    }
+  },
+  {
+    "id": "own_g6_q025",
+    "point_id": "own_g6_007",
+    "kind": "direction",
+    "stem": "小明在小红的北偏西 20°方向 300 米处，小红在小明的（ ）。",
+    "answer": "南偏东 20°方向 300 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "北",
+      "d2": "西",
+      "angle": 20,
+      "dist": 300
+    }
+  },
+  {
+    "id": "own_g6_q026",
+    "point_id": "own_g6_007",
+    "kind": "direction",
+    "stem": "小明在小红的东偏南 45°方向 600 米处，小红在小明的（ ）。",
+    "answer": "西偏北 45°方向 600 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "东",
+      "d2": "南",
+      "angle": 45,
+      "dist": 600
+    }
+  },
+  {
+    "id": "own_g6_q027",
+    "point_id": "own_g6_007",
+    "kind": "choice",
+    "stem": "以学校为观测点，超市在东偏北 30°方向 200 米处，正确的描述是（ ）。",
+    "options": [
+      "北偏东 30°方向 200 米处",
+      "东偏北 30°方向 200 米处",
+      "东偏南 30°方向 200 米处"
+    ],
+    "answer": "东偏北 30°方向 200 米处",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "北偏东 30°方向 200 米处",
+        "东偏北 30°方向 200 米处",
+        "东偏南 30°方向 200 米处"
+      ],
+      "correct": 1,
+      "rule": "方向要先说东或西，再说偏北或偏南；角度是与东西方向的夹角。"
+    }
+  },
+  {
+    "id": "own_g6_q028",
+    "point_id": "own_g6_007",
+    "kind": "direction",
+    "stem": "小红在小明东偏南 60°方向，小明在小红（ ）方向。",
+    "answer": "西偏北 60°",
+    "verify": {
+      "kind": "direction",
+      "d1": "东",
+      "d2": "南",
+      "angle": 60
+    }
+  },
+  {
+    "id": "own_g6_q029",
+    "point_id": "own_g6_008",
+    "kind": "direction",
+    "stem": "小明在小红的北偏西 20°方向 500 米处，小红在小明的（ ）。",
+    "answer": "南偏东 20°方向 500 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "北",
+      "d2": "西",
+      "angle": 20,
+      "dist": 500
+    }
+  },
+  {
+    "id": "own_g6_q030",
+    "point_id": "own_g6_008",
+    "kind": "direction",
+    "stem": "小明在小红的北偏东 35°方向 500 米处，小红在小明的（ ）。",
+    "answer": "南偏西 35°方向 500 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "北",
+      "d2": "东",
+      "angle": 35,
+      "dist": 500
+    }
+  },
+  {
+    "id": "own_g6_q031",
+    "point_id": "own_g6_008",
+    "kind": "direction",
+    "stem": "小红在小明西偏南 50°方向，小明在小红（ ）方向。",
+    "answer": "东偏北 50°",
+    "verify": {
+      "kind": "direction",
+      "d1": "西",
+      "d2": "南",
+      "angle": 50
+    }
+  },
+  {
+    "id": "own_g6_q032",
+    "point_id": "own_g6_008",
+    "kind": "direction",
+    "stem": "小红在小明西偏南 60°方向，小明在小红（ ）方向。",
+    "answer": "东偏北 60°",
+    "verify": {
+      "kind": "direction",
+      "d1": "西",
+      "d2": "南",
+      "angle": 60
+    }
+  },
+  {
+    "id": "own_g6_q033",
+    "point_id": "own_g6_009",
+    "kind": "direction",
+    "stem": "小明在小红的北偏西 45°方向 500 米处，小红在小明的（ ）。",
+    "answer": "南偏东 45°方向 500 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "北",
+      "d2": "西",
+      "angle": 45,
+      "dist": 500
+    }
+  },
+  {
+    "id": "own_g6_q034",
+    "point_id": "own_g6_009",
+    "kind": "direction",
+    "stem": "小明在小红的东偏北 40°方向 300 米处，小红在小明的（ ）。",
+    "answer": "西偏南 40°方向 300 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "东",
+      "d2": "北",
+      "angle": 40,
+      "dist": 300
+    }
+  },
+  {
+    "id": "own_g6_q035",
+    "point_id": "own_g6_009",
+    "kind": "choice",
+    "stem": "小明从家出发，先向东走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆。下面哪条路线描述是正确的？",
+    "options": [
+      "先向东走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆",
+      "先向东走 300 米到学校，再向南偏东 30°方向走 200 米到图书馆",
+      "先向西走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆"
+    ],
+    "answer": "先向东走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "先向东走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆",
+        "先向东走 300 米到学校，再向南偏东 30°方向走 200 米到图书馆",
+        "先向西走 300 米到学校，再向北偏东 30°方向走 200 米到图书馆"
+      ],
+      "correct": 0,
+      "rule": "按行走顺序说清每一段的方向和距离，第一段向东，第二段向北偏东。"
+    }
+  },
+  {
+    "id": "own_g6_q036",
+    "point_id": "own_g6_009",
+    "kind": "direction",
+    "stem": "小红在小明东偏北 20°方向，小明在小红（ ）方向。",
+    "answer": "西偏南 20°",
+    "verify": {
+      "kind": "direction",
+      "d1": "东",
+      "d2": "北",
+      "angle": 20
+    }
+  },
+  {
+    "id": "own_g6_q037",
+    "point_id": "own_g6_010",
+    "kind": "reciprocal",
+    "stem": "2/9 的倒数是（ ）。",
+    "answer": "9/2",
+    "verify": {
+      "kind": "reciprocal",
+      "value": "2/9"
+    }
+  },
+  {
+    "id": "own_g6_q038",
+    "point_id": "own_g6_010",
+    "kind": "reciprocal",
+    "stem": "2/7 的倒数是（ ）。",
+    "answer": "7/2",
+    "verify": {
+      "kind": "reciprocal",
+      "value": "2/7"
+    }
+  },
+  {
+    "id": "own_g6_q039",
+    "point_id": "own_g6_010",
+    "kind": "reciprocal",
+    "stem": "8 的倒数是（ ）。",
+    "answer": "1/8",
+    "verify": {
+      "kind": "reciprocal",
+      "value": "8"
+    }
+  },
+  {
+    "id": "own_g6_q040",
+    "point_id": "own_g6_010",
+    "kind": "choice",
+    "stem": "下面哪两个数互为倒数？",
+    "options": [
+      "2/5 和 5/3",
+      "7/8 和 8/6",
+      "3/4 和 4/3"
+    ],
+    "answer": "3/4 和 4/3",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2/5 和 5/3",
+        "7/8 和 8/6",
+        "3/4 和 4/3"
+      ],
+      "correct": 2,
+      "rule": "乘积是 1 的两个数互为倒数，3/4 × 4/3 = 1。"
+    }
+  },
+  {
+    "id": "own_g6_q041",
+    "point_id": "own_g6_011",
+    "kind": "frac_arith",
+    "stem": "1/3 ÷ 5 = （ ）",
+    "answer": "1/15",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/3)/5"
+    }
+  },
+  {
+    "id": "own_g6_q042",
+    "point_id": "own_g6_011",
+    "kind": "frac_arith",
+    "stem": "3/5 ÷ 4 = （ ）",
+    "answer": "3/20",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(3/5)/4"
+    }
+  },
+  {
+    "id": "own_g6_q043",
+    "point_id": "own_g6_011",
+    "kind": "frac_arith",
+    "stem": "5/6 ÷ 6 = （ ）",
+    "answer": "5/36",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(5/6)/6"
+    }
+  },
+  {
+    "id": "own_g6_q044",
+    "point_id": "own_g6_011",
+    "kind": "frac_arith",
+    "stem": "把 1/10 米长的绳子平均剪成 2 段，每段长多少米？",
+    "answer": "1/20",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/10)/2"
+    }
+  },
+  {
+    "id": "own_g6_q045",
+    "point_id": "own_g6_012",
+    "kind": "frac_arith",
+    "stem": "1/3 ÷ 2/5 = （ ）",
+    "answer": "5/6",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/3)/(2/5)"
+    }
+  },
+  {
+    "id": "own_g6_q046",
+    "point_id": "own_g6_012",
+    "kind": "frac_arith",
+    "stem": "1/10 ÷ 3/4 = （ ）",
+    "answer": "2/15",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/10)/(3/4)"
+    }
+  },
+  {
+    "id": "own_g6_q047",
+    "point_id": "own_g6_012",
+    "kind": "frac_arith",
+    "stem": "1/6 ÷ 2/9 = （ ）",
+    "answer": "3/4",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/6)/(2/9)"
+    }
+  },
+  {
+    "id": "own_g6_q048",
+    "point_id": "own_g6_012",
+    "kind": "frac_missing",
+    "stem": "3/8 ÷ （ ） = 5/8",
+    "answer": "3/5",
+    "verify": {
+      "kind": "frac_missing",
+      "op": "/",
+      "a": "3/8",
+      "b": null,
+      "total": "5/8",
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g6_q049",
+    "point_id": "own_g6_013",
+    "kind": "frac_arith",
+    "stem": "1/4 ÷ 1/4 ＋ 2/7 = （ ）",
+    "answer": "9/7",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/4)/(1/4)+(2/7)"
+    }
+  },
+  {
+    "id": "own_g6_q050",
+    "point_id": "own_g6_013",
+    "kind": "frac_arith",
+    "stem": "1/9 × 3/8 ÷ 1/5 = （ ）",
+    "answer": "5/24",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/9)*(3/8)/(1/5)"
+    }
+  },
+  {
+    "id": "own_g6_q051",
+    "point_id": "own_g6_013",
+    "kind": "frac_arith",
+    "stem": "3/8 ＋ 3/4 － 2/9 = （ ）",
+    "answer": "65/72",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(3/8)+(3/4)-(2/9)"
+    }
+  },
+  {
+    "id": "own_g6_q052",
+    "point_id": "own_g6_013",
+    "kind": "frac_arith",
+    "stem": "小明身高 20 厘米，是爸爸身高的 4/5，爸爸身高多少厘米？",
+    "answer": "25",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "20/(4/5)"
+    }
+  },
+  {
+    "id": "own_g6_q053",
+    "point_id": "own_g6_014",
+    "kind": "frac_arith",
+    "stem": "小明身高 30 厘米，是爸爸身高的 3/4，爸爸身高多少厘米？",
+    "answer": "40",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "30/(3/4)"
+    }
+  },
+  {
+    "id": "own_g6_q054",
+    "point_id": "own_g6_014",
+    "kind": "frac_arith",
+    "stem": "一本书已经看了 63 页，正好是全书的 7/10，这本书一共有多少页？",
+    "answer": "90",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "63/(7/10)"
+    }
+  },
+  {
+    "id": "own_g6_q055",
+    "point_id": "own_g6_014",
+    "kind": "frac_arith",
+    "stem": "小明身高 36 厘米，是爸爸身高的 1/2，爸爸身高多少厘米？",
+    "answer": "72",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "36/(1/2)"
+    }
+  },
+  {
+    "id": "own_g6_q056",
+    "point_id": "own_g6_014",
+    "kind": "frac_arith",
+    "stem": "1/8 ÷ 3/5 = （ ）",
+    "answer": "5/24",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(1/8)/(3/5)"
+    }
+  },
+  {
+    "id": "own_g6_q057",
+    "point_id": "own_g6_015",
+    "kind": "frac_arith",
+    "stem": "甲、乙两数的和是 66，甲数是乙数的 2/9，乙数是多少？",
+    "answer": "54",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "66/(1+2/9)"
+    }
+  },
+  {
+    "id": "own_g6_q058",
+    "point_id": "own_g6_015",
+    "kind": "frac_arith",
+    "stem": "甲、乙两数的和是 68，甲数是乙数的 7/10，乙数是多少？",
+    "answer": "40",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "68/(1+7/10)"
+    }
+  },
+  {
+    "id": "own_g6_q059",
+    "point_id": "own_g6_015",
+    "kind": "frac_arith",
+    "stem": "一本书已经看了 63 页，正好是全书的 7/8，这本书一共有多少页？",
+    "answer": "72",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "63/(7/8)"
+    }
+  },
+  {
+    "id": "own_g6_q060",
+    "point_id": "own_g6_015",
+    "kind": "frac_missing",
+    "stem": "（ ） ÷ 3/5 = 25/27",
+    "answer": "5/9",
+    "verify": {
+      "kind": "frac_missing",
+      "op": "/",
+      "a": null,
+      "b": "3/5",
+      "total": "25/27",
+      "missing": "a"
+    }
+  },
+  {
+    "id": "own_g6_q061",
+    "point_id": "own_g6_016",
+    "kind": "ratio_value",
+    "stem": "求比值：5:3 = （ ）",
+    "answer": "5/3",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 5,
+      "b": 3
+    }
+  },
+  {
+    "id": "own_g6_q062",
+    "point_id": "own_g6_016",
+    "kind": "ratio_value",
+    "stem": "求比值：13:9 = （ ）",
+    "answer": "13/9",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 13,
+      "b": 9
+    }
+  },
+  {
+    "id": "own_g6_q063",
+    "point_id": "own_g6_016",
+    "kind": "ratio_value",
+    "stem": "小明 4 分钟跑了 887 米，小明跑步的路程与时间的比值是（ ）。",
+    "answer": "887/4",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 887,
+      "b": 4
+    }
+  },
+  {
+    "id": "own_g6_q064",
+    "point_id": "own_g6_016",
+    "kind": "choice",
+    "stem": "3:4 的前项是（ ），后项是（ ）。",
+    "options": [
+      "3 和 4",
+      "4 和 3",
+      "3 和 3"
+    ],
+    "answer": "3 和 4",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "3 和 4",
+        "4 和 3",
+        "3 和 3"
+      ],
+      "correct": 0,
+      "rule": "比号前面的数是前项，比号后面的数是后项。"
+    }
+  },
+  {
+    "id": "own_g6_q065",
+    "point_id": "own_g6_017",
+    "kind": "ratio",
+    "stem": "化简比：18:9 = （ ）",
+    "answer": "2:1",
+    "verify": {
+      "kind": "ratio",
+      "a": 18,
+      "b": 9
+    }
+  },
+  {
+    "id": "own_g6_q066",
+    "point_id": "own_g6_017",
+    "kind": "ratio",
+    "stem": "化简比：3/5:4/5 = （ ）",
+    "answer": "3:4",
+    "verify": {
+      "kind": "ratio",
+      "a": "3/5",
+      "b": "4/5"
+    }
+  },
+  {
+    "id": "own_g6_q067",
+    "point_id": "own_g6_017",
+    "kind": "ratio",
+    "stem": "化简比：0.5:0.6 = （ ）",
+    "answer": "5:6",
+    "verify": {
+      "kind": "ratio",
+      "a": "0.5",
+      "b": "0.6"
+    }
+  },
+  {
+    "id": "own_g6_q068",
+    "point_id": "own_g6_017",
+    "kind": "ratio",
+    "stem": "化简比：30:20 = （ ）",
+    "answer": "3:2",
+    "verify": {
+      "kind": "ratio",
+      "a": 30,
+      "b": 20
+    }
+  },
+  {
+    "id": "own_g6_q069",
+    "point_id": "own_g6_018",
+    "kind": "ratio_value",
+    "stem": "求比值：9:2 = （ ）",
+    "answer": "9/2",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 9,
+      "b": 2
+    }
+  },
+  {
+    "id": "own_g6_q070",
+    "point_id": "own_g6_018",
+    "kind": "ratio_value",
+    "stem": "求比值：1/2:3/8 = （ ）",
+    "answer": "4/3",
+    "verify": {
+      "kind": "ratio_value",
+      "a": "1/2",
+      "b": "3/8"
+    }
+  },
+  {
+    "id": "own_g6_q071",
+    "point_id": "own_g6_018",
+    "kind": "ratio_value",
+    "stem": "求比值：6:13 = （ ）",
+    "answer": "6/13",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 6,
+      "b": 13
+    }
+  },
+  {
+    "id": "own_g6_q072",
+    "point_id": "own_g6_018",
+    "kind": "choice",
+    "stem": "3:4 的比值是（ ）。",
+    "options": [
+      "4/3",
+      "3/4",
+      "3:4"
+    ],
+    "answer": "3/4",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "4/3",
+        "3/4",
+        "3:4"
+      ],
+      "correct": 1,
+      "rule": "比值是前项除以后项的商，3÷4＝3/4；化简比的结果还是一个比。"
+    }
+  },
+  {
+    "id": "own_g6_q073",
+    "point_id": "own_g6_019",
+    "kind": "ratio_alloc",
+    "stem": "把 30 个苹果按 2:3 分给甲、乙两人，甲分到（ ）个。",
+    "answer": 12,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 30,
+      "parts": [
+        2,
+        3
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q074",
+    "point_id": "own_g6_019",
+    "kind": "ratio_alloc",
+    "stem": "把 48 个苹果按 3:5 分给甲、乙两人，甲分到（ ）个。",
+    "answer": 18,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 48,
+      "parts": [
+        3,
+        5
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q075",
+    "point_id": "own_g6_019",
+    "kind": "ratio_alloc",
+    "stem": "学校把 90 盆花按 1:2 分给一班和二班，一班分到（ ）盆。",
+    "answer": 30,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 90,
+      "parts": [
+        1,
+        2
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q076",
+    "point_id": "own_g6_019",
+    "kind": "ratio_alloc",
+    "stem": "把 49 本书按 3:4 分给甲、乙两组，甲组分到（ ）本。",
+    "answer": 21,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 49,
+      "parts": [
+        3,
+        4
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q077",
+    "point_id": "own_g6_020",
+    "kind": "ratio_part",
+    "stem": "甲、乙两数的比是 3:5，甲数是 39，乙数是（ ）。",
+    "answer": 65,
+    "verify": {
+      "kind": "ratio_part",
+      "value": 39,
+      "from_part": 3,
+      "to_part": 5
+    }
+  },
+  {
+    "id": "own_g6_q078",
+    "point_id": "own_g6_020",
+    "kind": "ratio_part",
+    "stem": "甲、乙两数的比是 2:3，甲数是 20，乙数是（ ）。",
+    "answer": 30,
+    "verify": {
+      "kind": "ratio_part",
+      "value": 20,
+      "from_part": 2,
+      "to_part": 3
+    }
+  },
+  {
+    "id": "own_g6_q079",
+    "point_id": "own_g6_020",
+    "kind": "ratio_alloc",
+    "stem": "调制 50 毫升的蜂蜜水，蜂蜜和水的比是 2:3，需要蜂蜜（ ）毫升。",
+    "answer": 20,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 50,
+      "parts": [
+        2,
+        3
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q080",
+    "point_id": "own_g6_020",
+    "kind": "ratio_value",
+    "stem": "求比值：8:5 = （ ）",
+    "answer": "8/5",
+    "verify": {
+      "kind": "ratio_value",
+      "a": 8,
+      "b": 5
+    }
+  },
+  {
+    "id": "own_g6_q081",
+    "point_id": "own_g6_021",
+    "kind": "choice",
+    "stem": "同一个圆里，直径是半径的（ ）倍。",
+    "options": [
+      1,
+      3,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1,
+        3,
+        2
+      ],
+      "correct": 2,
+      "rule": "同一圆里，直径等于半径的 2 倍。"
+    }
+  },
+  {
+    "id": "own_g6_q082",
+    "point_id": "own_g6_021",
+    "kind": "choice",
+    "stem": "圆有（ ）条对称轴。",
+    "options": [
+      "4",
+      "无数",
+      "2"
+    ],
+    "answer": "无数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "4",
+        "无数",
+        "2"
+      ],
+      "correct": 1,
+      "rule": "圆是轴对称图形，任何一条直径所在的直线都是它的对称轴，有无数条。"
+    }
+  },
+  {
+    "id": "own_g6_q083",
+    "point_id": "own_g6_021",
+    "kind": "choice",
+    "stem": "圆心决定圆的（ ），半径决定圆的（ ）。",
+    "options": [
+      "位置和位置",
+      "位置和大小",
+      "大小和位置"
+    ],
+    "answer": "位置和大小",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "位置和位置",
+        "位置和大小",
+        "大小和位置"
+      ],
+      "correct": 1,
+      "rule": "圆心决定圆的位置，半径决定圆的大小。"
+    }
+  },
+  {
+    "id": "own_g6_q084",
+    "point_id": "own_g6_021",
+    "kind": "choice",
+    "stem": "画圆时，圆规两脚间的距离是圆的（ ）。",
+    "options": [
+      "直径",
+      "周长",
+      "半径"
+    ],
+    "answer": "半径",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "直径",
+        "周长",
+        "半径"
+      ],
+      "correct": 2,
+      "rule": "画圆时圆规两脚间的距离就是圆的半径。"
+    }
+  },
+  {
+    "id": "own_g6_q085",
+    "point_id": "own_g6_022",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 7 厘米，它的周长是（ ）厘米。",
+    "answer": 43.96,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*7"
+    }
+  },
+  {
+    "id": "own_g6_q086",
+    "point_id": "own_g6_022",
+    "kind": "dec_arith",
+    "stem": "圆的直径是 7 厘米，它的周长是（ ）厘米。",
+    "answer": 21.98,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*7"
+    }
+  },
+  {
+    "id": "own_g6_q087",
+    "point_id": "own_g6_022",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 3 厘米，它的周长是（ ）厘米。",
+    "answer": 18.84,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*3"
+    }
+  },
+  {
+    "id": "own_g6_q088",
+    "point_id": "own_g6_022",
+    "kind": "dec_arith",
+    "stem": "一辆自行车车轮的直径是 0.5 米，车轮滚动 89 圈，前进（ ）米。",
+    "answer": 139.73,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*0.5*89"
+    }
+  },
+  {
+    "id": "own_g6_q089",
+    "point_id": "own_g6_023",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 7 厘米，它的面积是（ ）平方厘米。",
+    "answer": 153.86,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*7*7"
+    }
+  },
+  {
+    "id": "own_g6_q090",
+    "point_id": "own_g6_023",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 6 厘米，它的面积是（ ）平方厘米。",
+    "answer": 113.04,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*6*6"
+    }
+  },
+  {
+    "id": "own_g6_q091",
+    "point_id": "own_g6_023",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 3 厘米，它的面积是（ ）平方厘米。",
+    "answer": 28.26,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3"
+    }
+  },
+  {
+    "id": "own_g6_q092",
+    "point_id": "own_g6_023",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 4 厘米，它的面积是（ ）平方厘米。",
+    "answer": 50.24,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*4*4"
+    }
+  },
+  {
+    "id": "own_g6_q093",
+    "point_id": "own_g6_024",
+    "kind": "dec_arith",
+    "stem": "一个圆环，外圆半径是 7 厘米，内圆半径是 5 厘米，这个圆环的面积是（ ）平方厘米。",
+    "answer": 75.36,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*(7*7-5*5)"
+    }
+  },
+  {
+    "id": "own_g6_q094",
+    "point_id": "own_g6_024",
+    "kind": "dec_arith",
+    "stem": "一个圆环，外圆半径是 6 厘米，内圆半径是 5 厘米，这个圆环的面积是（ ）平方厘米。",
+    "answer": 34.54,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*(6*6-5*5)"
+    }
+  },
+  {
+    "id": "own_g6_q095",
+    "point_id": "own_g6_024",
+    "kind": "dec_arith",
+    "stem": "一个圆环，外圆半径是 3 厘米，内圆半径是 2 厘米，这个圆环的面积是（ ）平方厘米。",
+    "answer": 15.7,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*(3*3-2*2)"
+    }
+  },
+  {
+    "id": "own_g6_q096",
+    "point_id": "own_g6_024",
+    "kind": "dec_arith",
+    "stem": "一个圆环，外圆半径是 7 厘米，内圆半径是 2 厘米，这个圆环的面积是（ ）平方厘米。",
+    "answer": 141.3,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*(7*7-2*2)"
+    }
+  },
+  {
+    "id": "own_g6_q097",
+    "point_id": "own_g6_025",
+    "kind": "dec_arith",
+    "stem": "边长 10 厘米的正方形里有一个最大的圆，阴影部分的面积是（ ）平方厘米。",
+    "answer": 21.5,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "10*10-3.14*5*5"
+    }
+  },
+  {
+    "id": "own_g6_q098",
+    "point_id": "own_g6_025",
+    "kind": "dec_arith",
+    "stem": "长 12 厘米、宽 6 厘米的长方形里画一个最大的圆，剩下的面积是（ ）平方厘米。",
+    "answer": 43.74,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "12*6-3.14*3*3"
+    }
+  },
+  {
+    "id": "own_g6_q099",
+    "point_id": "own_g6_025",
+    "kind": "dec_arith",
+    "stem": "边长 8 厘米的正方形里有一个最大的圆，阴影部分的面积是（ ）平方厘米。",
+    "answer": 13.76,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "8*8-3.14*4*4"
+    }
+  },
+  {
+    "id": "own_g6_q100",
+    "point_id": "own_g6_025",
+    "kind": "dec_arith",
+    "stem": "长 8 厘米、宽 4 厘米的长方形里画一个最大的圆，剩下的面积是（ ）平方厘米。",
+    "answer": 19.44,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "8*4-3.14*2*2"
+    }
+  },
+  {
+    "id": "own_g6_q101",
+    "point_id": "own_g6_026",
+    "kind": "dec_arith",
+    "stem": "一辆自行车车轮的直径是 0.5 米，车轮滚动 61 圈，前进（ ）米。",
+    "answer": 95.77,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*0.5*61"
+    }
+  },
+  {
+    "id": "own_g6_q102",
+    "point_id": "own_g6_026",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 5 厘米，它的面积是（ ）平方厘米。",
+    "answer": 78.5,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*5*5"
+    }
+  },
+  {
+    "id": "own_g6_q103",
+    "point_id": "own_g6_026",
+    "kind": "dec_arith",
+    "stem": "圆的直径是 30 厘米，它的周长是（ ）厘米。",
+    "answer": 94.2,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*30"
+    }
+  },
+  {
+    "id": "own_g6_q104",
+    "point_id": "own_g6_026",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 10 厘米，它的周长是（ ）厘米。",
+    "answer": 62.8,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*10"
+    }
+  },
+  {
+    "id": "own_g6_q105",
+    "point_id": "own_g6_027",
+    "kind": "choice",
+    "stem": "百分数表示（ ）。",
+    "options": [
+      "两个数的和是多少",
+      "一个数是多少",
+      "一个数是另一个数的百分之几"
+    ],
+    "answer": "一个数是另一个数的百分之几",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "两个数的和是多少",
+        "一个数是多少",
+        "一个数是另一个数的百分之几"
+      ],
+      "correct": 2,
+      "rule": "百分数表示一个数是另一个数的百分之几，也叫百分率或百分比。"
+    }
+  },
+  {
+    "id": "own_g6_q106",
+    "point_id": "own_g6_027",
+    "kind": "choice",
+    "stem": "百分之二十五写作（ ）。",
+    "options": [
+      "25%",
+      "0.25",
+      "25"
+    ],
+    "answer": "25%",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "25%",
+        "0.25",
+        "25"
+      ],
+      "correct": 0,
+      "rule": "百分之二十五写作 25%，百分号在数的后面。"
+    }
+  },
+  {
+    "id": "own_g6_q107",
+    "point_id": "own_g6_027",
+    "kind": "choice",
+    "stem": "30% 读作（ ）。",
+    "options": [
+      "三十",
+      "百分之三十",
+      "百分之三"
+    ],
+    "answer": "百分之三十",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三十",
+        "百分之三十",
+        "百分之三"
+      ],
+      "correct": 1,
+      "rule": "30% 读作百分之三十，先读百分号，再读百分号前面的数。"
+    }
+  },
+  {
+    "id": "own_g6_q108",
+    "point_id": "own_g6_027",
+    "kind": "choice",
+    "stem": "下面哪个数是百分数？",
+    "options": [
+      "45/100",
+      "0.45",
+      "45%"
+    ],
+    "answer": "45%",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "45/100",
+        "0.45",
+        "45%"
+      ],
+      "correct": 2,
+      "rule": "百分数的写法是在数的后面加上百分号，如 45%。"
+    }
+  },
+  {
+    "id": "own_g6_q109",
+    "point_id": "own_g6_028",
+    "kind": "percent_convert",
+    "stem": "0.125 化成百分数是（ ）。",
+    "answer": "12.5%",
+    "verify": {
+      "kind": "percent_convert",
+      "value": "0.125",
+      "mode": "dec_to_pct"
+    }
+  },
+  {
+    "id": "own_g6_q110",
+    "point_id": "own_g6_028",
+    "kind": "percent_convert",
+    "stem": "1/9 化成百分数是（ ）。",
+    "answer": "11.11%",
+    "verify": {
+      "kind": "percent_convert",
+      "value": "1/9",
+      "mode": "frac_to_pct"
+    }
+  },
+  {
+    "id": "own_g6_q111",
+    "point_id": "own_g6_028",
+    "kind": "percent_convert",
+    "stem": "60% 化成小数是（ ）。",
+    "answer": "0.6",
+    "verify": {
+      "kind": "percent_convert",
+      "value": "60",
+      "mode": "pct_to_dec"
+    }
+  },
+  {
+    "id": "own_g6_q112",
+    "point_id": "own_g6_028",
+    "kind": "percent_convert",
+    "stem": "40% 化成分数是（ ）。",
+    "answer": "2/5",
+    "verify": {
+      "kind": "percent_convert",
+      "value": "40",
+      "mode": "pct_to_frac"
+    }
+  },
+  {
+    "id": "own_g6_q113",
+    "point_id": "own_g6_029",
+    "kind": "percent_rate",
+    "stem": "200 粒种子，发芽了 190 粒，发芽率是（ ）。",
+    "answer": "95%",
+    "verify": {
+      "kind": "percent_rate",
+      "part": 190,
+      "whole": 200
+    }
+  },
+  {
+    "id": "own_g6_q114",
+    "point_id": "own_g6_029",
+    "kind": "percent_rate",
+    "stem": "全班 200 人，考试及格了 160 人，及格率是（ ）。",
+    "answer": "80%",
+    "verify": {
+      "kind": "percent_rate",
+      "part": 160,
+      "whole": 200
+    }
+  },
+  {
+    "id": "own_g6_q115",
+    "point_id": "own_g6_029",
+    "kind": "percent_rate",
+    "stem": "全班 50 人，今天出勤 45 人，出勤率是（ ）。",
+    "answer": "90%",
+    "verify": {
+      "kind": "percent_rate",
+      "part": 45,
+      "whole": 50
+    }
+  },
+  {
+    "id": "own_g6_q116",
+    "point_id": "own_g6_029",
+    "kind": "percent_rate",
+    "stem": "一批产品 100 个，合格 95 个，合格率是（ ）。",
+    "answer": "95%",
+    "verify": {
+      "kind": "percent_rate",
+      "part": 95,
+      "whole": 100
+    }
+  },
+  {
+    "id": "own_g6_q117",
+    "point_id": "own_g6_030",
+    "kind": "percent_num",
+    "stem": "60 的 10% 是（ ）。",
+    "answer": 6,
+    "verify": {
+      "kind": "percent_num",
+      "base": 60,
+      "rate": 10,
+      "mode": "of"
+    }
+  },
+  {
+    "id": "own_g6_q118",
+    "point_id": "own_g6_030",
+    "kind": "percent_num",
+    "stem": "500 的 85% 是（ ）。",
+    "answer": 425,
+    "verify": {
+      "kind": "percent_num",
+      "base": 500,
+      "rate": 85,
+      "mode": "of"
+    }
+  },
+  {
+    "id": "own_g6_q119",
+    "point_id": "own_g6_030",
+    "kind": "percent_num",
+    "stem": "80 的 50% 是（ ）。",
+    "answer": 40,
+    "verify": {
+      "kind": "percent_num",
+      "base": 80,
+      "rate": 50,
+      "mode": "of"
+    }
+  },
+  {
+    "id": "own_g6_q120",
+    "point_id": "own_g6_030",
+    "kind": "percent_num",
+    "stem": "90 的 30% 是（ ）。",
+    "answer": 27,
+    "verify": {
+      "kind": "percent_num",
+      "base": 90,
+      "rate": 30,
+      "mode": "of"
+    }
+  },
+  {
+    "id": "own_g6_q121",
+    "point_id": "own_g6_031",
+    "kind": "percent_num",
+    "stem": "比 100 多 40% 的数是（ ）。",
+    "answer": 140,
+    "verify": {
+      "kind": "percent_num",
+      "base": 100,
+      "rate": 40,
+      "mode": "more"
+    }
+  },
+  {
+    "id": "own_g6_q122",
+    "point_id": "own_g6_031",
+    "kind": "percent_num",
+    "stem": "比 40 少 20% 的数是（ ）。",
+    "answer": 32,
+    "verify": {
+      "kind": "percent_num",
+      "base": 40,
+      "rate": 20,
+      "mode": "less"
+    }
+  },
+  {
+    "id": "own_g6_q123",
+    "point_id": "own_g6_031",
+    "kind": "percent_num",
+    "stem": "比 240 多 35% 的数是（ ）。",
+    "answer": 324,
+    "verify": {
+      "kind": "percent_num",
+      "base": 240,
+      "rate": 35,
+      "mode": "more"
+    }
+  },
+  {
+    "id": "own_g6_q124",
+    "point_id": "own_g6_031",
+    "kind": "percent_num",
+    "stem": "比 400 少 35% 的数是（ ）。",
+    "answer": 260,
+    "verify": {
+      "kind": "percent_num",
+      "base": 400,
+      "rate": 35,
+      "mode": "less"
+    }
+  },
+  {
+    "id": "own_g6_q125",
+    "point_id": "own_g6_032",
+    "kind": "choice",
+    "stem": "扇形统计图中，整个圆表示（ ）。",
+    "options": [
+      "各部分的百分比",
+      "总数",
+      "各部分的数量"
+    ],
+    "answer": "总数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "各部分的百分比",
+        "总数",
+        "各部分的数量"
+      ],
+      "correct": 1,
+      "rule": "扇形统计图用整个圆表示总数，用扇形表示各部分占总数的百分比。"
+    }
+  },
+  {
+    "id": "own_g6_q126",
+    "point_id": "own_g6_032",
+    "kind": "choice",
+    "stem": "扇形统计图中，扇形的大小表示（ ）。",
+    "options": [
+      "总数",
+      "各部分的数量",
+      "各部分占总数的百分比"
+    ],
+    "answer": "各部分占总数的百分比",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "总数",
+        "各部分的数量",
+        "各部分占总数的百分比"
+      ],
+      "correct": 2,
+      "rule": "扇形的大小由各部分占总数的百分比决定，百分比越大扇形越大。"
+    }
+  },
+  {
+    "id": "own_g6_q127",
+    "point_id": "own_g6_032",
+    "kind": "choice",
+    "stem": "要表示各部分占总数的百分比，选用（ ）统计图最合适。",
+    "options": [
+      "条形",
+      "扇形",
+      "折线"
+    ],
+    "answer": "扇形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "条形",
+        "扇形",
+        "折线"
+      ],
+      "correct": 1,
+      "rule": "扇形统计图能清楚地表示各部分与总数的百分比关系。"
+    }
+  },
+  {
+    "id": "own_g6_q128",
+    "point_id": "own_g6_032",
+    "kind": "chart_rate",
+    "stem": "全校有 40 人，其中喜欢乒乓球的有 12 人，喜欢乒乓球的占（ ）。",
+    "answer": "30%",
+    "verify": {
+      "kind": "chart_rate",
+      "part": 12,
+      "total": 40
+    }
+  },
+  {
+    "id": "own_g6_q129",
+    "point_id": "own_g6_033",
+    "kind": "chart_count",
+    "stem": "六（1）班有 40 人，喜欢足球的占 50%，喜欢足球的有（ ）人。",
+    "answer": 20,
+    "verify": {
+      "kind": "chart_count",
+      "total": 40,
+      "percent": 50
+    }
+  },
+  {
+    "id": "own_g6_q130",
+    "point_id": "own_g6_033",
+    "kind": "chart_count",
+    "stem": "六（1）班有 120 人，喜欢篮球的占 40%，喜欢篮球的有（ ）人。",
+    "answer": 48,
+    "verify": {
+      "kind": "chart_count",
+      "total": 120,
+      "percent": 40
+    }
+  },
+  {
+    "id": "own_g6_q131",
+    "point_id": "own_g6_033",
+    "kind": "chart_rate",
+    "stem": "全校有 500 人，其中喜欢篮球的有 150 人，喜欢篮球的占（ ）。",
+    "answer": "30%",
+    "verify": {
+      "kind": "chart_rate",
+      "part": 150,
+      "total": 500
+    }
+  },
+  {
+    "id": "own_g6_q132",
+    "point_id": "own_g6_033",
+    "kind": "chart_count",
+    "stem": "六（1）班有 300 人，喜欢乒乓球的占 30%，喜欢乒乓球的有（ ）人。",
+    "answer": 90,
+    "verify": {
+      "kind": "chart_count",
+      "total": 300,
+      "percent": 30
+    }
+  },
+  {
+    "id": "own_g6_q133",
+    "point_id": "own_g6_034",
+    "kind": "chart_count",
+    "stem": "六（1）班有 200 人，喜欢篮球的占 45%，喜欢篮球的有（ ）人。",
+    "answer": 90,
+    "verify": {
+      "kind": "chart_count",
+      "total": 200,
+      "percent": 45
+    }
+  },
+  {
+    "id": "own_g6_q134",
+    "point_id": "own_g6_034",
+    "kind": "chart_rate",
+    "stem": "全校有 400 人，其中喜欢篮球的有 100 人，喜欢篮球的占（ ）。",
+    "answer": "25%",
+    "verify": {
+      "kind": "chart_rate",
+      "part": 100,
+      "total": 400
+    }
+  },
+  {
+    "id": "own_g6_q135",
+    "point_id": "own_g6_034",
+    "kind": "choice",
+    "stem": "扇形统计图中，喜欢足球的占 30%，喜欢篮球的占 25%，喜欢足球的人数（ ）喜欢篮球的人数。",
+    "options": [
+      "多于",
+      "少于",
+      "等于"
+    ],
+    "answer": "多于",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "多于",
+        "少于",
+        "等于"
+      ],
+      "correct": 0,
+      "rule": "30% 大于 25%，在总数相同的情况下，喜欢足球的人数更多。"
+    }
+  },
+  {
+    "id": "own_g6_q136",
+    "point_id": "own_g6_034",
+    "kind": "chart_count",
+    "stem": "六（1）班有 120 人，喜欢篮球的占 25%，喜欢篮球的有（ ）人。",
+    "answer": 30,
+    "verify": {
+      "kind": "chart_count",
+      "total": 120,
+      "percent": 25
+    }
+  },
+  {
+    "id": "own_g6_q137",
+    "point_id": "own_g6_035",
+    "kind": "pattern_num",
+    "stem": "1＋3＋5＋7 = （ ）",
+    "answer": 16,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "odd_sum",
+      "n": 4
+    }
+  },
+  {
+    "id": "own_g6_q138",
+    "point_id": "own_g6_035",
+    "kind": "pattern_num",
+    "stem": "1＋3＋5＋7＋9＋11＋13＋15 = （ ）",
+    "answer": 64,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "odd_sum",
+      "n": 8
+    }
+  },
+  {
+    "id": "own_g6_q139",
+    "point_id": "own_g6_035",
+    "kind": "pattern_num",
+    "stem": "1＋3＋5＋7＋9 = （ ）",
+    "answer": 25,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "odd_sum",
+      "n": 5
+    }
+  },
+  {
+    "id": "own_g6_q140",
+    "point_id": "own_g6_035",
+    "kind": "choice",
+    "stem": "1＋3＋5＋7＋9 的和是（ ）。",
+    "options": [
+      20,
+      16,
+      25
+    ],
+    "answer": 25,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        20,
+        16,
+        25
+      ],
+      "correct": 2,
+      "rule": "从 1 开始的连续奇数之和等于加数个数的平方，5 个奇数相加等于 5 的平方 25。"
+    }
+  },
+  {
+    "id": "own_g6_q141",
+    "point_id": "own_g6_036",
+    "kind": "pattern_num",
+    "stem": "第 1 个图形有 5 个小正方形，第 2 个图形有 8 个，第 3 个图形有 11 个，第 6 个图形有（ ）个小正方形。",
+    "answer": 20,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "linear",
+      "a": 3,
+      "b": 2,
+      "n": 6,
+      "terms": [
+        5,
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "id": "own_g6_q142",
+    "point_id": "own_g6_036",
+    "kind": "pattern_num",
+    "stem": "第 1 个图形有 5 个小正方形，第 2 个图形有 8 个，第 3 个图形有 11 个，第 8 个图形有（ ）个小正方形。",
+    "answer": 26,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "linear",
+      "a": 3,
+      "b": 2,
+      "n": 8,
+      "terms": [
+        5,
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "id": "own_g6_q143",
+    "point_id": "own_g6_036",
+    "kind": "pattern_num",
+    "stem": "第 1 个图形有 4 个小正方形，第 2 个图形有 6 个，第 3 个图形有 8 个，第 10 个图形有（ ）个小正方形。",
+    "answer": 22,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "linear",
+      "a": 2,
+      "b": 2,
+      "n": 10,
+      "terms": [
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": "own_g6_q144",
+    "point_id": "own_g6_036",
+    "kind": "pattern_num",
+    "stem": "1＋3＋5＋7＋9＋11＋13＋15＋17＋19 = （ ）",
+    "answer": 100,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "odd_sum",
+      "n": 10
+    }
+  },
+  {
+    "id": "own_g6_q145",
+    "point_id": "own_g6_037",
+    "kind": "pattern_num",
+    "stem": "第 1 个图形有 7 个小正方形，第 2 个图形有 11 个，第 3 个图形有 15 个，第 12 个图形有（ ）个小正方形。",
+    "answer": 51,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "linear",
+      "a": 4,
+      "b": 3,
+      "n": 12,
+      "terms": [
+        7,
+        11,
+        15
+      ]
+    }
+  },
+  {
+    "id": "own_g6_q146",
+    "point_id": "own_g6_037",
+    "kind": "pattern_num",
+    "stem": "1＋3＋5＋7＋9＋11＋13 = （ ）",
+    "answer": 49,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "odd_sum",
+      "n": 7
+    }
+  },
+  {
+    "id": "own_g6_q147",
+    "point_id": "own_g6_037",
+    "kind": "pattern_num",
+    "stem": "第 1 个图形有 5 个小正方形，第 2 个图形有 10 个，第 3 个图形有 15 个，第 11 个图形有（ ）个小正方形。",
+    "answer": 55,
+    "verify": {
+      "kind": "pattern_num",
+      "formula": "linear",
+      "a": 5,
+      "b": 0,
+      "n": 11,
+      "terms": [
+        5,
+        10,
+        15
+      ]
+    }
+  },
+  {
+    "id": "own_g6_q148",
+    "point_id": "own_g6_037",
+    "kind": "choice",
+    "stem": "1＋3＋5＋7＋9＋11 的和是（ ）。",
+    "options": [
+      36,
+      49,
+      25
+    ],
+    "answer": 36,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        36,
+        49,
+        25
+      ],
+      "correct": 0,
+      "rule": "从 1 开始的连续奇数之和等于加数个数的平方，6 个奇数相加等于 6 的平方 36。"
+    }
+  },
+  {
+    "id": "own_g6_q149",
+    "point_id": "own_g6_038",
+    "kind": "choice",
+    "stem": "-5 读作（ ）。",
+    "options": [
+      "负五",
+      "五",
+      "减五"
+    ],
+    "answer": "负五",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "负五",
+        "五",
+        "减五"
+      ],
+      "correct": 0,
+      "rule": "负数读作负几，-5 读作负五。"
+    }
+  },
+  {
+    "id": "own_g6_q150",
+    "point_id": "own_g6_038",
+    "kind": "choice",
+    "stem": "下面哪个数是负数？",
+    "options": [
+      "0",
+      "-2",
+      "3"
+    ],
+    "answer": "-2",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "0",
+        "-2",
+        "3"
+      ],
+      "correct": 1,
+      "rule": "比 0 小的数是负数，-2 小于 0；0 既不是正数也不是负数。"
+    }
+  },
+  {
+    "id": "own_g6_q151",
+    "point_id": "own_g6_038",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：0 ○ -5",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 0,
+      "b": -5
+    }
+  },
+  {
+    "id": "own_g6_q152",
+    "point_id": "own_g6_038",
+    "kind": "choice",
+    "stem": "零下 5 摄氏度记作（ ）。",
+    "options": [
+      "5℃",
+      "-5℃",
+      "零下 5℃"
+    ],
+    "answer": "-5℃",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "5℃",
+        "-5℃",
+        "零下 5℃"
+      ],
+      "correct": 1,
+      "rule": "零下温度用负数表示，零下 5 摄氏度记作 -5℃。"
+    }
+  },
+  {
+    "id": "own_g6_q153",
+    "point_id": "own_g6_039",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-4 ○ 1",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": -4,
+      "b": 1
+    }
+  },
+  {
+    "id": "own_g6_q154",
+    "point_id": "own_g6_039",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-7 ○ -4",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": -7,
+      "b": -4
+    }
+  },
+  {
+    "id": "own_g6_q155",
+    "point_id": "own_g6_039",
+    "kind": "choice",
+    "stem": "在数轴上，-2 在 0 的（ ）边。",
+    "options": [
+      "左",
+      "上",
+      "右"
+    ],
+    "answer": "左",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "左",
+        "上",
+        "右"
+      ],
+      "correct": 0,
+      "rule": "数轴上 0 的左边是负数，-2 在 0 的左边。"
+    }
+  },
+  {
+    "id": "own_g6_q156",
+    "point_id": "own_g6_039",
+    "kind": "arith",
+    "stem": "2 － （ － 3） = （ ）",
+    "answer": 5,
+    "verify": {
+      "kind": "arith",
+      "expr": "2-(-3)"
+    }
+  },
+  {
+    "id": "own_g6_q157",
+    "point_id": "own_g6_040",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-3 ○ -6",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": -3,
+      "b": -6
+    }
+  },
+  {
+    "id": "own_g6_q158",
+    "point_id": "own_g6_040",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-5 ○ -8",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": -5,
+      "b": -8
+    }
+  },
+  {
+    "id": "own_g6_q159",
+    "point_id": "own_g6_040",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-4 ○ 1",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": -4,
+      "b": 1
+    }
+  },
+  {
+    "id": "own_g6_q160",
+    "point_id": "own_g6_040",
+    "kind": "choice",
+    "stem": "下面各数中最大的是（ ）。",
+    "options": [
+      0,
+      -5,
+      -1
+    ],
+    "answer": 0,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        0,
+        -5,
+        -1
+      ],
+      "correct": 0,
+      "rule": "0 比所有负数都大，所以 0 最大。"
+    }
+  },
+  {
+    "id": "own_g6_q161",
+    "point_id": "own_g6_041",
+    "kind": "choice",
+    "stem": "某地最高气温是 3℃，最低气温是 -2℃，温差是（ ）℃。",
+    "options": [
+      5,
+      3,
+      1
+    ],
+    "answer": 5,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        5,
+        3,
+        1
+      ],
+      "correct": 0,
+      "rule": "温差是最高气温减最低气温，3 - (-2) = 5。"
+    }
+  },
+  {
+    "id": "own_g6_q162",
+    "point_id": "own_g6_041",
+    "kind": "choice",
+    "stem": "海拔 -155 米表示（ ）。",
+    "options": [
+      "高于海平面 155 米",
+      "海平面以上 155 米",
+      "低于海平面 155 米"
+    ],
+    "answer": "低于海平面 155 米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "高于海平面 155 米",
+        "海平面以上 155 米",
+        "低于海平面 155 米"
+      ],
+      "correct": 2,
+      "rule": "海平面以上用正数表示，海平面以下用负数表示，-155 米表示低于海平面 155 米。"
+    }
+  },
+  {
+    "id": "own_g6_q163",
+    "point_id": "own_g6_041",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：-4 ○ -1",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": -4,
+      "b": -1
+    }
+  },
+  {
+    "id": "own_g6_q164",
+    "point_id": "own_g6_041",
+    "kind": "choice",
+    "stem": "小明存入 500 元记作 +500 元，取出 200 元记作（ ）元。",
+    "options": [
+      "-200",
+      "+200",
+      "200"
+    ],
+    "answer": "-200",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "-200",
+        "+200",
+        "200"
+      ],
+      "correct": 0,
+      "rule": "存入和取出是相反意义的量，存入记作正，取出记作负。"
+    }
+  },
+  {
+    "id": "own_g6_q165",
+    "point_id": "own_g6_042",
+    "kind": "percent_num",
+    "stem": "一件衣服原价 120 元，打 9 折出售，现价是（ ）元。",
+    "answer": 108,
+    "verify": {
+      "kind": "percent_num",
+      "base": 120,
+      "rate": 9,
+      "mode": "discount"
+    }
+  },
+  {
+    "id": "own_g6_q166",
+    "point_id": "own_g6_042",
+    "kind": "percent_num",
+    "stem": "一件衣服原价 240 元，打 6 折出售，现价是（ ）元。",
+    "answer": 144,
+    "verify": {
+      "kind": "percent_num",
+      "base": 240,
+      "rate": 6,
+      "mode": "discount"
+    }
+  },
+  {
+    "id": "own_g6_q167",
+    "point_id": "own_g6_042",
+    "kind": "percent_num",
+    "stem": "一本故事书原价 150 元，书店打 7 折出售，买这本书可以少花（ ）元。",
+    "answer": 45,
+    "verify": {
+      "kind": "percent_num",
+      "base": 150,
+      "rate": 7,
+      "mode": "discount_save"
+    }
+  },
+  {
+    "id": "own_g6_q168",
+    "point_id": "own_g6_042",
+    "kind": "percent_num",
+    "stem": "一件衣服原价 60 元，打 5 折出售，现价是（ ）元。",
+    "answer": 30,
+    "verify": {
+      "kind": "percent_num",
+      "base": 60,
+      "rate": 5,
+      "mode": "discount"
+    }
+  },
+  {
+    "id": "own_g6_q169",
+    "point_id": "own_g6_043",
+    "kind": "percent_num",
+    "stem": "去年小麦产量是 100 吨，今年增产 2 成，今年小麦产量是（ ）吨。",
+    "answer": 120,
+    "verify": {
+      "kind": "percent_num",
+      "base": 100,
+      "rate": 2,
+      "mode": "cheng_more"
+    }
+  },
+  {
+    "id": "own_g6_q170",
+    "point_id": "own_g6_043",
+    "kind": "percent_num",
+    "stem": "去年粮食产量是 600 吨，今年减产 2 成，今年粮食产量是（ ）吨。",
+    "answer": 480,
+    "verify": {
+      "kind": "percent_num",
+      "base": 600,
+      "rate": 2,
+      "mode": "cheng_less"
+    }
+  },
+  {
+    "id": "own_g6_q171",
+    "point_id": "own_g6_043",
+    "kind": "percent_num",
+    "stem": "去年小麦产量是 250 吨，今年增产 2 成，今年小麦产量是（ ）吨。",
+    "answer": 300,
+    "verify": {
+      "kind": "percent_num",
+      "base": 250,
+      "rate": 2,
+      "mode": "cheng_more"
+    }
+  },
+  {
+    "id": "own_g6_q172",
+    "point_id": "own_g6_043",
+    "kind": "choice",
+    "stem": "三成表示（ ）。",
+    "options": [
+      "300%",
+      "30%",
+      "3%"
+    ],
+    "answer": "30%",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "300%",
+        "30%",
+        "3%"
+      ],
+      "correct": 1,
+      "rule": "一成是 10%，三成就是 30%。"
+    }
+  },
+  {
+    "id": "own_g6_q173",
+    "point_id": "own_g6_044",
+    "kind": "percent_num",
+    "stem": "一家饭店 10 月份的营业额是 50000 元，按 5% 缴纳营业税，应纳税（ ）元。",
+    "answer": 2500,
+    "verify": {
+      "kind": "percent_num",
+      "base": 50000,
+      "rate": 5,
+      "mode": "tax"
+    }
+  },
+  {
+    "id": "own_g6_q174",
+    "point_id": "own_g6_044",
+    "kind": "percent_num",
+    "stem": "一家饭店 10 月份的营业额是 40000 元，按 6% 缴纳营业税，应纳税（ ）元。",
+    "answer": 2400,
+    "verify": {
+      "kind": "percent_num",
+      "base": 40000,
+      "rate": 6,
+      "mode": "tax"
+    }
+  },
+  {
+    "id": "own_g6_q175",
+    "point_id": "own_g6_044",
+    "kind": "percent_num",
+    "stem": "一家饭店 10 月份的营业额是 25000 元，按 3% 缴纳营业税，应纳税（ ）元。",
+    "answer": 750,
+    "verify": {
+      "kind": "percent_num",
+      "base": 25000,
+      "rate": 3,
+      "mode": "tax"
+    }
+  },
+  {
+    "id": "own_g6_q176",
+    "point_id": "own_g6_044",
+    "kind": "choice",
+    "stem": "应纳税额与各种收入的比率叫作（ ）。",
+    "options": [
+      "折扣",
+      "利率",
+      "税率"
+    ],
+    "answer": "税率",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "折扣",
+        "利率",
+        "税率"
+      ],
+      "correct": 2,
+      "rule": "应纳税额与各种收入的比率叫作税率，应纳税额＝收入×税率。"
+    }
+  },
+  {
+    "id": "own_g6_q177",
+    "point_id": "own_g6_045",
+    "kind": "percent_num",
+    "stem": "小明把 5000 元存入银行，年利率是 1.5%，存期 1 年，到期可得利息（ ）元。",
+    "answer": 75,
+    "verify": {
+      "kind": "percent_num",
+      "base": 5000,
+      "rate": "1.5",
+      "mode": "interest",
+      "years": 1
+    }
+  },
+  {
+    "id": "own_g6_q178",
+    "point_id": "own_g6_045",
+    "kind": "percent_num",
+    "stem": "小明把 10000 元存入银行，年利率是 1.5%，存期 2 年，到期可得利息（ ）元。",
+    "answer": 300,
+    "verify": {
+      "kind": "percent_num",
+      "base": 10000,
+      "rate": "1.5",
+      "mode": "interest",
+      "years": 2
+    }
+  },
+  {
+    "id": "own_g6_q179",
+    "point_id": "own_g6_045",
+    "kind": "percent_num",
+    "stem": "小明把 2000 元存入银行，年利率是 3.25%，存期 1 年，到期后一共可以取回（ ）元。",
+    "answer": 2065,
+    "verify": {
+      "kind": "percent_num",
+      "base": 2000,
+      "rate": "3.25",
+      "mode": "interest_total",
+      "years": 1
+    }
+  },
+  {
+    "id": "own_g6_q180",
+    "point_id": "own_g6_045",
+    "kind": "percent_num",
+    "stem": "小明把 4000 元存入银行，年利率是 1.5%，存期 1 年，到期可得利息（ ）元。",
+    "answer": 60,
+    "verify": {
+      "kind": "percent_num",
+      "base": 4000,
+      "rate": "1.5",
+      "mode": "interest",
+      "years": 1
+    }
+  },
+  {
+    "id": "own_g6_q181",
+    "point_id": "own_g6_046",
+    "kind": "choice",
+    "stem": "一件衣服原价 120 元，甲店打八折，乙店满 100 元减 20 元，在哪家店买更便宜？",
+    "options": [
+      "甲店",
+      "一样便宜",
+      "乙店"
+    ],
+    "answer": "甲店",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "甲店",
+        "一样便宜",
+        "乙店"
+      ],
+      "correct": 0,
+      "rule": "甲店：120×0.8＝96 元；乙店：120－20＝100 元；96 小于 100，甲店更便宜。"
+    }
+  },
+  {
+    "id": "own_g6_q182",
+    "point_id": "own_g6_046",
+    "kind": "choice",
+    "stem": "一件商品原价 200 元，甲店打七折，乙店每满 100 元减 40 元，在哪家店买更便宜？",
+    "options": [
+      "甲店",
+      "一样便宜",
+      "乙店"
+    ],
+    "answer": "乙店",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "甲店",
+        "一样便宜",
+        "乙店"
+      ],
+      "correct": 2,
+      "rule": "甲店：200×0.7＝140 元；乙店：200－80＝120 元；120 小于 140，乙店更便宜。"
+    }
+  },
+  {
+    "id": "own_g6_q183",
+    "point_id": "own_g6_046",
+    "kind": "percent_num",
+    "stem": "一件衣服原价 160 元，打 9 折出售，现价是（ ）元。",
+    "answer": 144,
+    "verify": {
+      "kind": "percent_num",
+      "base": 160,
+      "rate": 9,
+      "mode": "discount"
+    }
+  },
+  {
+    "id": "own_g6_q184",
+    "point_id": "own_g6_046",
+    "kind": "percent_num",
+    "stem": "一本故事书原价 200 元，书店打 8 折出售，买这本书可以少花（ ）元。",
+    "answer": 40,
+    "verify": {
+      "kind": "percent_num",
+      "base": 200,
+      "rate": 8,
+      "mode": "discount_save"
+    }
+  },
+  {
+    "id": "own_g6_q185",
+    "point_id": "own_g6_047",
+    "kind": "choice",
+    "stem": "圆柱有（ ）个面。",
+    "options": [
+      2,
+      4,
+      3
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        2,
+        4,
+        3
+      ],
+      "correct": 2,
+      "rule": "圆柱由两个底面和一个侧面组成，一共有 3 个面。"
+    }
+  },
+  {
+    "id": "own_g6_q186",
+    "point_id": "own_g6_047",
+    "kind": "choice",
+    "stem": "圆柱的两个底面是（ ）。",
+    "options": [
+      "大小相等的圆",
+      "长方形",
+      "大小不等的圆"
+    ],
+    "answer": "大小相等的圆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "大小相等的圆",
+        "长方形",
+        "大小不等的圆"
+      ],
+      "correct": 0,
+      "rule": "圆柱的上、下两个底面是大小相等的圆。"
+    }
+  },
+  {
+    "id": "own_g6_q187",
+    "point_id": "own_g6_047",
+    "kind": "choice",
+    "stem": "圆柱的侧面展开图是（ ）。",
+    "options": [
+      "三角形",
+      "梯形",
+      "长方形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "梯形",
+        "长方形"
+      ],
+      "correct": 2,
+      "rule": "沿圆柱的高剪开侧面，展开后一般是长方形（有时是正方形）。"
+    }
+  },
+  {
+    "id": "own_g6_q188",
+    "point_id": "own_g6_047",
+    "kind": "choice",
+    "stem": "圆柱两个底面之间的距离叫作圆柱的（ ）。",
+    "options": [
+      "直径",
+      "高",
+      "半径"
+    ],
+    "answer": "高",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "直径",
+        "高",
+        "半径"
+      ],
+      "correct": 1,
+      "rule": "圆柱两个底面之间的距离是圆柱的高，圆柱有无数条高。"
+    }
+  },
+  {
+    "id": "own_g6_q189",
+    "point_id": "own_g6_048",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 2 厘米，高是 5 厘米，它的表面积是（ ）平方厘米。",
+    "answer": 87.92,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*2*2+2*3.14*2*5"
+    }
+  },
+  {
+    "id": "own_g6_q190",
+    "point_id": "own_g6_048",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 4 厘米，高是 5 厘米，它的表面积是（ ）平方厘米。",
+    "answer": 226.08,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*4*4+2*3.14*4*5"
+    }
+  },
+  {
+    "id": "own_g6_q191",
+    "point_id": "own_g6_048",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 3 厘米，高是 7 厘米，它的表面积是（ ）平方厘米。",
+    "answer": 188.4,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*3*3+2*3.14*3*7"
+    }
+  },
+  {
+    "id": "own_g6_q192",
+    "point_id": "own_g6_048",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 5 厘米，高是 3 厘米，它的表面积是（ ）平方厘米。",
+    "answer": 251.2,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*5*5+2*3.14*5*3"
+    }
+  },
+  {
+    "id": "own_g6_q193",
+    "point_id": "own_g6_049",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 2 厘米，高是 3 厘米，它的体积是（ ）立方厘米。",
+    "answer": 37.68,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*2*2*3"
+    }
+  },
+  {
+    "id": "own_g6_q194",
+    "point_id": "own_g6_049",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 3 厘米，高是 8 厘米，它的体积是（ ）立方厘米。",
+    "answer": 226.08,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*8"
+    }
+  },
+  {
+    "id": "own_g6_q195",
+    "point_id": "own_g6_049",
+    "kind": "dec_arith",
+    "stem": "一个圆柱形水桶，底面半径是 3 分米，高是 5 分米，这个水桶能装水（ ）升。",
+    "answer": 141.3,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*5"
+    }
+  },
+  {
+    "id": "own_g6_q196",
+    "point_id": "own_g6_049",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 3 厘米，高是 5 厘米，它的体积是（ ）立方厘米。",
+    "answer": 141.3,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*5"
+    }
+  },
+  {
+    "id": "own_g6_q197",
+    "point_id": "own_g6_050",
+    "kind": "choice",
+    "stem": "圆锥的底面是（ ）。",
+    "options": [
+      "三角形",
+      "圆",
+      "长方形"
+    ],
+    "answer": "圆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "圆",
+        "长方形"
+      ],
+      "correct": 1,
+      "rule": "圆锥的底面是一个圆，侧面是一个曲面。"
+    }
+  },
+  {
+    "id": "own_g6_q198",
+    "point_id": "own_g6_050",
+    "kind": "choice",
+    "stem": "从圆锥的顶点到底面圆心的距离叫作圆锥的（ ）。",
+    "options": [
+      "直径",
+      "高",
+      "半径"
+    ],
+    "answer": "高",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "直径",
+        "高",
+        "半径"
+      ],
+      "correct": 1,
+      "rule": "从圆锥的顶点到底面圆心的距离是圆锥的高，圆锥只有一条高。"
+    }
+  },
+  {
+    "id": "own_g6_q199",
+    "point_id": "own_g6_050",
+    "kind": "choice",
+    "stem": "圆锥的侧面展开图是（ ）。",
+    "options": [
+      "长方形",
+      "三角形",
+      "扇形"
+    ],
+    "answer": "扇形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "三角形",
+        "扇形"
+      ],
+      "correct": 2,
+      "rule": "圆锥的侧面展开后是一个扇形。"
+    }
+  },
+  {
+    "id": "own_g6_q200",
+    "point_id": "own_g6_050",
+    "kind": "choice",
+    "stem": "圆锥有（ ）条高。",
+    "options": [
+      1,
+      2,
+      "无数"
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1,
+        2,
+        "无数"
+      ],
+      "correct": 0,
+      "rule": "圆锥只有一条高，从顶点到底面圆心只有一条线段。"
+    }
+  },
+  {
+    "id": "own_g6_q201",
+    "point_id": "own_g6_051",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 3 厘米，高是 3 厘米，它的体积是（ ）立方厘米。",
+    "answer": 28.26,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*3/3"
+    }
+  },
+  {
+    "id": "own_g6_q202",
+    "point_id": "own_g6_051",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 6 厘米，高是 7 厘米，它的体积是（ ）立方厘米。",
+    "answer": 263.76,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*6*6*7/3"
+    }
+  },
+  {
+    "id": "own_g6_q203",
+    "point_id": "own_g6_051",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 6 厘米，高是 4 厘米，它的体积是（ ）立方厘米。",
+    "answer": 150.72,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*6*6*4/3"
+    }
+  },
+  {
+    "id": "own_g6_q204",
+    "point_id": "own_g6_051",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 3 厘米，高是 8 厘米，它的体积是（ ）立方厘米。",
+    "answer": 75.36,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*8/3"
+    }
+  },
+  {
+    "id": "own_g6_q205",
+    "point_id": "own_g6_052",
+    "kind": "dec_arith",
+    "stem": "一个圆柱和一个圆锥等底等高，圆柱的体积是 37.68 立方厘米，圆锥的体积是（ ）立方厘米。",
+    "answer": 12.56,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "37.68/3"
+    }
+  },
+  {
+    "id": "own_g6_q206",
+    "point_id": "own_g6_052",
+    "kind": "dec_arith",
+    "stem": "一个圆柱和一个圆锥等底等高，圆锥的体积是 18.84 立方厘米，圆柱的体积是（ ）立方厘米。",
+    "answer": 56.52,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "18.84*3"
+    }
+  },
+  {
+    "id": "own_g6_q207",
+    "point_id": "own_g6_052",
+    "kind": "choice",
+    "stem": "等底等高的圆柱体积是圆锥体积的（ ）倍。",
+    "options": [
+      3,
+      "1/3",
+      2
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        "1/3",
+        2
+      ],
+      "correct": 0,
+      "rule": "等底等高的圆柱体积是圆锥体积的 3 倍，圆锥体积是圆柱体积的三分之一。"
+    }
+  },
+  {
+    "id": "own_g6_q208",
+    "point_id": "own_g6_052",
+    "kind": "dec_arith",
+    "stem": "一个圆柱和一个圆锥等底等高，圆柱的体积是 94.2 立方厘米，圆锥的体积是（ ）立方厘米。",
+    "answer": 31.4,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "94.2/3"
+    }
+  },
+  {
+    "id": "own_g6_q209",
+    "point_id": "own_g6_053",
+    "kind": "dec_arith",
+    "stem": "一个圆柱形水桶，底面半径是 4 分米，高是 6 分米，这个水桶能装水（ ）升。",
+    "answer": 301.44,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*4*4*6"
+    }
+  },
+  {
+    "id": "own_g6_q210",
+    "point_id": "own_g6_053",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 3 厘米，高是 8 厘米，它的体积是（ ）立方厘米。",
+    "answer": 75.36,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*8/3"
+    }
+  },
+  {
+    "id": "own_g6_q211",
+    "point_id": "own_g6_053",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 3 厘米，高是 6 厘米，它的体积是（ ）立方厘米。",
+    "answer": 169.56,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*6"
+    }
+  },
+  {
+    "id": "own_g6_q212",
+    "point_id": "own_g6_053",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 2 厘米，高是 8 厘米，它的表面积是（ ）平方厘米。",
+    "answer": 125.6,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2*3.14*2*2+2*3.14*2*8"
+    }
+  },
+  {
+    "id": "own_g6_q213",
+    "point_id": "own_g6_054",
+    "kind": "choice",
+    "stem": "表示两个比相等的式子叫作（ ）。",
+    "options": [
+      "比例",
+      "比值",
+      "比"
+    ],
+    "answer": "比例",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "比例",
+        "比值",
+        "比"
+      ],
+      "correct": 0,
+      "rule": "表示两个比相等的式子叫作比例，如 3:4＝6:8。"
+    }
+  },
+  {
+    "id": "own_g6_q214",
+    "point_id": "own_g6_054",
+    "kind": "choice",
+    "stem": "下面哪组比能组成比例？",
+    "options": [
+      "1:2 和 2:3",
+      "2:3 和 4:5",
+      "3:4 和 6:8"
+    ],
+    "answer": "3:4 和 6:8",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "1:2 和 2:3",
+        "2:3 和 4:5",
+        "3:4 和 6:8"
+      ],
+      "correct": 2,
+      "rule": "3:4 的比值是 3/4，6:8 的比值也是 3/4，比值相等，能组成比例。"
+    }
+  },
+  {
+    "id": "own_g6_q215",
+    "point_id": "own_g6_054",
+    "kind": "choice",
+    "stem": "下面哪组比也可以组成比例？",
+    "options": [
+      "2:5 和 3:7",
+      "1:2 和 5:10",
+      "4:9 和 9:4"
+    ],
+    "answer": "1:2 和 5:10",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2:5 和 3:7",
+        "1:2 和 5:10",
+        "4:9 和 9:4"
+      ],
+      "correct": 1,
+      "rule": "1:2 的比值是 1/2，5:10 的比值也是 1/2，比值相等，能组成比例。"
+    }
+  },
+  {
+    "id": "own_g6_q216",
+    "point_id": "own_g6_054",
+    "kind": "proportion",
+    "stem": "解比例：2:7 = 6:（ ），未知数是（ ）。",
+    "answer": 21,
+    "verify": {
+      "kind": "proportion",
+      "a": 2,
+      "b": 7,
+      "c": 6,
+      "d": null,
+      "missing": "d"
+    }
+  },
+  {
+    "id": "own_g6_q217",
+    "point_id": "own_g6_055",
+    "kind": "choice",
+    "stem": "在比例 3:4＝6:8 中，两个外项的积是（ ）。",
+    "options": [
+      24,
+      18,
+      12
+    ],
+    "answer": 24,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        24,
+        18,
+        12
+      ],
+      "correct": 0,
+      "rule": "比例的外项是 3 和 8，3×8＝24；内项的积 4×6 也等于 24。"
+    }
+  },
+  {
+    "id": "own_g6_q218",
+    "point_id": "own_g6_055",
+    "kind": "choice",
+    "stem": "在比例里，两个外项的积（ ）两个内项的积。",
+    "options": [
+      "小于",
+      "等于",
+      "大于"
+    ],
+    "answer": "等于",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "小于",
+        "等于",
+        "大于"
+      ],
+      "correct": 1,
+      "rule": "比例的基本性质：在比例里，两个外项的积等于两个内项的积。"
+    }
+  },
+  {
+    "id": "own_g6_q219",
+    "point_id": "own_g6_055",
+    "kind": "choice",
+    "stem": "根据比例的基本性质，3:4＝9:12 中，（ ）＝（ ）。",
+    "options": [
+      "3×9＝4×12",
+      "3×4＝9×12",
+      "3×12＝4×9"
+    ],
+    "answer": "3×12＝4×9",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "3×9＝4×12",
+        "3×4＝9×12",
+        "3×12＝4×9"
+      ],
+      "correct": 2,
+      "rule": "外项是 3 和 12，内项是 4 和 9，外项积等于内项积，即 3×12＝4×9。"
+    }
+  },
+  {
+    "id": "own_g6_q220",
+    "point_id": "own_g6_055",
+    "kind": "choice",
+    "stem": "下面哪个等式符合比例 2:5＝6:15 的基本性质？",
+    "options": [
+      "2×5＝6×15",
+      "2×6＝5×15",
+      "2×15＝5×6"
+    ],
+    "answer": "2×15＝5×6",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2×5＝6×15",
+        "2×6＝5×15",
+        "2×15＝5×6"
+      ],
+      "correct": 2,
+      "rule": "外项是 2 和 15，内项是 5 和 6，2×15＝30，5×6＝30，两边相等。"
+    }
+  },
+  {
+    "id": "own_g6_q221",
+    "point_id": "own_g6_056",
+    "kind": "proportion",
+    "stem": "解比例：3:6 = 11:（ ），未知数是（ ）。",
+    "answer": 22,
+    "verify": {
+      "kind": "proportion",
+      "a": 3,
+      "b": 6,
+      "c": 11,
+      "d": null,
+      "missing": "d"
+    }
+  },
+  {
+    "id": "own_g6_q222",
+    "point_id": "own_g6_056",
+    "kind": "proportion",
+    "stem": "解比例：（ ）:7 = 12:21，未知数是（ ）。",
+    "answer": 4,
+    "verify": {
+      "kind": "proportion",
+      "a": null,
+      "b": 7,
+      "c": 12,
+      "d": 21,
+      "missing": "a"
+    }
+  },
+  {
+    "id": "own_g6_q223",
+    "point_id": "own_g6_056",
+    "kind": "proportion",
+    "stem": "解比例：5:（ ） = 10:12，未知数是（ ）。",
+    "answer": 6,
+    "verify": {
+      "kind": "proportion",
+      "a": 5,
+      "b": null,
+      "c": 10,
+      "d": 12,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g6_q224",
+    "point_id": "own_g6_056",
+    "kind": "proportion",
+    "stem": "解比例：5:7 = （ ）:21，未知数是（ ）。",
+    "answer": 15,
+    "verify": {
+      "kind": "proportion",
+      "a": 5,
+      "b": 7,
+      "c": null,
+      "d": 21,
+      "missing": "c"
+    }
+  },
+  {
+    "id": "own_g6_q225",
+    "point_id": "own_g6_057",
+    "kind": "choice",
+    "stem": "下面各题中，两种量成正比例的是（ ）。",
+    "options": [
+      "长方形的周长与长",
+      "圆的周长与直径",
+      "圆的面积与半径"
+    ],
+    "answer": "圆的周长与直径",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形的周长与长",
+        "圆的周长与直径",
+        "圆的面积与半径"
+      ],
+      "correct": 1,
+      "rule": "圆的周长除以直径的商一定（等于圆周率），所以圆的周长与直径成正比例。"
+    }
+  },
+  {
+    "id": "own_g6_q226",
+    "point_id": "own_g6_057",
+    "kind": "choice",
+    "stem": "小明买铅笔的数量与总价成（ ）比例。",
+    "options": [
+      "正",
+      "反",
+      "不成"
+    ],
+    "answer": "正",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正",
+        "反",
+        "不成"
+      ],
+      "correct": 0,
+      "rule": "铅笔的单价一定，总价除以数量的商一定，所以数量与总价成正比例。"
+    }
+  },
+  {
+    "id": "own_g6_q227",
+    "point_id": "own_g6_057",
+    "kind": "choice",
+    "stem": "下面各题中，两种量成正比例的还有（ ）。",
+    "options": [
+      "工作效率一定，工作总量与工作时间",
+      "路程一定，速度与时间",
+      "工作总量一定，工作效率与工作时间"
+    ],
+    "answer": "工作效率一定，工作总量与工作时间",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "工作效率一定，工作总量与工作时间",
+        "路程一定，速度与时间",
+        "工作总量一定，工作效率与工作时间"
+      ],
+      "correct": 0,
+      "rule": "工作总量除以工作时间的商是工作效率，效率一定时商一定，成正比例。"
+    }
+  },
+  {
+    "id": "own_g6_q228",
+    "point_id": "own_g6_057",
+    "kind": "choice",
+    "stem": "正方形的边长与周长成（ ）比例。",
+    "options": [
+      "正",
+      "反",
+      "不成"
+    ],
+    "answer": "正",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正",
+        "反",
+        "不成"
+      ],
+      "correct": 0,
+      "rule": "正方形的周长除以边长的商是 4，比值一定，所以边长与周长成正比例。"
+    }
+  },
+  {
+    "id": "own_g6_q229",
+    "point_id": "own_g6_058",
+    "kind": "choice",
+    "stem": "下面各题中，两种量成反比例的是（ ）。",
+    "options": [
+      "时间一定，路程与速度",
+      "速度一定，路程与时间",
+      "路程一定，速度与时间"
+    ],
+    "answer": "路程一定，速度与时间",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "时间一定，路程与速度",
+        "速度一定，路程与时间",
+        "路程一定，速度与时间"
+      ],
+      "correct": 2,
+      "rule": "路程一定时，速度乘时间的积一定，所以速度与时间成反比例。"
+    }
+  },
+  {
+    "id": "own_g6_q230",
+    "point_id": "own_g6_058",
+    "kind": "choice",
+    "stem": "长方形的面积一定，它的长与宽成（ ）比例。",
+    "options": [
+      "反",
+      "正",
+      "不成"
+    ],
+    "answer": "反",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "反",
+        "正",
+        "不成"
+      ],
+      "correct": 0,
+      "rule": "长乘宽的积是面积，面积一定时积一定，所以长与宽成反比例。"
+    }
+  },
+  {
+    "id": "own_g6_q231",
+    "point_id": "own_g6_058",
+    "kind": "choice",
+    "stem": "下面各题中，两种量成反比例的还有（ ）。",
+    "options": [
+      "工作时间一定，工作总量与工作效率",
+      "工作总量一定，工作效率与工作时间",
+      "工作效率一定，工作总量与工作时间"
+    ],
+    "answer": "工作总量一定，工作效率与工作时间",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "工作时间一定，工作总量与工作效率",
+        "工作总量一定，工作效率与工作时间",
+        "工作效率一定，工作总量与工作时间"
+      ],
+      "correct": 1,
+      "rule": "工作效率乘工作时间的积是工作总量，总量一定时积一定，成反比例。"
+    }
+  },
+  {
+    "id": "own_g6_q232",
+    "point_id": "own_g6_058",
+    "kind": "choice",
+    "stem": "一本书的总页数一定，每天看的页数与看的天数成（ ）比例。",
+    "options": [
+      "不成",
+      "反",
+      "正"
+    ],
+    "answer": "反",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不成",
+        "反",
+        "正"
+      ],
+      "correct": 1,
+      "rule": "每天看的页数乘天数的积是总页数，总页数一定时积一定，成反比例。"
+    }
+  },
+  {
+    "id": "own_g6_q233",
+    "point_id": "own_g6_059",
+    "kind": "scale",
+    "stem": "一幅地图的比例尺是 1:50000，图上 3 厘米表示的实际距离是（ ）米。",
+    "answer": 1500,
+    "verify": {
+      "kind": "scale",
+      "map_cm": 3,
+      "scale": 50000
+    }
+  },
+  {
+    "id": "own_g6_q234",
+    "point_id": "own_g6_059",
+    "kind": "scale_rev",
+    "stem": "甲、乙两地实际距离 120 千米，在比例尺是 1:3000000 的地图上，图上距离是（ ）厘米。",
+    "answer": 4,
+    "verify": {
+      "kind": "scale_rev",
+      "real_km": 120,
+      "scale": 3000000
+    }
+  },
+  {
+    "id": "own_g6_q235",
+    "point_id": "own_g6_059",
+    "kind": "scale",
+    "stem": "一幅地图的比例尺是 1:20000，图上 6 厘米表示的实际距离是（ ）米。",
+    "answer": 1200,
+    "verify": {
+      "kind": "scale",
+      "map_cm": 6,
+      "scale": 20000
+    }
+  },
+  {
+    "id": "own_g6_q236",
+    "point_id": "own_g6_059",
+    "kind": "scale_rev",
+    "stem": "甲、乙两地实际距离 45 千米，在比例尺是 1:1500000 的地图上，图上距离是（ ）厘米。",
+    "answer": 3,
+    "verify": {
+      "kind": "scale_rev",
+      "real_km": 45,
+      "scale": 1500000
+    }
+  },
+  {
+    "id": "own_g6_q237",
+    "point_id": "own_g6_060",
+    "kind": "pigeon",
+    "stem": "把 10 支钢笔放进 4 个抽屉里，总有一个抽屉里至少有（ ）支钢笔。",
+    "answer": 3,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 10,
+      "k": 4
+    }
+  },
+  {
+    "id": "own_g6_q238",
+    "point_id": "own_g6_060",
+    "kind": "pigeon",
+    "stem": "把 13 个苹果放进 5 个篮子里，总有一个篮子里至少有（ ）个苹果。",
+    "answer": 3,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 13,
+      "k": 5
+    }
+  },
+  {
+    "id": "own_g6_q239",
+    "point_id": "own_g6_060",
+    "kind": "pigeon",
+    "stem": "把 9 支铅笔放进 2 个文具盒里，总有一个文具盒里至少有（ ）支铅笔。",
+    "answer": 5,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 9,
+      "k": 2
+    }
+  },
+  {
+    "id": "own_g6_q240",
+    "point_id": "own_g6_060",
+    "kind": "choice",
+    "stem": "把 5 支笔放进 4 个盒子里，总有一个盒子里至少有（ ）支笔。",
+    "options": [
+      3,
+      2,
+      1
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        2,
+        1
+      ],
+      "correct": 1,
+      "rule": "5 除以 4 商 1 余 1，平均分后余下的 1 支还要放进一个盒子，所以至少有 1＋1＝2 支。"
+    }
+  },
+  {
+    "id": "own_g6_q241",
+    "point_id": "own_g6_061",
+    "kind": "pigeon",
+    "stem": "口袋里有红、黄、蓝、绿四种颜色的球各 10 个，至少摸出（ ）个球，才能保证有 2 个同色的球。",
+    "answer": 5,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "draw",
+      "colors": 4,
+      "need": 2
+    }
+  },
+  {
+    "id": "own_g6_q242",
+    "point_id": "own_g6_061",
+    "kind": "pigeon",
+    "stem": "口袋里有红、黄、蓝三种颜色的球各 10 个，至少摸出（ ）个球，才能保证有 2 个同色的球。",
+    "answer": 4,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "draw",
+      "colors": 3,
+      "need": 2
+    }
+  },
+  {
+    "id": "own_g6_q243",
+    "point_id": "own_g6_061",
+    "kind": "pigeon",
+    "stem": "口袋里有红、黄、蓝三种颜色的球各 10 个，至少摸出（ ）个球，才能保证有 4 个同色的球。",
+    "answer": 10,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "draw",
+      "colors": 3,
+      "need": 4
+    }
+  },
+  {
+    "id": "own_g6_q244",
+    "point_id": "own_g6_061",
+    "kind": "choice",
+    "stem": "口袋里有红、黄、蓝三种颜色的球各 10 个，至少摸出几个球，才能保证有 2 个同色的球？",
+    "options": [
+      6,
+      3,
+      4
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        6,
+        3,
+        4
+      ],
+      "correct": 2,
+      "rule": "最不利的情况是每种颜色各摸 1 个，共 3 个，再摸 1 个一定与其中一种同色，所以至少摸 4 个。"
+    }
+  },
+  {
+    "id": "own_g6_q245",
+    "point_id": "own_g6_062",
+    "kind": "pigeon",
+    "stem": "把 20 个苹果放进 5 个盘子里，总有一个盘子里至少有（ ）个苹果。",
+    "answer": 4,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 20,
+      "k": 5
+    }
+  },
+  {
+    "id": "own_g6_q246",
+    "point_id": "own_g6_062",
+    "kind": "pigeon",
+    "stem": "口袋里有红、黄、蓝、绿四种颜色的球各 10 个，至少摸出（ ）个球，才能保证有 2 个同色的球。",
+    "answer": 5,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "draw",
+      "colors": 4,
+      "need": 2
+    }
+  },
+  {
+    "id": "own_g6_q247",
+    "point_id": "own_g6_062",
+    "kind": "pigeon",
+    "stem": "把 8 支铅笔放进 3 个笔筒里，总有一个笔筒里至少有（ ）支铅笔。",
+    "answer": 3,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 8,
+      "k": 3
+    }
+  },
+  {
+    "id": "own_g6_q248",
+    "point_id": "own_g6_062",
+    "kind": "pigeon",
+    "stem": "口袋里有红、黄、蓝三种颜色的球各 10 个，至少摸出（ ）个球，才能保证有 4 个同色的球。",
+    "answer": 10,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "draw",
+      "colors": 3,
+      "need": 4
+    }
+  },
+  {
+    "id": "own_g6_q249",
+    "point_id": "own_g6_063",
+    "kind": "frac_arith",
+    "stem": "5/9 × 4/9 = （ ）",
+    "answer": "20/81",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "(5/9)*(4/9)"
+    }
+  },
+  {
+    "id": "own_g6_q250",
+    "point_id": "own_g6_063",
+    "kind": "percent_num",
+    "stem": "100 的 75% 是（ ）。",
+    "answer": 75,
+    "verify": {
+      "kind": "percent_num",
+      "base": 100,
+      "rate": 75,
+      "mode": "of"
+    }
+  },
+  {
+    "id": "own_g6_q251",
+    "point_id": "own_g6_063",
+    "kind": "proportion",
+    "stem": "解比例：2:6 = 10:（ ），未知数是（ ）。",
+    "answer": 30,
+    "verify": {
+      "kind": "proportion",
+      "a": 2,
+      "b": 6,
+      "c": 10,
+      "d": null,
+      "missing": "d"
+    }
+  },
+  {
+    "id": "own_g6_q252",
+    "point_id": "own_g6_063",
+    "kind": "frac_arith",
+    "stem": "一辆汽车行驶了 60 千米，正好是全程的 5/6，全程长多少千米？",
+    "answer": "72",
+    "verify": {
+      "kind": "frac_arith",
+      "expr": "60/(5/6)"
+    }
+  },
+  {
+    "id": "own_g6_q253",
+    "point_id": "own_g6_064",
+    "kind": "dec_arith",
+    "stem": "圆的半径是 5 厘米，它的面积是（ ）平方厘米。",
+    "answer": 78.5,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*5*5"
+    }
+  },
+  {
+    "id": "own_g6_q254",
+    "point_id": "own_g6_064",
+    "kind": "dec_arith",
+    "stem": "一个圆柱的底面半径是 3 厘米，高是 6 厘米，它的体积是（ ）立方厘米。",
+    "answer": 169.56,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*6"
+    }
+  },
+  {
+    "id": "own_g6_q255",
+    "point_id": "own_g6_064",
+    "kind": "dec_arith",
+    "stem": "一个圆锥的底面半径是 6 厘米，高是 6 厘米，它的体积是（ ）立方厘米。",
+    "answer": 226.08,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*6*6*6/3"
+    }
+  },
+  {
+    "id": "own_g6_q256",
+    "point_id": "own_g6_064",
+    "kind": "direction",
+    "stem": "小明在小红的南偏西 30°方向 300 米处，小红在小明的（ ）。",
+    "answer": "北偏东 30°方向 300 米处",
+    "verify": {
+      "kind": "direction",
+      "d1": "南",
+      "d2": "西",
+      "angle": 30,
+      "dist": 300
+    }
+  },
+  {
+    "id": "own_g6_q257",
+    "point_id": "own_g6_065",
+    "kind": "chart_count",
+    "stem": "六（1）班有 200 人，喜欢足球的占 30%，喜欢足球的有（ ）人。",
+    "answer": 60,
+    "verify": {
+      "kind": "chart_count",
+      "total": 200,
+      "percent": 30
+    }
+  },
+  {
+    "id": "own_g6_q258",
+    "point_id": "own_g6_065",
+    "kind": "chart_rate",
+    "stem": "全校有 400 人，其中喜欢篮球的有 180 人，喜欢篮球的占（ ）。",
+    "answer": "45%",
+    "verify": {
+      "kind": "chart_rate",
+      "part": 180,
+      "total": 400
+    }
+  },
+  {
+    "id": "own_g6_q259",
+    "point_id": "own_g6_065",
+    "kind": "percent_rate",
+    "stem": "一批产品 200 个，合格 190 个，合格率是（ ）。",
+    "answer": "95%",
+    "verify": {
+      "kind": "percent_rate",
+      "part": 190,
+      "whole": 200
+    }
+  },
+  {
+    "id": "own_g6_q260",
+    "point_id": "own_g6_065",
+    "kind": "choice",
+    "stem": "扇形统计图中，喜欢足球的占 40%，喜欢篮球的占 35%，喜欢足球的人数（ ）喜欢篮球的人数。",
+    "options": [
+      "等于",
+      "多于",
+      "少于"
+    ],
+    "answer": "多于",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "等于",
+        "多于",
+        "少于"
+      ],
+      "correct": 1,
+      "rule": "40% 大于 35%，总数相同时，喜欢足球的人数更多。"
+    }
+  },
+  {
+    "id": "own_g6_q261",
+    "point_id": "own_g6_066",
+    "kind": "ratio_alloc",
+    "stem": "把 55 个苹果按 2:3 分给甲、乙两人，甲分到（ ）个。",
+    "answer": 22,
+    "verify": {
+      "kind": "ratio_alloc",
+      "total": 55,
+      "parts": [
+        2,
+        3
+      ],
+      "ask": 0
+    }
+  },
+  {
+    "id": "own_g6_q262",
+    "point_id": "own_g6_066",
+    "kind": "dec_arith",
+    "stem": "一个圆柱形水桶，底面半径是 3 分米，高是 8 分米，这个水桶能装水（ ）升。",
+    "answer": 226.08,
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.14*3*3*8"
+    }
+  },
+  {
+    "id": "own_g6_q263",
+    "point_id": "own_g6_066",
+    "kind": "percent_num",
+    "stem": "一件衣服原价 200 元，打 8 折出售，现价是（ ）元。",
+    "answer": 160,
+    "verify": {
+      "kind": "percent_num",
+      "base": 200,
+      "rate": 8,
+      "mode": "discount"
+    }
+  },
+  {
+    "id": "own_g6_q264",
+    "point_id": "own_g6_066",
+    "kind": "pigeon",
+    "stem": "把 13 个苹果放进 3 个篮子里，总有一个篮子里至少有（ ）个苹果。",
+    "answer": 5,
+    "verify": {
+      "kind": "pigeon",
+      "mode": "atleast",
+      "n": 13,
+      "k": 3
+    }
+  }
+]

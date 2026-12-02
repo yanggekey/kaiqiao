@@ -95,12 +95,13 @@ try {
     if (demo.subject === 'science') for (const text of ['实验目的', '所需器材', '实验步骤', '观察结果', '结果解释', '想一想']) assert.ok(html.includes(text), `${demo.id}: ${text}`);
     lessonCount++;
   }
-  // v0.20：单元讲义（逐点自测/讲义切换、母题精讲、练一练按钮）与计算专练渲染
+  // 单元讲义（逐点自测/讲义切换、母题精讲、练一练按钮）与计算专练渲染
+  // （自有题库目前只有一年级，断言用 1～5 的认识和加减法）
   const { topicsByUnit } = await server.ssrLoadModule('/src/lib/lesson/taxonomy.ts');
-  const fractionHtml = renderToString(createElement(LessonView, { demo: 'fraction', grade: 3, unitTitle: '分数的初步认识', unitId: 'pep24-3a-8', onBack() {} }));
-  for (const text of ['本单元知识点', '逐点自测', '单元讲义', '认识几分之一', '练一练 · 4 题']) assert.ok(fractionHtml.includes(text), `课堂页应含 ${text}`);
-  const handoutHtml = renderToString(createElement(UnitHandout, { topics: topicsByUnit('pep24-3a-8'), onPractice() {} }));
-  for (const text of ['母题精讲', '认识二分之一', '先学《认识二分之一》，再学《认识几分之一》。', '练一练 · 4 题']) assert.ok(handoutHtml.includes(text), `讲义应含 ${text}`);
+  const grade1Html = renderToString(createElement(LessonView, { demo: 'add-sub', grade: 1, unitTitle: '1～5 的认识和加减法', unitId: 'pep24-1a-2', onBack() {} }));
+  for (const text of ['本单元知识点', '逐点自测', '单元讲义', '认识 1～5', '练一练 · 4 题']) assert.ok(grade1Html.includes(text), `课堂页应含 ${text}`);
+  const handoutHtml = renderToString(createElement(UnitHandout, { topics: topicsByUnit('pep24-1a-2'), onPractice() {} }));
+  for (const text of ['母题精讲', '认识 1～5', '先学《认识 1～5》，再学《比大小》。', '练一练 · 4 题']) assert.ok(handoutHtml.includes(text), `讲义应含 ${text}`);
   // 无题单元：母题精讲隐藏，不报错
   assert.ok(!renderToString(createElement(UnitHandout, { topics: [], onPractice() {} })).includes('母题精讲'));
   const { CalcDrill } = await server.ssrLoadModule('/src/components/lesson/calc-drill.tsx');

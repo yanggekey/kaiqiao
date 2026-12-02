@@ -18,6 +18,7 @@ import { downloadText } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { useMath } from "@/store/math";
 import { Mascot } from "./mascot";
+import { LanternCard } from "./lantern-card";
 import { Backup } from "./backup";
 import { Meter, Metric, PageHeading } from "./shell";
 import { safeLocalStorage } from "@/lib/safe-storage";
@@ -78,6 +79,8 @@ export function Home() {
       <div className="plan-art" aria-hidden="true"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="math-doodle doodle-one">+</span><span className="math-doodle doodle-two">÷</span><Mascot mood={doneCount === 3 ? "happy" : "idle"} /></div>
     </section>
 
+    <LanternCard />
+
     <div className="section-heading"><h2>今日推荐</h2><span>每天自动换一节</span></div>
     <div className="pick-grid">
       {picks.math ? <PickCard tone="math" kicker="数学互动课" title={picks.math.title} summary={picks.math.summary} cta="去上课" icon={Presentation} onClick={() => openLesson(picks.math!.id)} /> : null}
@@ -128,7 +131,7 @@ export function WeekCard() {
   </section>;
 }
 
-function useNow(): Date {
+export function useNow(): Date {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const t = window.setInterval(() => setNow(new Date()), 60_000); return () => window.clearInterval(t); }, []);
   return now;

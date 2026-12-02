@@ -1,4 +1,6 @@
-import rawTopics from "./taxonomy-primary-math.json" with { type: "json" };
+import rawPoints from "./own/own-grade1-points.json" with { type: "json" };
+import rawQuestions from "./own/own-grade1-questions.json" with { type: "json" };
+import rawSolutions from "./own/own-model-solutions.json" with { type: "json" };
 
 export interface TaxonomyDiagnosticQuestion {
   question: string;
@@ -16,30 +18,137 @@ export interface TaxonomyTopic {
   description: string;
   mastery_criteria: string[];
   diagnostic_question: TaxonomyDiagnosticQuestion;
-  /** 开窍自写的多步解答（仅各单元母题知识点有；末步与诊断题答案一致）。上游数据无此字段。 */
+  /** 开窍自写的母题多步解答（仅保全后与新诊断题逐字一致的单元母题有；其余退回答案自然分句）。 */
   solution_steps?: string[];
   standards: string[];
-  /** 对应的开窍课程单元 id（如 pep24-3a-6）；未挂上的为 null（沪教版特色内容） */
+  /** 对应的开窍课程单元 id（人教版 2024 新版）；无对应单元的为 null（收进图谱题库“其他知识点”） */
   kaiqiao_unit: string | null;
   match_quality: string;
   match_note: string;
-  /** 先修知识点（数据原样是对象数组；strength 是 soft/hard 强弱标注，回溯时不区分，全部同等对待） */
+  /** 先修知识点（strength 是 soft/hard 强弱标注，回溯时不区分，全部同等对待） */
   prerequisites: { id: string; name: string; strength: "soft" | "hard" }[];
 }
 
-interface TaxonomyFile {
-  source: string;
-  stats: Record<string, unknown>;
-  topics: TaxonomyTopic[];
+interface OwnPoint {
+  id: string;
+  name: string;
+  grade: number;
+  volume: "上" | "下";
+  unit: string;
+  description: string;
+  prerequisites: string[];
+}
+
+interface OwnQuestion {
+  id: string;
+  point_id: string;
+  kind: string;
+  stem: string;
+  answer: string | number;
+}
+
+interface OwnSolutions {
+  solutions: { unit: string; steps: string[] }[];
 }
 
 /**
- * 知识图谱小学数学 294 个知识点：中小学知识图谱 v2026.11.27 数据包，
- * 仅取小学数学并增加开窍单元映射（CC BY-NC 4.0，见 TAXONOMY-MAPPING.md）。
- * 静态导入，随课堂按需加载，不进首屏包。
+ * 自有知识图谱：一年级 65 个知识点（原创编写与程序生成，All Rights Reserved，
+ * 见 src/lib/lesson/own/own-README.md）。二至六年级自有题库正在分批编写，
+ * 暂无数据；对应单元显示暂无状态，不报错。
+ * 诊断题取本知识点的第一道自有题（题干与答案）；母题精讲步骤优先用保全的
+ * 自写 solution_steps（仅末步与新诊断题答案逐字一致时挂接）。
  */
-const data = rawTopics as unknown as TaxonomyFile;
-export const TAXONOMY_TOPICS: TaxonomyTopic[] = data.topics;
+const POINTS = rawPoints as unknown as OwnPoint[];
+const QUESTIONS = rawQuestions as unknown as OwnQuestion[];
+const SOLUTIONS = (rawSolutions as unknown as OwnSolutions).solutions;
+
+/**
+ * 2012 版单元名 → 人教版 2024 新版单元 id（按内容对应）。
+ * 2024 新版一年级没有对应单元的（位置、认识钟表、分类与整理、找规律）
+ * 映射为 null：知识点不挂单元，收进图谱题库“其他知识点”，仍可练题与回溯。
+ */
+const UNIT_2024: Record<string, string | null> = {
+  "准备课": "pep24-1a-1",
+  "1～5 的认识和加减法": "pep24-1a-2",
+  "6～10 的认识和加减法": "pep24-1a-3",
+  "认识图形（一）": "pep24-1a-4",
+  "11～20 各数的认识": "pep24-1a-5",
+  "20 以内的进位加法": "pep24-1a-6",
+  "认识图形（二）": "pep24-1b-1",
+  "20 以内的退位减法": "pep24-1b-2",
+  "100 以内数的认识": "pep24-1b-3",
+  "100 以内的加法和减法（一）": "pep24-1b-4",
+  "认识人民币": "pep24-1b-7",
+  "位置": null,
+  "认识钟表": null,
+  "分类与整理": null,
+  "找规律": null,
+};
+
+/** “100 以内的加法和减法（一）”按点拆分：进位/退位/小括号/混合属于笔算单元。 */
+const POINT_2024: Record<string, string> = {
+  "own_g1_058": "pep24-1b-5",
+  "own_g1_060": "pep24-1b-5",
+  "own_g1_061": "pep24-1b-5",
+  "own_g1_062": "pep24-1b-5",
+};
+
+const POINT_BY_ID = new Map(POINTS.map((p) => [p.id, p]));
+const FIRST_QUESTION = new Map<string, OwnQuestion>();
+for (const q of QUESTIONS) {
+  if (!FIRST_QUESTION.has(q.point_id)) FIRST_QUESTION.set(q.point_id, q);
+}
+
+function toTopic(p: OwnPoint): TaxonomyTopic {
+  const first = FIRST_QUESTION.get(p.id);
+  return {
+    id: p.id,
+    name: p.name,
+    grade: p.grade,
+    semester: p.volume,
+    chapter: p.unit,
+    domain: "小学数学",
+    type: "知识点",
+    description: p.description,
+    mastery_criteria: [],
+    diagnostic_question: first
+      ? { question: first.stem, answer: String(first.answer) }
+      : { question: "", answer: "" },
+    standards: [],
+    kaiqiao_unit: POINT_2024[p.id] ?? UNIT_2024[p.unit] ?? null,
+    match_quality: "自有",
+    match_note: "自有知识点（原创编写与程序生成）",
+    prerequisites: p.prerequisites
+      .filter((id) => POINT_BY_ID.has(id))
+      .map((id) => ({ id, name: POINT_BY_ID.get(id)!.name, strength: "hard" as const })),
+  };
+}
+
+export const TAXONOMY_TOPICS: TaxonomyTopic[] = POINTS.map(toTopic);
+
+/**
+ * 保全的母题解答挂接到单元母题上：仅当保全步骤的末步与新诊断题答案
+ * 逐字一致时挂接（否则步骤答案与题目答案对不上，宁可退回答案分句）。
+ * 其余单元的母题解答仍保存在 own-model-solutions.json，待自有母题重写时再配。
+ */
+{
+  const stepsByUnit = new Map(SOLUTIONS.map((s) => [s.unit, s.steps]));
+  const byUnit = new Map<string, TaxonomyTopic[]>();
+  for (const t of TAXONOMY_TOPICS) {
+    if (!t.kaiqiao_unit) continue;
+    const list = byUnit.get(t.kaiqiao_unit) ?? [];
+    list.push(t);
+    byUnit.set(t.kaiqiao_unit, list);
+  }
+  for (const [unit, steps] of stepsByUnit) {
+    const topics = byUnit.get(unit);
+    if (!topics || steps.length === 0) continue;
+    const model = modelTopic(topics);
+    if (model && steps[steps.length - 1] === model.diagnostic_question.answer) {
+      model.solution_steps = [...steps];
+    }
+  }
+}
 
 /** 取某一课程单元对应的知识点（按 kaiqiao_unit 匹配）。 */
 export function topicsByUnit(unitId: string): TaxonomyTopic[] {

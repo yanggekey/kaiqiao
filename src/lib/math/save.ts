@@ -1,6 +1,7 @@
 import { parseReview, type ReviewData } from "./review.ts";
 import { activityForBackup, type Activity } from "../activity.ts";
 import { classLogForBackup, type ClassLogEntry } from "../lesson/class-log.ts";
+import { emptyLantern, validLantern, type LanternState } from "./lantern.ts";
 import { unitById } from "./units.ts";
 import { CHAPTERS } from "./chapters.ts";
 import { isSkillId } from "./skills.ts";
@@ -27,12 +28,14 @@ export type PersistShape = {
   muted: boolean;
   skillStats: Record<string, SkillStat>;
   sprintBest: number;
+  /** 小灯笼打卡：点亮记录、灯笼串、护灯罩、休息日。旧存档没有时为空。 */
+  lantern: LanternState;
 };
 
 export const emptyPersist = (): PersistShape => ({
   unitStats: {}, version: SAVE_VERSION, selectedGrade: 3, dailyByGrade: {}, stars: {}, xp: 0,
   streak: 0, lastPlayDate: "", lastDaily: "", wrong: [],
-  stats: { answered: 0, correct: 0 }, muted: false, skillStats: {}, sprintBest: 0,
+  stats: { answered: 0, correct: 0 }, muted: false, skillStats: {}, sprintBest: 0, lantern: emptyLantern(),
 });
 
 function record(x: unknown): x is Record<string, unknown> {
@@ -119,6 +122,11 @@ export function parseSave(value: unknown): PersistShape {
     if (!count(value.sprintBest)) return invalid();
     out.sprintBest = value.sprintBest;
   }
+  if (value.lantern !== undefined) {
+    const lantern = validLantern(value.lantern);
+    if (!lantern) return invalid();
+    out.lantern = lantern;
+  }
   if (value.selectedGrade !== undefined) {
     if (!validGrade(value.selectedGrade)) return invalid();
     out.selectedGrade = value.selectedGrade;
@@ -159,6 +167,7 @@ export function salvageSave(value: unknown): { data: PersistShape; dropped: numb
   if (v.lastDaily !== undefined) take(stamp(v.lastDaily), () => { out.lastDaily = v.lastDaily as string; });
   if (v.muted !== undefined) take(typeof v.muted === "boolean", () => { out.muted = v.muted as boolean; });
   if (v.sprintBest !== undefined) take(count(v.sprintBest), () => { out.sprintBest = v.sprintBest as number; });
+  if (v.lantern !== undefined) take(!!validLantern(v.lantern), () => { out.lantern = validLantern(v.lantern)!; });
   if (v.selectedGrade !== undefined) take(validGrade(v.selectedGrade), () => { out.selectedGrade = v.selectedGrade as Grade; });
   if (v.stats !== undefined) {
     const st = v.stats;

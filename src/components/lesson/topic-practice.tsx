@@ -8,7 +8,7 @@ import { checkTopicAnswer, loadTopicQuestions, topicAnswerText, DIFFICULTY_LABEL
 export function TopicPractice({ topicId, topicName, onRecord, onClose }: {
   topicId: string;
   topicName: string;
-  onRecord?: (ok: boolean) => void;
+  onRecord?: (ok: boolean, ms: number) => void;
   onClose: () => void;
 }) {
   const [questions, setQuestions] = useState<TaxonomyQuestion[] | null>(null);
@@ -20,6 +20,8 @@ export function TopicPractice({ topicId, topicName, onRecord, onClose }: {
   const [round, setRound] = useState(0);
   // 同批事件重复提交只记一次（提交按钮禁用要等 React 提交后才生效）。
   const submitted = useRef<string | null>(null);
+  // 本题出题时刻：用来算作答用时（小灯笼的秒答防刷要用到）。
+  const shownAt = useRef(0);
 
   useEffect(() => {
     let alive = true;
@@ -27,6 +29,10 @@ export function TopicPractice({ topicId, topicName, onRecord, onClose }: {
     loadTopicQuestions(topicId).then((qs) => { if (alive) setQuestions(qs); }).catch(() => { if (alive) setError(true); });
     return () => { alive = false; };
   }, [topicId, round]);
+  // 注意：所有 Hooks 必须写在早退（early return）之前，否则首屏（题目未加载）
+  // 与加载后渲染的 Hook 数量不一致，React 会报 #310 错、整页崩掉。
+  // 计时只在换题/重练时更新；加载态、空题、做完态多跑一次也无害。
+  useEffect(() => { shownAt.current = Date.now(); }, [index, round]);
 
   if (error) return <section className="quiz" aria-label="练一练"><header><strong>练一练 · {topicName}</strong></header><p className="gentle-note">题目没加载出来，稍后再试。</p><div className="quiz-actions"><button type="button" onClick={onClose}>返回</button></div></section>;
   if (!questions) return <section className="quiz" aria-label="练一练"><header><strong>练一练 · {topicName}</strong></header><p className="gentle-note">正在出题…</p></section>;
@@ -53,7 +59,7 @@ export function TopicPractice({ topicId, topicName, onRecord, onClose }: {
     const ok = checkTopicAnswer(q, given);
     setResult({ ok, given: given.trim() });
     setHistory((h) => [...h, ok]);
-    onRecord?.(ok);
+    onRecord?.(ok, Date.now() - shownAt.current);
   };
   const next = () => { setIndex((i) => i + 1); setDraft(""); setResult(null); };
   const answerText = topicAnswerText(q);

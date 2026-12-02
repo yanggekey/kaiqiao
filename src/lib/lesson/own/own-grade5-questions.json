@@ -1,0 +1,4409 @@
+[
+  {
+    "id": "own_g5_q001",
+    "point_id": "own_g5_001",
+    "kind": "dec_arith",
+    "stem": "计算：7.1 × 8 =（ ）",
+    "answer": "56.8",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "7.1*8"
+    }
+  },
+  {
+    "id": "own_g5_q002",
+    "point_id": "own_g5_001",
+    "kind": "dec_arith",
+    "stem": "每千克香蕉 3.6 元，买 7.6 千克要付（ ）元",
+    "answer": "27.36",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.6*7.6"
+    }
+  },
+  {
+    "id": "own_g5_q003",
+    "point_id": "own_g5_001",
+    "kind": "dec_arith",
+    "stem": "计算：0.25 × 2 =（ ）",
+    "answer": "0.5",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "0.25*2"
+    }
+  },
+  {
+    "id": "own_g5_q004",
+    "point_id": "own_g5_001",
+    "kind": "dec_arith",
+    "stem": "一支钢笔 3.6 元，买 4 支一共（ ）元",
+    "answer": "14.4",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.6*4"
+    }
+  },
+  {
+    "id": "own_g5_q005",
+    "point_id": "own_g5_002",
+    "kind": "dec_arith",
+    "stem": "计算：8 × 8.4 =（ ）",
+    "answer": "67.2",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "8*8.4"
+    }
+  },
+  {
+    "id": "own_g5_q006",
+    "point_id": "own_g5_002",
+    "kind": "dec_arith",
+    "stem": "计算：3.7 × 1.38 =（ ）",
+    "answer": "5.106",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "3.7*1.38"
+    }
+  },
+  {
+    "id": "own_g5_q007",
+    "point_id": "own_g5_002",
+    "kind": "dec_arith",
+    "stem": "每千克香蕉 9.7 元，买 8.5 千克要付（ ）元",
+    "answer": "82.45",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "9.7*8.5"
+    }
+  },
+  {
+    "id": "own_g5_q008",
+    "point_id": "own_g5_002",
+    "kind": "dec_compare",
+    "stem": "在（ ）里填上＞、＜或＝：5.65（ ）9.07",
+    "answer": "<",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "5.65",
+      "b": "9.07"
+    }
+  },
+  {
+    "id": "own_g5_q009",
+    "point_id": "own_g5_003",
+    "kind": "dec_round",
+    "stem": "计算 3.4 × 2.4，积保留 1 位小数约是（ ）",
+    "answer": "8.2",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "3.4*2.4",
+      "digits": 1
+    }
+  },
+  {
+    "id": "own_g5_q010",
+    "point_id": "own_g5_003",
+    "kind": "dec_round",
+    "stem": "计算 9.55 × 9.9，积保留 2 位小数约是（ ）",
+    "answer": "94.55",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "9.55*9.9",
+      "digits": 2
+    }
+  },
+  {
+    "id": "own_g5_q011",
+    "point_id": "own_g5_003",
+    "kind": "dec_arith",
+    "stem": "计算：7.7 × 5.3 =（ ）",
+    "answer": "40.81",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "7.7*5.3"
+    }
+  },
+  {
+    "id": "own_g5_q012",
+    "point_id": "own_g5_003",
+    "kind": "dec_round",
+    "stem": "每千克糖果 5.4 元，妈妈买了 2.05 千克，应付（ ）元（结果保留一位小数）",
+    "answer": "11.1",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "5.4*2.05",
+      "digits": 1
+    }
+  },
+  {
+    "id": "own_g5_q013",
+    "point_id": "own_g5_004",
+    "kind": "dec_arith",
+    "stem": "用简便方法计算：0.5 × 7.7 × 2 =（ ）",
+    "answer": "7.7",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "0.5*7.7*2"
+    }
+  },
+  {
+    "id": "own_g5_q014",
+    "point_id": "own_g5_004",
+    "kind": "dec_arith",
+    "stem": "用简便方法计算：2.5 × 5.8 + 2.5 × 4.2 =（ ）",
+    "answer": "25",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "2.5*5.8+2.5*4.2"
+    }
+  },
+  {
+    "id": "own_g5_q015",
+    "point_id": "own_g5_004",
+    "kind": "dec_arith",
+    "stem": "每千克香蕉 5.6 元，买 5.8 千克要付（ ）元",
+    "answer": "32.48",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "5.6*5.8"
+    }
+  },
+  {
+    "id": "own_g5_q016",
+    "point_id": "own_g5_004",
+    "kind": "dec_compare",
+    "stem": "在（ ）里填上＞、＜或＝：8.81（ ）3.34",
+    "answer": ">",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "8.81",
+      "b": "3.34"
+    }
+  },
+  {
+    "id": "own_g5_q017",
+    "point_id": "own_g5_005",
+    "kind": "dec_arith",
+    "stem": "每千克香蕉 7.6 元，买 8.1 千克要付（ ）元",
+    "answer": "61.56",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "7.6*8.1"
+    }
+  },
+  {
+    "id": "own_g5_q018",
+    "point_id": "own_g5_005",
+    "kind": "dec_arith",
+    "stem": "停车场收费：前 2 小时收费 5 元，超过 2 小时的部分每小时 1.7 元。小明停车 4 小时，应付（ ）元",
+    "answer": "8.4",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "5+2*1.7"
+    }
+  },
+  {
+    "id": "own_g5_q019",
+    "point_id": "own_g5_005",
+    "kind": "dec_arith",
+    "stem": "一支水彩笔 8.3 元，买 4 支一共（ ）元",
+    "answer": "33.2",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "8.3*4"
+    }
+  },
+  {
+    "id": "own_g5_q020",
+    "point_id": "own_g5_005",
+    "kind": "dec_round",
+    "stem": "每千克糖果 6.9 元，妈妈买了 9.36 千克，应付（ ）元（结果保留一位小数）",
+    "answer": "64.6",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "6.9*9.36",
+      "digits": 1
+    }
+  },
+  {
+    "id": "own_g5_q021",
+    "point_id": "own_g5_006",
+    "kind": "pos_pair",
+    "stem": "小明坐在第 2 列第 3 行，用数对表示是（ ）",
+    "answer": "(2，3)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 2,
+      "row": 3
+    }
+  },
+  {
+    "id": "own_g5_q022",
+    "point_id": "own_g5_006",
+    "kind": "choice_pos",
+    "stem": "小明坐在第 3 列第 6 行，用数对表示是（ ）",
+    "answer": "(3，6)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 3,
+      "row": 6,
+      "options": [
+        "(3，7)",
+        "(4，6)",
+        "(3，6)",
+        "(6，3)"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "(3，7)",
+      "(4，6)",
+      "(3，6)",
+      "(6，3)"
+    ]
+  },
+  {
+    "id": "own_g5_q023",
+    "point_id": "own_g5_006",
+    "kind": "pos_pair",
+    "stem": "教室里，小红坐在第 2 列第 6 行，她的位置用数对表示是（ ）",
+    "answer": "(2，6)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 2,
+      "row": 6
+    }
+  },
+  {
+    "id": "own_g5_q024",
+    "point_id": "own_g5_006",
+    "kind": "choice_pos",
+    "stem": "电影院里，小刚的座位是第 1 列第 3 行，用数对表示是（ ）",
+    "answer": "(1，3)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 1,
+      "row": 3,
+      "options": [
+        "(3，3)",
+        "(1，3)",
+        "(3，1)",
+        "(1，2)"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "(3，3)",
+      "(1，3)",
+      "(3，1)",
+      "(1，2)"
+    ]
+  },
+  {
+    "id": "own_g5_q025",
+    "point_id": "own_g5_007",
+    "kind": "choice_pos",
+    "stem": "小明坐在第 3 列第 1 行，用数对表示是（ ）",
+    "answer": "(3，1)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 3,
+      "row": 1,
+      "options": [
+        "(1，3)",
+        "(3，1)",
+        "(3，2)",
+        "(4，1)"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "(1，3)",
+      "(3，1)",
+      "(3，2)",
+      "(4，1)"
+    ]
+  },
+  {
+    "id": "own_g5_q026",
+    "point_id": "own_g5_007",
+    "kind": "pos_pair",
+    "stem": "小明坐在第 1 列第 5 行，用数对表示是（ ）",
+    "answer": "(1，5)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 1,
+      "row": 5
+    }
+  },
+  {
+    "id": "own_g5_q027",
+    "point_id": "own_g5_007",
+    "kind": "pos_pair",
+    "stem": "教室里，小红坐在第 1 列第 1 行，她的位置用数对表示是（ ）",
+    "answer": "(1，1)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 1,
+      "row": 1
+    }
+  },
+  {
+    "id": "own_g5_q028",
+    "point_id": "own_g5_007",
+    "kind": "choice_pos",
+    "stem": "棋盘上，一枚棋子在第 2 列第 3 行，它的位置用数对表示是（ ）",
+    "answer": "(2，3)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 2,
+      "row": 3,
+      "options": [
+        "(3，2)",
+        "(2，5)",
+        "(3，4)",
+        "(2，3)"
+      ],
+      "correct": 3
+    },
+    "options": [
+      "(3，2)",
+      "(2，5)",
+      "(3，4)",
+      "(2，3)"
+    ]
+  },
+  {
+    "id": "own_g5_q029",
+    "point_id": "own_g5_008",
+    "kind": "pos_pair",
+    "stem": "小红原来坐在（5，3），向上平移 1 格后，位置用数对表示是（ ）",
+    "answer": "(5，4)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 5,
+      "row": 4,
+      "from_col": 5,
+      "from_row": 3
+    }
+  },
+  {
+    "id": "own_g5_q030",
+    "point_id": "own_g5_008",
+    "kind": "choice_pos",
+    "stem": "小红原来坐在（2，1），向上平移 1 格后，用数对表示是（ ）",
+    "answer": "(2，2)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 2,
+      "row": 2,
+      "options": [
+        "(2，3)",
+        "(2，2)",
+        "(3，2)",
+        "(2，1)"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "(2，3)",
+      "(2，2)",
+      "(3，2)",
+      "(2，1)"
+    ]
+  },
+  {
+    "id": "own_g5_q031",
+    "point_id": "own_g5_008",
+    "kind": "pos_pair",
+    "stem": "小明坐在第 2 列第 3 行，用数对表示是（ ）",
+    "answer": "(2，3)",
+    "verify": {
+      "kind": "pos_pair",
+      "col": 2,
+      "row": 3
+    }
+  },
+  {
+    "id": "own_g5_q032",
+    "point_id": "own_g5_008",
+    "kind": "choice_pos",
+    "stem": "小明坐在第 4 列第 1 行，用数对表示是（ ）",
+    "answer": "(4，1)",
+    "verify": {
+      "kind": "choice_pos",
+      "col": 4,
+      "row": 1,
+      "options": [
+        "(4，1)",
+        "(1，4)",
+        "(5，1)",
+        "(4，2)"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "(4，1)",
+      "(1，4)",
+      "(5，1)",
+      "(4，2)"
+    ]
+  },
+  {
+    "id": "own_g5_q033",
+    "point_id": "own_g5_009",
+    "kind": "choice",
+    "stem": "盒子里有红球和白球，摸出一个球，（ ）是红球",
+    "answer": "可能",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不可能",
+        "可能",
+        "一定"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "不可能",
+      "可能",
+      "一定"
+    ]
+  },
+  {
+    "id": "own_g5_q034",
+    "point_id": "own_g5_009",
+    "kind": "choice",
+    "stem": "盒子里只有红球，摸出一个球，（ ）是白球",
+    "answer": "不可能",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一定",
+        "可能",
+        "不可能"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "一定",
+      "可能",
+      "不可能"
+    ]
+  },
+  {
+    "id": "own_g5_q035",
+    "point_id": "own_g5_009",
+    "kind": "choice_poss",
+    "stem": "盒子里有 4 个白球、2 个黑球，摸出（ ）球是不可能的。",
+    "answer": "红",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 4,
+        "黑": 2
+      },
+      "ask": "impossible",
+      "options": [
+        "红",
+        "白",
+        "黑"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "红",
+      "白",
+      "黑"
+    ]
+  },
+  {
+    "id": "own_g5_q036",
+    "point_id": "own_g5_009",
+    "kind": "choice",
+    "stem": "一个袋子里全是黑球，摸出一个球，（ ）是黑球",
+    "answer": "一定",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不可能",
+        "可能",
+        "一定"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "不可能",
+      "可能",
+      "一定"
+    ]
+  },
+  {
+    "id": "own_g5_q037",
+    "point_id": "own_g5_010",
+    "kind": "choice_poss",
+    "stem": "盒子里有 5 个白球、1 个黑球、6 个红球，摸出（ ）球的可能性最大。",
+    "answer": "红",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 5,
+        "黑": 1,
+        "红": 6
+      },
+      "ask": "most",
+      "options": [
+        "白",
+        "黑",
+        "红"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "白",
+      "黑",
+      "红"
+    ]
+  },
+  {
+    "id": "own_g5_q038",
+    "point_id": "own_g5_010",
+    "kind": "choice_poss",
+    "stem": "盒子里有 5 个白球、1 个黑球、3 个红球，摸出（ ）球的可能性最小。",
+    "answer": "黑",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 5,
+        "黑": 1,
+        "红": 3
+      },
+      "ask": "least",
+      "options": [
+        "黑",
+        "红",
+        "白"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "黑",
+      "红",
+      "白"
+    ]
+  },
+  {
+    "id": "own_g5_q039",
+    "point_id": "own_g5_010",
+    "kind": "choice_poss",
+    "stem": "盒子里有 2 个白球、9 个黑球、4 个红球，摸出（ ）球的可能性最大。",
+    "answer": "黑",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 2,
+        "黑": 9,
+        "红": 4
+      },
+      "ask": "most",
+      "options": [
+        "白",
+        "黑",
+        "红"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "白",
+      "黑",
+      "红"
+    ]
+  },
+  {
+    "id": "own_g5_q040",
+    "point_id": "own_g5_010",
+    "kind": "choice_poss",
+    "stem": "盒子里有 5 个白球、4 个黑球、9 个红球，摸出（ ）球的可能性最小。",
+    "answer": "黑",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 5,
+        "黑": 4,
+        "红": 9
+      },
+      "ask": "least",
+      "options": [
+        "红",
+        "黑",
+        "白"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "红",
+      "黑",
+      "白"
+    ]
+  },
+  {
+    "id": "own_g5_q041",
+    "point_id": "own_g5_011",
+    "kind": "choice_poss",
+    "stem": "盒子里有 9 个红球、7 个白球、5 个蓝球，摸出（ ）球的可能性最大。",
+    "answer": "红",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "红": 9,
+        "白": 7,
+        "蓝": 5
+      },
+      "ask": "most",
+      "options": [
+        "红",
+        "白",
+        "蓝"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "红",
+      "白",
+      "蓝"
+    ]
+  },
+  {
+    "id": "own_g5_q042",
+    "point_id": "own_g5_011",
+    "kind": "choice_poss",
+    "stem": "盒子里有 5 个红球、3 个黄球、4 个绿球，摸出（ ）球的可能性最小。",
+    "answer": "黄",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "红": 5,
+        "黄": 3,
+        "绿": 4
+      },
+      "ask": "least",
+      "options": [
+        "绿",
+        "黄",
+        "红"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "绿",
+      "黄",
+      "红"
+    ]
+  },
+  {
+    "id": "own_g5_q043",
+    "point_id": "own_g5_011",
+    "kind": "choice",
+    "stem": "盒子里黄球 1 个、绿球 7 个，摸出黄球的可能性比绿球（ ）",
+    "answer": "小",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "相等",
+        "小",
+        "大"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "相等",
+      "小",
+      "大"
+    ]
+  },
+  {
+    "id": "own_g5_q044",
+    "point_id": "own_g5_011",
+    "kind": "choice_poss",
+    "stem": "盒子里有 3 个白球、2 个黑球、6 个红球，摸出（ ）球的可能性最大。",
+    "answer": "红",
+    "verify": {
+      "kind": "choice_poss",
+      "balls": {
+        "白": 3,
+        "黑": 2,
+        "红": 6
+      },
+      "ask": "most",
+      "options": [
+        "黑",
+        "红",
+        "白"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "黑",
+      "红",
+      "白"
+    ]
+  },
+  {
+    "id": "own_g5_q045",
+    "point_id": "own_g5_012",
+    "kind": "dec_arith",
+    "stem": "计算：9.4 ÷ 2 =（ ）",
+    "answer": "4.7",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "9.4/2"
+    }
+  },
+  {
+    "id": "own_g5_q046",
+    "point_id": "own_g5_012",
+    "kind": "dec_arith",
+    "stem": "计算：40.6 ÷ 7 =（ ）",
+    "answer": "5.8",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "40.6/7"
+    }
+  },
+  {
+    "id": "own_g5_q047",
+    "point_id": "own_g5_012",
+    "kind": "dec_arith",
+    "stem": "把 18 千克糖平均装在 5 个袋子里，每个袋子装（ ）千克",
+    "answer": "3.6",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "18/5"
+    }
+  },
+  {
+    "id": "own_g5_q048",
+    "point_id": "own_g5_012",
+    "kind": "dec_compare",
+    "stem": "在（ ）里填上＞、＜或＝：1.82（ ）9.16",
+    "answer": "<",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "1.82",
+      "b": "9.16"
+    }
+  },
+  {
+    "id": "own_g5_q049",
+    "point_id": "own_g5_013",
+    "kind": "dec_arith",
+    "stem": "计算：0.6 ÷ 0.1 =（ ）",
+    "answer": "6",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "0.6/0.1"
+    }
+  },
+  {
+    "id": "own_g5_q050",
+    "point_id": "own_g5_013",
+    "kind": "dec_arith",
+    "stem": "计算：6.6 ÷ 2.2 =（ ）",
+    "answer": "3",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "6.6/2.2"
+    }
+  },
+  {
+    "id": "own_g5_q051",
+    "point_id": "own_g5_013",
+    "kind": "dec_arith",
+    "stem": "把 58.5 千克糖平均装在 9 个袋子里，每个袋子装（ ）千克",
+    "answer": "6.5",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "58.5/9"
+    }
+  },
+  {
+    "id": "own_g5_q052",
+    "point_id": "own_g5_013",
+    "kind": "dec_arith",
+    "stem": "计算：81 ÷ 9 =（ ）",
+    "answer": "9",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "81/9"
+    }
+  },
+  {
+    "id": "own_g5_q053",
+    "point_id": "own_g5_014",
+    "kind": "dec_round",
+    "stem": "计算 6 ÷ 6，商保留 2 位小数约是（ ）",
+    "answer": "1.00",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "6/6",
+      "digits": 2
+    }
+  },
+  {
+    "id": "own_g5_q054",
+    "point_id": "own_g5_014",
+    "kind": "dec_round",
+    "stem": "计算 16 ÷ 3，商保留 1 位小数约是（ ）",
+    "answer": "5.3",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "16/3",
+      "digits": 1
+    }
+  },
+  {
+    "id": "own_g5_q055",
+    "point_id": "own_g5_014",
+    "kind": "dec_arith",
+    "stem": "计算：8.14 ÷ 2.2 =（ ）",
+    "answer": "3.7",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "8.14/2.2"
+    }
+  },
+  {
+    "id": "own_g5_q056",
+    "point_id": "own_g5_014",
+    "kind": "dec_round",
+    "stem": "每千克糖果 3.1 元，妈妈买了 7.34 千克，应付（ ）元（结果保留一位小数）",
+    "answer": "22.8",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "3.1*7.34",
+      "digits": 1
+    }
+  },
+  {
+    "id": "own_g5_q057",
+    "point_id": "own_g5_015",
+    "kind": "cycle",
+    "stem": "把 3/11 化成循环小数，循环节是（ ）",
+    "answer": "27",
+    "verify": {
+      "kind": "cycle",
+      "num": 3,
+      "den": 11
+    }
+  },
+  {
+    "id": "own_g5_q058",
+    "point_id": "own_g5_015",
+    "kind": "cycle",
+    "stem": "把 1/7 化成循环小数，循环节是（ ）",
+    "answer": "142857",
+    "verify": {
+      "kind": "cycle",
+      "num": 1,
+      "den": 7
+    }
+  },
+  {
+    "id": "own_g5_q059",
+    "point_id": "own_g5_015",
+    "kind": "pattern_dec",
+    "stem": "用计算器算一算：1 ÷ 11 = 0.0909…，2 ÷ 11 = 0.1818…，4 ÷ 11 =（ ）",
+    "answer": "0.3636…",
+    "verify": {
+      "kind": "pattern_dec",
+      "num": 4,
+      "den": 11
+    }
+  },
+  {
+    "id": "own_g5_q060",
+    "point_id": "own_g5_015",
+    "kind": "dec_round",
+    "stem": "计算 7 ÷ 7，商保留 2 位小数约是（ ）",
+    "answer": "1.00",
+    "verify": {
+      "kind": "dec_round",
+      "expr": "7/7",
+      "digits": 2
+    }
+  },
+  {
+    "id": "own_g5_q061",
+    "point_id": "own_g5_016",
+    "kind": "pattern_dec",
+    "stem": "用计算器算一算：1 ÷ 11 = 0.0909…，2 ÷ 11 = 0.1818…，4 ÷ 11 =（ ）",
+    "answer": "0.3636…",
+    "verify": {
+      "kind": "pattern_dec",
+      "num": 4,
+      "den": 11
+    }
+  },
+  {
+    "id": "own_g5_q062",
+    "point_id": "own_g5_016",
+    "kind": "pattern_dec",
+    "stem": "用计算器算一算：1 ÷ 9 = 0.1111…，2 ÷ 9 = 0.2222…，6 ÷ 9 =（ ）",
+    "answer": "0.6666…",
+    "verify": {
+      "kind": "pattern_dec",
+      "num": 6,
+      "den": 9
+    }
+  },
+  {
+    "id": "own_g5_q063",
+    "point_id": "own_g5_016",
+    "kind": "cycle",
+    "stem": "把 5/12 化成循环小数，循环节是（ ）",
+    "answer": "6",
+    "verify": {
+      "kind": "cycle",
+      "num": 5,
+      "den": 12
+    }
+  },
+  {
+    "id": "own_g5_q064",
+    "point_id": "own_g5_016",
+    "kind": "dec_arith",
+    "stem": "观察规律：0.1 × 0.1 = 0.01，0.11 × 0.11 = 0.0121，0.111 × 0.111 =（ ）",
+    "answer": "0.012321",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "0.111*0.111"
+    }
+  },
+  {
+    "id": "own_g5_q065",
+    "point_id": "own_g5_017",
+    "kind": "ceil_div",
+    "stem": "35.5 千克油，每 1.7 千克装一桶，至少需要（ ）个桶",
+    "answer": 21,
+    "verify": {
+      "kind": "ceil_div",
+      "total": "35.5",
+      "each": "1.7",
+      "mode": "ceil"
+    }
+  },
+  {
+    "id": "own_g5_q066",
+    "point_id": "own_g5_017",
+    "kind": "ceil_div",
+    "stem": "44.5 米布，每 4.1 米做一套衣服，最多可以做（ ）套",
+    "answer": 10,
+    "verify": {
+      "kind": "ceil_div",
+      "total": "44.5",
+      "each": "4.1",
+      "mode": "floor"
+    }
+  },
+  {
+    "id": "own_g5_q067",
+    "point_id": "own_g5_017",
+    "kind": "dec_arith",
+    "stem": "把 9.3 千克糖平均装在 3 个袋子里，每个袋子装（ ）千克",
+    "answer": "3.1",
+    "verify": {
+      "kind": "dec_arith",
+      "expr": "9.3/3"
+    }
+  },
+  {
+    "id": "own_g5_q068",
+    "point_id": "own_g5_017",
+    "kind": "ceil_div",
+    "stem": "一辆车每次运 2 吨货物，运完 17 吨货物至少需要运（ ）次",
+    "answer": 9,
+    "verify": {
+      "kind": "ceil_div",
+      "total": "17",
+      "each": "2",
+      "mode": "ceil"
+    }
+  },
+  {
+    "id": "own_g5_q069",
+    "point_id": "own_g5_018",
+    "kind": "letter",
+    "stem": "当 a = 2 时，2a+5 =（ ）",
+    "answer": "9",
+    "verify": {
+      "kind": "letter",
+      "expr": "2a+5",
+      "values": {
+        "a": 2
+      }
+    }
+  },
+  {
+    "id": "own_g5_q070",
+    "point_id": "own_g5_018",
+    "kind": "letter",
+    "stem": "当 a = 9，b = 3 时，a+5b =（ ）",
+    "answer": "24",
+    "verify": {
+      "kind": "letter",
+      "expr": "a+5b",
+      "values": {
+        "a": 9,
+        "b": 3
+      }
+    }
+  },
+  {
+    "id": "own_g5_q071",
+    "point_id": "own_g5_018",
+    "kind": "letter",
+    "stem": "当 a = 18，b = 2 时，a÷b =（ ）",
+    "answer": "9",
+    "verify": {
+      "kind": "letter",
+      "expr": "a/b",
+      "values": {
+        "a": 18,
+        "b": 2
+      }
+    }
+  },
+  {
+    "id": "own_g5_q072",
+    "point_id": "own_g5_018",
+    "kind": "letter",
+    "stem": "当 x = 6 时，5x-3 =（ ）",
+    "answer": "27",
+    "verify": {
+      "kind": "letter",
+      "expr": "5x-3",
+      "values": {
+        "x": 6
+      }
+    }
+  },
+  {
+    "id": "own_g5_q073",
+    "point_id": "own_g5_019",
+    "kind": "letter",
+    "stem": "长方形长 2 米，宽 3 米，面积 S = ab，S =（ ）平方米",
+    "answer": "6",
+    "verify": {
+      "kind": "letter",
+      "expr": "a*b",
+      "values": {
+        "a": 2,
+        "b": 3
+      }
+    }
+  },
+  {
+    "id": "own_g5_q074",
+    "point_id": "own_g5_019",
+    "kind": "letter",
+    "stem": "当 a = 2 时，3a+2 =（ ）",
+    "answer": "8",
+    "verify": {
+      "kind": "letter",
+      "expr": "3a+2",
+      "values": {
+        "a": 2
+      }
+    }
+  },
+  {
+    "id": "own_g5_q075",
+    "point_id": "own_g5_019",
+    "kind": "choice",
+    "stem": "长方形的周长公式是（ ）",
+    "answer": "C = 2(a+b)",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "S = ab",
+        "C = ab",
+        "C = 2(a+b)"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "S = ab",
+      "C = ab",
+      "C = 2(a+b)"
+    ]
+  },
+  {
+    "id": "own_g5_q076",
+    "point_id": "own_g5_019",
+    "kind": "letter",
+    "stem": "正方形边长 4 厘米，面积 S = a×a，S =（ ）平方厘米",
+    "answer": "16",
+    "verify": {
+      "kind": "letter",
+      "expr": "a*a",
+      "values": {
+        "a": 4
+      }
+    }
+  },
+  {
+    "id": "own_g5_q077",
+    "point_id": "own_g5_020",
+    "kind": "equation_prop",
+    "stem": "如果 a = b，那么 a + 8 = b +（ ）",
+    "answer": "8",
+    "verify": {
+      "kind": "equation_prop",
+      "k": 8,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q078",
+    "point_id": "own_g5_020",
+    "kind": "equation_prop",
+    "stem": "如果 a = b，那么 a × 7 = b ×（ ）",
+    "answer": "7",
+    "verify": {
+      "kind": "equation_prop",
+      "k": 7,
+      "op": "*"
+    }
+  },
+  {
+    "id": "own_g5_q079",
+    "point_id": "own_g5_020",
+    "kind": "equation_prop",
+    "stem": "如果 x = y，那么 x − 9 = y −（ ）",
+    "answer": "9",
+    "verify": {
+      "kind": "equation_prop",
+      "k": 9,
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g5_q080",
+    "point_id": "own_g5_020",
+    "kind": "choice",
+    "stem": "等式两边同时减去同一个数，等式（ ）",
+    "answer": "仍然成立",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "仍然成立",
+        "不再成立",
+        "无法确定"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "仍然成立",
+      "不再成立",
+      "无法确定"
+    ]
+  },
+  {
+    "id": "own_g5_q081",
+    "point_id": "own_g5_021",
+    "kind": "equation",
+    "stem": "解方程：x + 4 = 7.4，x =（ ）",
+    "answer": "3.4",
+    "verify": {
+      "kind": "equation",
+      "form": "x+a",
+      "a": "4",
+      "b": "7.4"
+    }
+  },
+  {
+    "id": "own_g5_q082",
+    "point_id": "own_g5_021",
+    "kind": "equation",
+    "stem": "解方程：4x = 40，x =（ ）",
+    "answer": "10",
+    "verify": {
+      "kind": "equation",
+      "form": "ax",
+      "a": 4,
+      "b": "40"
+    }
+  },
+  {
+    "id": "own_g5_q083",
+    "point_id": "own_g5_021",
+    "kind": "equation",
+    "stem": "解方程：7x + 3.1 = 19.2，x =（ ）",
+    "answer": "2.3",
+    "verify": {
+      "kind": "equation",
+      "form": "ax+b",
+      "a": 7,
+      "b": "3.1",
+      "c": "19.2"
+    }
+  },
+  {
+    "id": "own_g5_q084",
+    "point_id": "own_g5_021",
+    "kind": "equation",
+    "stem": "6 支水彩笔共 36 元，设每支水彩笔 x 元，方程是 6x=36，x =（ ）",
+    "answer": "6",
+    "verify": {
+      "kind": "equation",
+      "form": "ax",
+      "a": 6,
+      "b": 36
+    }
+  },
+  {
+    "id": "own_g5_q085",
+    "point_id": "own_g5_022",
+    "kind": "equation_set",
+    "stem": "小红买了 7 支同样的钢笔，共花 70 元。设每支钢笔 x 元，列出的方程是（ ）",
+    "answer": "7x=70",
+    "verify": {
+      "kind": "equation_set",
+      "a": 7,
+      "b": 70,
+      "options": [
+        "7+x=70",
+        "x+7=70",
+        "7x=70",
+        "x÷7=70"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "7+x=70",
+      "x+7=70",
+      "7x=70",
+      "x÷7=70"
+    ]
+  },
+  {
+    "id": "own_g5_q086",
+    "point_id": "own_g5_022",
+    "kind": "equation",
+    "stem": "4 支钢笔共 8 元，设每支钢笔 x 元，方程是 4x=8，x =（ ）",
+    "answer": "2",
+    "verify": {
+      "kind": "equation",
+      "form": "ax",
+      "a": 4,
+      "b": 8
+    }
+  },
+  {
+    "id": "own_g5_q087",
+    "point_id": "own_g5_022",
+    "kind": "equation_set",
+    "stem": "妈妈买了 6 千克香蕉，共花 30 元。设每千克香蕉 x 元，列出的方程是（ ）",
+    "answer": "6x=30",
+    "verify": {
+      "kind": "equation_set",
+      "a": 6,
+      "b": 30,
+      "options": [
+        "x+6=30",
+        "6x=30",
+        "6+x=30",
+        "x÷6=30"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "x+6=30",
+      "6x=30",
+      "6+x=30",
+      "x÷6=30"
+    ]
+  },
+  {
+    "id": "own_g5_q088",
+    "point_id": "own_g5_022",
+    "kind": "equation",
+    "stem": "解方程：7x + 1 = 50，x =（ ）",
+    "answer": "7",
+    "verify": {
+      "kind": "equation",
+      "form": "ax+b",
+      "a": 7,
+      "b": "1",
+      "c": "50"
+    }
+  },
+  {
+    "id": "own_g5_q089",
+    "point_id": "own_g5_023",
+    "kind": "area",
+    "stem": "平行四边形的底是 5 米，高是 5 米，面积是（ ）平方米",
+    "answer": "25",
+    "verify": {
+      "kind": "area",
+      "shape": "para",
+      "b": "5",
+      "h": "5"
+    }
+  },
+  {
+    "id": "own_g5_q090",
+    "point_id": "own_g5_023",
+    "kind": "area",
+    "stem": "一块平行四边形菜地，底 8 米，高 3 米，它的面积是（ ）平方米",
+    "answer": "24",
+    "verify": {
+      "kind": "area",
+      "shape": "para",
+      "b": "8",
+      "h": "3"
+    }
+  },
+  {
+    "id": "own_g5_q091",
+    "point_id": "own_g5_023",
+    "kind": "area",
+    "stem": "平行四边形的底是 2 米，高是 9.8 米，面积是（ ）平方米",
+    "answer": "19.6",
+    "verify": {
+      "kind": "area",
+      "shape": "para",
+      "b": "2",
+      "h": "9.8"
+    }
+  },
+  {
+    "id": "own_g5_q092",
+    "point_id": "own_g5_023",
+    "kind": "area",
+    "stem": "平行四边形的底是 8.8 米，高是 3.2 米，面积是（ ）平方米",
+    "answer": "28.16",
+    "verify": {
+      "kind": "area",
+      "shape": "para",
+      "b": "8.8",
+      "h": "3.2"
+    }
+  },
+  {
+    "id": "own_g5_q093",
+    "point_id": "own_g5_024",
+    "kind": "area",
+    "stem": "三角形的底是 8 厘米，高是 8 厘米，面积是（ ）平方厘米",
+    "answer": "32",
+    "verify": {
+      "kind": "area",
+      "shape": "tri",
+      "b": 8,
+      "h": "8"
+    }
+  },
+  {
+    "id": "own_g5_q094",
+    "point_id": "own_g5_024",
+    "kind": "area",
+    "stem": "一块三角形草地，底 2 米，高 6 米，它的面积是（ ）平方米",
+    "answer": "6",
+    "verify": {
+      "kind": "area",
+      "shape": "tri",
+      "b": 2,
+      "h": "6"
+    }
+  },
+  {
+    "id": "own_g5_q095",
+    "point_id": "own_g5_024",
+    "kind": "area",
+    "stem": "三角形的底是 10 厘米，高是 4.3 厘米，面积是（ ）平方厘米",
+    "answer": "21.5",
+    "verify": {
+      "kind": "area",
+      "shape": "tri",
+      "b": 10,
+      "h": "4.3"
+    }
+  },
+  {
+    "id": "own_g5_q096",
+    "point_id": "own_g5_024",
+    "kind": "area",
+    "stem": "三角形的底是 8 厘米，高是 3.3 厘米，面积是（ ）平方厘米",
+    "answer": "13.2",
+    "verify": {
+      "kind": "area",
+      "shape": "tri",
+      "b": 8,
+      "h": "3.3"
+    }
+  },
+  {
+    "id": "own_g5_q097",
+    "point_id": "own_g5_025",
+    "kind": "area",
+    "stem": "梯形的上底是 8 米，下底是 14 米，高是 8 米，面积是（ ）平方米",
+    "answer": "88",
+    "verify": {
+      "kind": "area",
+      "shape": "trap",
+      "a": 8,
+      "b": 14,
+      "h": "8"
+    }
+  },
+  {
+    "id": "own_g5_q098",
+    "point_id": "own_g5_025",
+    "kind": "area",
+    "stem": "一个梯形水渠的横截面，上底 6 米，下底 12 米，高 5 米，面积是（ ）平方米",
+    "answer": "45",
+    "verify": {
+      "kind": "area",
+      "shape": "trap",
+      "a": 6,
+      "b": 12,
+      "h": "5"
+    }
+  },
+  {
+    "id": "own_g5_q099",
+    "point_id": "own_g5_025",
+    "kind": "area",
+    "stem": "梯形的上底是 9 米，下底是 13 米，高是 9.1 米，面积是（ ）平方米",
+    "answer": "100.1",
+    "verify": {
+      "kind": "area",
+      "shape": "trap",
+      "a": 9,
+      "b": 13,
+      "h": "9.1"
+    }
+  },
+  {
+    "id": "own_g5_q100",
+    "point_id": "own_g5_025",
+    "kind": "area",
+    "stem": "梯形的上底是 4 米，下底是 6 米，高是 3 米，面积是（ ）平方米",
+    "answer": "15",
+    "verify": {
+      "kind": "area",
+      "shape": "trap",
+      "a": 4,
+      "b": 6,
+      "h": "3"
+    }
+  },
+  {
+    "id": "own_g5_q101",
+    "point_id": "own_g5_026",
+    "kind": "area",
+    "stem": "下图是一个长方形和一个三角形组成的图形，长方形长 4 厘米、宽 2 厘米，三角形底 2 厘米、高 5 厘米，组合图形的面积是（ ）平方厘米",
+    "answer": "13",
+    "verify": {
+      "kind": "area",
+      "shape": "combo",
+      "parts": [
+        {
+          "shape": "rect",
+          "l": 4,
+          "w": 2,
+          "sign": 1
+        },
+        {
+          "shape": "tri",
+          "b": 2,
+          "h": 5,
+          "sign": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q102",
+    "point_id": "own_g5_026",
+    "kind": "area",
+    "stem": "一个长 8 厘米、宽 4 厘米的长方形，剪去一个长 3 厘米、宽 2 厘米的小长方形，剩下图形的面积是（ ）平方厘米",
+    "answer": "26",
+    "verify": {
+      "kind": "area",
+      "shape": "combo",
+      "parts": [
+        {
+          "shape": "rect",
+          "l": 8,
+          "w": 4,
+          "sign": 1
+        },
+        {
+          "shape": "rect",
+          "l": 3,
+          "w": 2,
+          "sign": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q103",
+    "point_id": "own_g5_026",
+    "kind": "area",
+    "stem": "一个组合图形由长方形和三角形组成，长方形长 8 厘米、宽 6 厘米，三角形底 8 厘米、高 5 厘米，面积是（ ）平方厘米",
+    "answer": "68",
+    "verify": {
+      "kind": "area",
+      "shape": "combo",
+      "parts": [
+        {
+          "shape": "rect",
+          "l": 8,
+          "w": 6,
+          "sign": 1
+        },
+        {
+          "shape": "tri",
+          "b": 8,
+          "h": 5,
+          "sign": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q104",
+    "point_id": "own_g5_026",
+    "kind": "area",
+    "stem": "一个组合图形由梯形和长方形组成，梯形上底 2 厘米、下底 4 厘米、高 4 厘米，长方形长 4 厘米、宽 4 厘米，面积是（ ）平方厘米",
+    "answer": "28",
+    "verify": {
+      "kind": "area",
+      "shape": "combo",
+      "parts": [
+        {
+          "shape": "trap",
+          "a": 2,
+          "b": 4,
+          "h": 4,
+          "sign": 1
+        },
+        {
+          "shape": "rect",
+          "l": 4,
+          "w": 4,
+          "sign": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q105",
+    "point_id": "own_g5_027",
+    "kind": "unit_convert",
+    "stem": "3 平方米 =（ ）平方分米",
+    "answer": 300,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 3,
+      "from": "m2",
+      "to": "dm2",
+      "rates": {
+        "m2": 10000,
+        "dm2": 100,
+        "cm2": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q106",
+    "point_id": "own_g5_027",
+    "kind": "unit_convert",
+    "stem": "200 平方分米 =（ ）平方米",
+    "answer": 2,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 200,
+      "from": "dm2",
+      "to": "m2",
+      "rates": {
+        "m2": 10000,
+        "dm2": 100,
+        "cm2": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q107",
+    "point_id": "own_g5_027",
+    "kind": "unit_convert",
+    "stem": "600 平方厘米 =（ ）平方分米",
+    "answer": 6,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 600,
+      "from": "cm2",
+      "to": "dm2",
+      "rates": {
+        "m2": 10000,
+        "dm2": 100,
+        "cm2": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q108",
+    "point_id": "own_g5_027",
+    "kind": "unit_convert",
+    "stem": "2 公顷 =（ ）平方米",
+    "answer": 20000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 2,
+      "from": "ha",
+      "to": "m2",
+      "rates": {
+        "ha": 10000,
+        "m2": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q109",
+    "point_id": "own_g5_028",
+    "kind": "trees",
+    "stem": "一条长 150 米的小路，每隔 10 米栽一棵树，两端都栽，一共栽（ ）棵",
+    "answer": 16,
+    "verify": {
+      "kind": "trees",
+      "length": 150,
+      "spacing": 10,
+      "mode": "both",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q110",
+    "point_id": "own_g5_028",
+    "kind": "trees",
+    "stem": "一条长 45 米的小路，每隔 5 米栽一棵树，两端都栽，一共栽（ ）棵",
+    "answer": 10,
+    "verify": {
+      "kind": "trees",
+      "length": 45,
+      "spacing": 5,
+      "mode": "both",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q111",
+    "point_id": "own_g5_028",
+    "kind": "trees",
+    "stem": "在长 88 米的小路两旁植树，每隔 8 米栽一棵，两端都栽，一共栽（ ）棵",
+    "answer": 24,
+    "verify": {
+      "kind": "trees",
+      "length": 88,
+      "spacing": 8,
+      "mode": "both",
+      "sides": 2
+    }
+  },
+  {
+    "id": "own_g5_q112",
+    "point_id": "own_g5_028",
+    "kind": "trees",
+    "stem": "在长 55 米的小路一边植树，每隔 5 米栽一棵，两端都栽，一共栽（ ）棵",
+    "answer": 12,
+    "verify": {
+      "kind": "trees",
+      "length": 55,
+      "spacing": 5,
+      "mode": "both",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q113",
+    "point_id": "own_g5_029",
+    "kind": "trees",
+    "stem": "一条长 180 米的小路，每隔 10 米栽一棵树，两端都不栽，一共栽（ ）棵",
+    "answer": 17,
+    "verify": {
+      "kind": "trees",
+      "length": 180,
+      "spacing": 10,
+      "mode": "neither",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q114",
+    "point_id": "own_g5_029",
+    "kind": "trees",
+    "stem": "一条长 30 米的小路，每隔 5 米栽一棵树，两端都不栽，一共栽（ ）棵",
+    "answer": 5,
+    "verify": {
+      "kind": "trees",
+      "length": 30,
+      "spacing": 5,
+      "mode": "neither",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q115",
+    "point_id": "own_g5_029",
+    "kind": "trees",
+    "stem": "在长 44 米的小路两旁植树，每隔 4 米栽一棵，两端都栽，一共栽（ ）棵",
+    "answer": 24,
+    "verify": {
+      "kind": "trees",
+      "length": 44,
+      "spacing": 4,
+      "mode": "both",
+      "sides": 2
+    }
+  },
+  {
+    "id": "own_g5_q116",
+    "point_id": "own_g5_029",
+    "kind": "trees",
+    "stem": "在长 48 米的小路一边植树，每隔 4 米栽一棵，两端都不栽，一共栽（ ）棵",
+    "answer": 11,
+    "verify": {
+      "kind": "trees",
+      "length": 48,
+      "spacing": 4,
+      "mode": "neither",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q117",
+    "point_id": "own_g5_030",
+    "kind": "trees",
+    "stem": "一条长 25 米的小路，每隔 5 米栽一棵树，一端栽一端不栽，一共栽（ ）棵",
+    "answer": 5,
+    "verify": {
+      "kind": "trees",
+      "length": 25,
+      "spacing": 5,
+      "mode": "one",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q118",
+    "point_id": "own_g5_030",
+    "kind": "trees",
+    "stem": "一条长 180 米的小路，每隔 10 米栽一棵树，一端栽一端不栽，一共栽（ ）棵",
+    "answer": 18,
+    "verify": {
+      "kind": "trees",
+      "length": 180,
+      "spacing": 10,
+      "mode": "one",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q119",
+    "point_id": "own_g5_030",
+    "kind": "trees",
+    "stem": "在长 60 米的小路两旁植树，每隔 10 米栽一棵，两端都栽，一共栽（ ）棵",
+    "answer": 14,
+    "verify": {
+      "kind": "trees",
+      "length": 60,
+      "spacing": 10,
+      "mode": "both",
+      "sides": 2
+    }
+  },
+  {
+    "id": "own_g5_q120",
+    "point_id": "own_g5_030",
+    "kind": "trees",
+    "stem": "在长 80 米的小路一边植树，每隔 8 米栽一棵，一端栽一端不栽，一共栽（ ）棵",
+    "answer": 10,
+    "verify": {
+      "kind": "trees",
+      "length": 80,
+      "spacing": 8,
+      "mode": "one",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q121",
+    "point_id": "own_g5_031",
+    "kind": "trees",
+    "stem": "一个圆形花坛的周长是 140 米，沿花坛边每隔 10 米栽一棵树，一共栽（ ）棵",
+    "answer": 14,
+    "verify": {
+      "kind": "trees",
+      "length": 140,
+      "spacing": 10,
+      "mode": "closed",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q122",
+    "point_id": "own_g5_031",
+    "kind": "trees",
+    "stem": "一个圆形花坛的周长是 64 米，沿花坛边每隔 8 米栽一棵树，一共栽（ ）棵",
+    "answer": 8,
+    "verify": {
+      "kind": "trees",
+      "length": 64,
+      "spacing": 8,
+      "mode": "closed",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q123",
+    "point_id": "own_g5_031",
+    "kind": "trees",
+    "stem": "在长 112 米的小路两旁植树，每隔 8 米栽一棵，两端都栽，一共栽（ ）棵",
+    "answer": 30,
+    "verify": {
+      "kind": "trees",
+      "length": 112,
+      "spacing": 8,
+      "mode": "both",
+      "sides": 2
+    }
+  },
+  {
+    "id": "own_g5_q124",
+    "point_id": "own_g5_031",
+    "kind": "trees",
+    "stem": "一个圆形花坛的周长是 44 米，沿花坛边每隔 4 米栽一棵树，一共栽（ ）棵",
+    "answer": 11,
+    "verify": {
+      "kind": "trees",
+      "length": 44,
+      "spacing": 4,
+      "mode": "closed",
+      "sides": 1
+    }
+  },
+  {
+    "id": "own_g5_q125",
+    "point_id": "own_g5_032",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层从左到右 3 个小正方体，第二层和第三层各 1 个，都放在右边的上面。从前面看，每列正方形的个数依次是（ ）",
+    "answer": "1、1、3",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "dir": "front",
+      "options": [
+        "3、1",
+        "1、1",
+        "1、1、3",
+        "1"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "3、1",
+      "1、1",
+      "1、1、3",
+      "1"
+    ]
+  },
+  {
+    "id": "own_g5_q126",
+    "point_id": "own_g5_032",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层从左到右 3 个小正方体，第二层 1 个放在左边的上面。从左面（从前到后）看，每列正方形的个数依次是（ ）",
+    "answer": "2",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "dir": "left",
+      "options": [
+        "1、1、3",
+        "2",
+        "1、2、1",
+        "1、2"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "1、1、3",
+      "2",
+      "1、2、1",
+      "1、2"
+    ]
+  },
+  {
+    "id": "own_g5_q127",
+    "point_id": "own_g5_032",
+    "kind": "choice",
+    "stem": "用 3 个小正方体摆成 L 形，从上面看，看到的图形是（ ）",
+    "answer": "3 个正方形排成 L 形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "3 个正方形排成 L 形",
+        "3 个正方形排成一行",
+        "2 个正方形排成一行",
+        "4 个正方形排成一行"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "3 个正方形排成 L 形",
+      "3 个正方形排成一行",
+      "2 个正方形排成一行",
+      "4 个正方形排成一行"
+    ]
+  },
+  {
+    "id": "own_g5_q128",
+    "point_id": "own_g5_032",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层从左到右 2 个小正方体，第二层 1 个放在右边的上面。从前面看，每列正方形的个数依次是（ ）",
+    "answer": "1、2",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "dir": "front",
+      "options": [
+        "1、2",
+        "3",
+        "2、1",
+        "1"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "1、2",
+      "3",
+      "2、1",
+      "1"
+    ]
+  },
+  {
+    "id": "own_g5_q129",
+    "point_id": "own_g5_033",
+    "kind": "cubes_min",
+    "stem": "从前面看一个物体，每列正方形的个数从左到右依次是 2、1，摆这个物体至少需要（ ）个小正方体",
+    "answer": 3,
+    "verify": {
+      "kind": "cubes_min",
+      "heights": [
+        2,
+        1
+      ],
+      "view": "front"
+    }
+  },
+  {
+    "id": "own_g5_q130",
+    "point_id": "own_g5_033",
+    "kind": "cubes_min",
+    "stem": "从上面看一个物体，看到 3 个正方形，摆这个物体至少需要（ ）个小正方体",
+    "answer": 3,
+    "verify": {
+      "kind": "cubes_min",
+      "cells": 3,
+      "view": "top"
+    }
+  },
+  {
+    "id": "own_g5_q131",
+    "point_id": "own_g5_033",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层从左到右 3 个小正方体，第二层 1 个放在左边的上面。从前面看，每列正方形的个数依次是（ ）",
+    "answer": "2、1、1",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "dir": "front",
+      "options": [
+        "2",
+        "2、1、1",
+        "1、2、1",
+        "1、2"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "2",
+      "2、1、1",
+      "1、2、1",
+      "1、2"
+    ]
+  },
+  {
+    "id": "own_g5_q132",
+    "point_id": "own_g5_033",
+    "kind": "cubes_min",
+    "stem": "从前面看一个物体，每列正方形的个数从左到右依次是 2、1、1，摆这个物体至少需要（ ）个小正方体",
+    "answer": 4,
+    "verify": {
+      "kind": "cubes_min",
+      "heights": [
+        2,
+        1,
+        1
+      ],
+      "view": "front"
+    }
+  },
+  {
+    "id": "own_g5_q133",
+    "point_id": "own_g5_034",
+    "kind": "choice",
+    "stem": "用 4 个小正方体摆成 2 行 2 列，从上面看，看到的图形是（ ）",
+    "answer": "4 个正方形排成 2 行 2 列",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2 个正方形排成一行",
+        "4 个正方形排成一行",
+        "4 个正方形排成 2 行 2 列",
+        "3 个正方形排成一行"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "2 个正方形排成一行",
+      "4 个正方形排成一行",
+      "4 个正方形排成 2 行 2 列",
+      "3 个正方形排成一行"
+    ]
+  },
+  {
+    "id": "own_g5_q134",
+    "point_id": "own_g5_034",
+    "kind": "cubes_min",
+    "stem": "从前面看一个物体，每列正方形的个数从左到右依次是 2、2、1，摆这个物体至少需要（ ）个小正方体",
+    "answer": 5,
+    "verify": {
+      "kind": "cubes_min",
+      "heights": [
+        2,
+        2,
+        1
+      ],
+      "view": "front"
+    }
+  },
+  {
+    "id": "own_g5_q135",
+    "point_id": "own_g5_034",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层 4 个小正方体摆成 2 行 2 列。从左面（从前到后）看，每列正方形的个数依次是（ ）",
+    "answer": "1、1",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "dir": "left",
+      "options": [
+        "2、1",
+        "1",
+        "1、1、3",
+        "1、1"
+      ],
+      "correct": 3
+    },
+    "options": [
+      "2、1",
+      "1",
+      "1、1、3",
+      "1、1"
+    ]
+  },
+  {
+    "id": "own_g5_q136",
+    "point_id": "own_g5_034",
+    "kind": "choice_view",
+    "stem": "用小正方体摆成下面的形状：第一层从左到右 3 个小正方体，第二层和第三层各 1 个，都放在右边的上面。从前面看，每列正方形的个数依次是（ ）",
+    "answer": "1、1、3",
+    "verify": {
+      "kind": "choice_view",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "dir": "front",
+      "options": [
+        "1、1、3",
+        "2",
+        "1",
+        "2、1、1"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "1、1、3",
+      "2",
+      "1",
+      "2、1、1"
+    ]
+  },
+  {
+    "id": "own_g5_q137",
+    "point_id": "own_g5_035",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 22 的因数。",
+    "answer": 11,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "factor",
+      "n": 22,
+      "options": [
+        11,
+        5,
+        7,
+        20
+      ],
+      "correct": 0
+    },
+    "options": [
+      11,
+      5,
+      7,
+      20
+    ]
+  },
+  {
+    "id": "own_g5_q138",
+    "point_id": "own_g5_035",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 7 的倍数。",
+    "answer": 49,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple",
+      "n": 7,
+      "options": [
+        49,
+        24,
+        46,
+        22
+      ],
+      "correct": 0
+    },
+    "options": [
+      49,
+      24,
+      46,
+      22
+    ]
+  },
+  {
+    "id": "own_g5_q139",
+    "point_id": "own_g5_035",
+    "kind": "factor_list",
+    "stem": "写出 16 的全部因数：（ ）",
+    "answer": "1，2，4，8，16",
+    "verify": {
+      "kind": "factor_list",
+      "n": 16
+    }
+  },
+  {
+    "id": "own_g5_q140",
+    "point_id": "own_g5_035",
+    "kind": "yesno",
+    "stem": "70 是 9 的倍数吗？（ ）",
+    "answer": "否",
+    "verify": {
+      "kind": "yesno",
+      "rule": "multiple",
+      "n": 70,
+      "m": 9
+    }
+  },
+  {
+    "id": "own_g5_q141",
+    "point_id": "own_g5_036",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 2 的倍数。",
+    "answer": 14,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple",
+      "n": 2,
+      "options": [
+        19,
+        14,
+        21,
+        43
+      ],
+      "correct": 1
+    },
+    "options": [
+      19,
+      14,
+      21,
+      43
+    ]
+  },
+  {
+    "id": "own_g5_q142",
+    "point_id": "own_g5_036",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 5 的倍数。",
+    "answer": 15,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple",
+      "n": 5,
+      "options": [
+        15,
+        69,
+        12,
+        32
+      ],
+      "correct": 0
+    },
+    "options": [
+      15,
+      69,
+      12,
+      32
+    ]
+  },
+  {
+    "id": "own_g5_q143",
+    "point_id": "own_g5_036",
+    "kind": "yesno",
+    "stem": "72 是 6 的倍数吗？（ ）",
+    "answer": "是",
+    "verify": {
+      "kind": "yesno",
+      "rule": "multiple",
+      "n": 72,
+      "m": 6
+    }
+  },
+  {
+    "id": "own_g5_q144",
+    "point_id": "own_g5_036",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）既是 2 的倍数又是 5 的倍数。",
+    "answer": 30,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple10",
+      "n": 10,
+      "options": [
+        88,
+        19,
+        28,
+        30
+      ],
+      "correct": 3
+    },
+    "options": [
+      88,
+      19,
+      28,
+      30
+    ]
+  },
+  {
+    "id": "own_g5_q145",
+    "point_id": "own_g5_037",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 3 的倍数。",
+    "answer": 18,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple",
+      "n": 3,
+      "options": [
+        18,
+        35,
+        4,
+        31
+      ],
+      "correct": 0
+    },
+    "options": [
+      18,
+      35,
+      4,
+      31
+    ]
+  },
+  {
+    "id": "own_g5_q146",
+    "point_id": "own_g5_037",
+    "kind": "choice",
+    "stem": "一个数是 3 的倍数，它各位上数字的和（ ）3 的倍数",
+    "answer": "一定是",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "可能是",
+        "一定是",
+        "一定不是"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "可能是",
+      "一定是",
+      "一定不是"
+    ]
+  },
+  {
+    "id": "own_g5_q147",
+    "point_id": "own_g5_037",
+    "kind": "yesno",
+    "stem": "48 是 8 的倍数吗？（ ）",
+    "answer": "是",
+    "verify": {
+      "kind": "yesno",
+      "rule": "multiple",
+      "n": 48,
+      "m": 8
+    }
+  },
+  {
+    "id": "own_g5_q148",
+    "point_id": "own_g5_037",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是 7 的倍数。",
+    "answer": 42,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "multiple",
+      "n": 7,
+      "options": [
+        50,
+        12,
+        42,
+        17
+      ],
+      "correct": 2
+    },
+    "options": [
+      50,
+      12,
+      42,
+      17
+    ]
+  },
+  {
+    "id": "own_g5_q149",
+    "point_id": "own_g5_038",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是质数。",
+    "answer": 13,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "prime",
+      "options": [
+        13,
+        48,
+        27,
+        44
+      ],
+      "correct": 0
+    },
+    "options": [
+      13,
+      48,
+      27,
+      44
+    ]
+  },
+  {
+    "id": "own_g5_q150",
+    "point_id": "own_g5_038",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是合数。",
+    "answer": 39,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "composite",
+      "options": [
+        39,
+        7,
+        3,
+        11
+      ],
+      "correct": 0
+    },
+    "options": [
+      39,
+      7,
+      3,
+      11
+    ]
+  },
+  {
+    "id": "own_g5_q151",
+    "point_id": "own_g5_038",
+    "kind": "yesno",
+    "stem": "33 是质数吗？（ ）",
+    "answer": "否",
+    "verify": {
+      "kind": "yesno",
+      "rule": "prime",
+      "n": 33
+    }
+  },
+  {
+    "id": "own_g5_q152",
+    "point_id": "own_g5_038",
+    "kind": "prime_bound",
+    "stem": "30 以内最大的质数是（ ）",
+    "answer": 29,
+    "verify": {
+      "kind": "prime_bound",
+      "n": 30,
+      "ask": "max_prime"
+    }
+  },
+  {
+    "id": "own_g5_q153",
+    "point_id": "own_g5_039",
+    "kind": "yesno",
+    "stem": "32 是奇数吗？（ ）",
+    "answer": "否",
+    "verify": {
+      "kind": "yesno",
+      "rule": "odd",
+      "n": 32
+    }
+  },
+  {
+    "id": "own_g5_q154",
+    "point_id": "own_g5_039",
+    "kind": "yesno",
+    "stem": "56 是偶数吗？（ ）",
+    "answer": "是",
+    "verify": {
+      "kind": "yesno",
+      "rule": "even",
+      "n": 56
+    }
+  },
+  {
+    "id": "own_g5_q155",
+    "point_id": "own_g5_039",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是奇数。",
+    "answer": 9,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "odd",
+      "options": [
+        48,
+        34,
+        20,
+        9
+      ],
+      "correct": 3
+    },
+    "options": [
+      48,
+      34,
+      20,
+      9
+    ]
+  },
+  {
+    "id": "own_g5_q156",
+    "point_id": "own_g5_039",
+    "kind": "choice_factor",
+    "stem": "下面各数中，（ ）是偶数。",
+    "answer": 28,
+    "verify": {
+      "kind": "choice_factor",
+      "ask": "even",
+      "options": [
+        29,
+        27,
+        28,
+        41
+      ],
+      "correct": 2
+    },
+    "options": [
+      29,
+      27,
+      28,
+      41
+    ]
+  },
+  {
+    "id": "own_g5_q157",
+    "point_id": "own_g5_040",
+    "kind": "cube_count",
+    "stem": "长方体有（ ）个面",
+    "answer": 6,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cuboid",
+      "ask": "faces"
+    }
+  },
+  {
+    "id": "own_g5_q158",
+    "point_id": "own_g5_040",
+    "kind": "cube_count",
+    "stem": "长方体有（ ）条棱",
+    "answer": 12,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cuboid",
+      "ask": "edges"
+    }
+  },
+  {
+    "id": "own_g5_q159",
+    "point_id": "own_g5_040",
+    "kind": "cube_count",
+    "stem": "长方体有（ ）个顶点",
+    "answer": 8,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cuboid",
+      "ask": "vertices"
+    }
+  },
+  {
+    "id": "own_g5_q160",
+    "point_id": "own_g5_040",
+    "kind": "prism_edges",
+    "stem": "一个长方体，长 7 厘米，宽 8 厘米，高 3 厘米，棱长总和是（ ）厘米",
+    "answer": 72,
+    "verify": {
+      "kind": "prism_edges",
+      "shape": "cuboid",
+      "l": 7,
+      "w": 8,
+      "h": 3
+    }
+  },
+  {
+    "id": "own_g5_q161",
+    "point_id": "own_g5_041",
+    "kind": "cube_count",
+    "stem": "正方体有（ ）个面",
+    "answer": 6,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cube",
+      "ask": "faces"
+    }
+  },
+  {
+    "id": "own_g5_q162",
+    "point_id": "own_g5_041",
+    "kind": "cube_count",
+    "stem": "正方体有（ ）条棱",
+    "answer": 12,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cube",
+      "ask": "edges"
+    }
+  },
+  {
+    "id": "own_g5_q163",
+    "point_id": "own_g5_041",
+    "kind": "prism_edges",
+    "stem": "一个正方体，棱长 5 厘米，棱长总和是（ ）厘米",
+    "answer": 60,
+    "verify": {
+      "kind": "prism_edges",
+      "shape": "cube",
+      "a": 5
+    }
+  },
+  {
+    "id": "own_g5_q164",
+    "point_id": "own_g5_041",
+    "kind": "cube_count",
+    "stem": "正方体有（ ）个顶点",
+    "answer": 8,
+    "verify": {
+      "kind": "cube_count",
+      "shape": "cube",
+      "ask": "vertices"
+    }
+  },
+  {
+    "id": "own_g5_q165",
+    "point_id": "own_g5_042",
+    "kind": "volume",
+    "stem": "长方体的长是 8 厘米，宽是 9 厘米，高是 9 厘米，表面积是（ ）平方厘米",
+    "answer": "450",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "surface",
+      "l": 8,
+      "w": 9,
+      "h": 9
+    }
+  },
+  {
+    "id": "own_g5_q166",
+    "point_id": "own_g5_042",
+    "kind": "volume",
+    "stem": "正方体的棱长是 6 厘米，表面积是（ ）平方厘米",
+    "answer": "216",
+    "verify": {
+      "kind": "volume",
+      "shape": "cube",
+      "ask": "surface",
+      "a": 6
+    }
+  },
+  {
+    "id": "own_g5_q167",
+    "point_id": "own_g5_042",
+    "kind": "volume",
+    "stem": "一个长方体礼品盒，长 3 厘米，宽 2 厘米，高 7 厘米，做这个礼品盒至少需要纸板（ ）平方厘米",
+    "answer": "82",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "surface",
+      "l": 3,
+      "w": 2,
+      "h": 7
+    }
+  },
+  {
+    "id": "own_g5_q168",
+    "point_id": "own_g5_042",
+    "kind": "volume",
+    "stem": "长方体的长是 5 厘米，宽是 5 厘米，高是 4 厘米，表面积是（ ）平方厘米",
+    "answer": "130",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "surface",
+      "l": 5,
+      "w": 5,
+      "h": 4
+    }
+  },
+  {
+    "id": "own_g5_q169",
+    "point_id": "own_g5_043",
+    "kind": "unit_convert",
+    "stem": "2 立方米 =（ ）立方分米",
+    "answer": 2000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 2,
+      "from": "m3",
+      "to": "dm3",
+      "rates": {
+        "m3": 1000000,
+        "dm3": 1000,
+        "cm3": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q170",
+    "point_id": "own_g5_043",
+    "kind": "unit_convert",
+    "stem": "4000 立方厘米 =（ ）立方分米",
+    "answer": 4,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4000,
+      "from": "cm3",
+      "to": "dm3",
+      "rates": {
+        "m3": 1000000,
+        "dm3": 1000,
+        "cm3": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q171",
+    "point_id": "own_g5_043",
+    "kind": "choice",
+    "stem": "一台电冰箱的体积大约是 200（ ）",
+    "answer": "立方分米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "立方厘米",
+        "立方分米",
+        "立方米"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "立方厘米",
+      "立方分米",
+      "立方米"
+    ]
+  },
+  {
+    "id": "own_g5_q172",
+    "point_id": "own_g5_043",
+    "kind": "unit_convert",
+    "stem": "3000 毫升 =（ ）升",
+    "answer": 3,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 3000,
+      "from": "mL",
+      "to": "L",
+      "rates": {
+        "L": 1000,
+        "mL": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q173",
+    "point_id": "own_g5_044",
+    "kind": "volume",
+    "stem": "长方体的长是 8 分米，宽是 2 分米，高是 2 分米，体积是（ ）立方分米",
+    "answer": "32",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "volume",
+      "l": 8,
+      "w": 2,
+      "h": 2
+    }
+  },
+  {
+    "id": "own_g5_q174",
+    "point_id": "own_g5_044",
+    "kind": "volume",
+    "stem": "正方体的棱长是 4 分米，体积是（ ）立方分米",
+    "answer": "64",
+    "verify": {
+      "kind": "volume",
+      "shape": "cube",
+      "ask": "volume",
+      "a": 4
+    }
+  },
+  {
+    "id": "own_g5_q175",
+    "point_id": "own_g5_044",
+    "kind": "volume",
+    "stem": "一个长方体容器，长 6 分米，宽 7 分米，高 6 分米，能装水（ ）升",
+    "answer": "252",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "volume",
+      "l": 6,
+      "w": 7,
+      "h": 6
+    }
+  },
+  {
+    "id": "own_g5_q176",
+    "point_id": "own_g5_044",
+    "kind": "volume",
+    "stem": "长方体的长是 4 分米，宽是 6 分米，高是 6 分米，体积是（ ）立方分米",
+    "answer": "144",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "volume",
+      "l": 4,
+      "w": 6,
+      "h": 6
+    }
+  },
+  {
+    "id": "own_g5_q177",
+    "point_id": "own_g5_045",
+    "kind": "volume",
+    "stem": "一个长方体水箱从里面量长 2 分米，宽 2 分米，高 4 分米，这个水箱能装水（ ）升",
+    "answer": "16",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "capacity",
+      "l": 2,
+      "w": 2,
+      "h": 4
+    }
+  },
+  {
+    "id": "own_g5_q178",
+    "point_id": "own_g5_045",
+    "kind": "volume",
+    "stem": "一个正方体水箱，棱长 2 分米，能装水（ ）升",
+    "answer": "8",
+    "verify": {
+      "kind": "volume",
+      "shape": "cube",
+      "ask": "capacity",
+      "a": 2
+    }
+  },
+  {
+    "id": "own_g5_q179",
+    "point_id": "own_g5_045",
+    "kind": "unit_convert",
+    "stem": "6 升 =（ ）毫升",
+    "answer": 6000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 6,
+      "from": "L",
+      "to": "mL",
+      "rates": {
+        "L": 1000,
+        "mL": 1
+      }
+    }
+  },
+  {
+    "id": "own_g5_q180",
+    "point_id": "own_g5_045",
+    "kind": "volume",
+    "stem": "一个长方体水箱从里面量长 4 分米，宽 2 分米，高 3 分米，这个水箱能装水（ ）升",
+    "answer": "24",
+    "verify": {
+      "kind": "volume",
+      "shape": "cuboid",
+      "ask": "capacity",
+      "l": 4,
+      "w": 2,
+      "h": 3
+    }
+  },
+  {
+    "id": "own_g5_q181",
+    "point_id": "own_g5_046",
+    "kind": "fraction",
+    "stem": "把 1 米平均分成 9 份，取其中的 8 份是（ ）米",
+    "answer": "8/9",
+    "verify": {
+      "kind": "fraction",
+      "num": 8,
+      "den": 9,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g5_q182",
+    "point_id": "own_g5_046",
+    "kind": "fraction",
+    "stem": "3/6 读作（ ）",
+    "answer": "六分之三",
+    "verify": {
+      "kind": "fraction",
+      "num": 3,
+      "den": 6,
+      "mode": "read"
+    }
+  },
+  {
+    "id": "own_g5_q183",
+    "point_id": "own_g5_046",
+    "kind": "fraction",
+    "stem": "九分之八写作（ ）",
+    "answer": "8/9",
+    "verify": {
+      "kind": "fraction",
+      "num": 8,
+      "den": 9,
+      "mode": "write"
+    }
+  },
+  {
+    "id": "own_g5_q184",
+    "point_id": "own_g5_046",
+    "kind": "fraction",
+    "stem": "一根绳子长 5 米，平均分成 2 段，每段是这根绳子的（ ）",
+    "answer": "1/2",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 2,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g5_q185",
+    "point_id": "own_g5_047",
+    "kind": "frac_div",
+    "stem": "4 ÷ 2 =（ ）（用分数表示）",
+    "answer": "2",
+    "verify": {
+      "kind": "frac_div",
+      "a": 4,
+      "b": 2
+    }
+  },
+  {
+    "id": "own_g5_q186",
+    "point_id": "own_g5_047",
+    "kind": "frac_div",
+    "stem": "把 2 米长的绳子平均分成 11 段，每段长（ ）米",
+    "answer": "2/11",
+    "verify": {
+      "kind": "frac_div",
+      "a": 2,
+      "b": 11
+    }
+  },
+  {
+    "id": "own_g5_q187",
+    "point_id": "own_g5_047",
+    "kind": "frac_div",
+    "stem": "6 千克糖平均分给 4 个小朋友，每个小朋友分到（ ）千克",
+    "answer": "3/2",
+    "verify": {
+      "kind": "frac_div",
+      "a": 6,
+      "b": 4
+    }
+  },
+  {
+    "id": "own_g5_q188",
+    "point_id": "own_g5_047",
+    "kind": "fraction",
+    "stem": "把 1 米平均分成 4 份，取其中的 1 份是（ ）米",
+    "answer": "1/4",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 4,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g5_q189",
+    "point_id": "own_g5_048",
+    "kind": "choice_frac_type",
+    "stem": "下面各数中，（ ）是真分数。",
+    "answer": "2/8",
+    "verify": {
+      "kind": "choice_frac_type",
+      "fracs": [
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "ask": "proper",
+      "options": [
+        "8/8",
+        "7/5",
+        "2/8"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "8/8",
+      "7/5",
+      "2/8"
+    ]
+  },
+  {
+    "id": "own_g5_q190",
+    "point_id": "own_g5_048",
+    "kind": "choice_frac_type",
+    "stem": "下面各数中，（ ）是假分数。",
+    "answer": "11/5",
+    "verify": {
+      "kind": "choice_frac_type",
+      "fracs": [
+        [
+          11,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          5,
+          12
+        ]
+      ],
+      "ask": "improper",
+      "options": [
+        "11/5",
+        "7/7",
+        "5/12"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "11/5",
+      "7/7",
+      "5/12"
+    ]
+  },
+  {
+    "id": "own_g5_q191",
+    "point_id": "own_g5_048",
+    "kind": "frac_div",
+    "stem": "6 ÷ 5 =（ ）（用分数表示）",
+    "answer": "6/5",
+    "verify": {
+      "kind": "frac_div",
+      "a": 6,
+      "b": 5
+    }
+  },
+  {
+    "id": "own_g5_q192",
+    "point_id": "own_g5_048",
+    "kind": "frac_div",
+    "stem": "把 9 米长的绳子平均分成 12 段，每段长（ ）米",
+    "answer": "3/4",
+    "verify": {
+      "kind": "frac_div",
+      "a": 9,
+      "b": 12
+    }
+  },
+  {
+    "id": "own_g5_q193",
+    "point_id": "own_g5_049",
+    "kind": "frac_equal",
+    "stem": "1/2 的分子和分母同时乘 4，得到（ ）",
+    "answer": "4/8",
+    "verify": {
+      "kind": "frac_equal",
+      "num": 1,
+      "den": 2,
+      "k": 4,
+      "ask": "value"
+    }
+  },
+  {
+    "id": "own_g5_q194",
+    "point_id": "own_g5_049",
+    "kind": "frac_equal",
+    "stem": "根据分数的基本性质，5/12 =（ ）/36",
+    "answer": "15",
+    "verify": {
+      "kind": "frac_equal",
+      "num": 5,
+      "den": 12,
+      "k": 3,
+      "ask": "num"
+    }
+  },
+  {
+    "id": "own_g5_q195",
+    "point_id": "own_g5_049",
+    "kind": "frac_equal",
+    "stem": "根据分数的基本性质，6/7 = 18/（ ）",
+    "answer": "21",
+    "verify": {
+      "kind": "frac_equal",
+      "num": 6,
+      "den": 7,
+      "k": 3,
+      "ask": "den"
+    }
+  },
+  {
+    "id": "own_g5_q196",
+    "point_id": "own_g5_049",
+    "kind": "frac_equal",
+    "stem": "3/6 = 15/（ ），括号里应填（ ）",
+    "answer": "30",
+    "verify": {
+      "kind": "frac_equal",
+      "num": 3,
+      "den": 6,
+      "k": 5,
+      "ask": "den"
+    }
+  },
+  {
+    "id": "own_g5_q197",
+    "point_id": "own_g5_050",
+    "kind": "frac_reduce",
+    "stem": "把 4/16 化成最简分数是（ ）",
+    "answer": "1/4",
+    "verify": {
+      "kind": "frac_reduce",
+      "num": 4,
+      "den": 16
+    }
+  },
+  {
+    "id": "own_g5_q198",
+    "point_id": "own_g5_050",
+    "kind": "frac_reduce",
+    "stem": "约分：3/6 =（ ）",
+    "answer": "1/2",
+    "verify": {
+      "kind": "frac_reduce",
+      "num": 3,
+      "den": 6
+    }
+  },
+  {
+    "id": "own_g5_q199",
+    "point_id": "own_g5_050",
+    "kind": "frac_reduce",
+    "stem": "把 3/6 约分，结果是（ ）",
+    "answer": "1/2",
+    "verify": {
+      "kind": "frac_reduce",
+      "num": 3,
+      "den": 6
+    }
+  },
+  {
+    "id": "own_g5_q200",
+    "point_id": "own_g5_050",
+    "kind": "frac_reduce",
+    "stem": "把 3/9 化成最简分数是（ ）",
+    "answer": "1/3",
+    "verify": {
+      "kind": "frac_reduce",
+      "num": 3,
+      "den": 9
+    }
+  },
+  {
+    "id": "own_g5_q201",
+    "point_id": "own_g5_051",
+    "kind": "frac_common",
+    "stem": "把 1/2 和 2/3 通分，结果是（ ）",
+    "answer": "3/6 和 4/6",
+    "verify": {
+      "kind": "frac_common",
+      "n1": 1,
+      "d1": 2,
+      "n2": 2,
+      "d2": 3
+    }
+  },
+  {
+    "id": "own_g5_q202",
+    "point_id": "own_g5_051",
+    "kind": "frac_common",
+    "stem": "通分：4/5 和 1/2 =（ ）和（ ）",
+    "answer": "8/10 和 5/10",
+    "verify": {
+      "kind": "frac_common",
+      "n1": 4,
+      "d1": 5,
+      "n2": 1,
+      "d2": 2
+    }
+  },
+  {
+    "id": "own_g5_q203",
+    "point_id": "own_g5_051",
+    "kind": "frac_common",
+    "stem": "小明和小红各做一道题，小明用了 1/2 小时，小红用了 4/5 小时，把这两个分数通分，结果是（ ）",
+    "answer": "5/10 和 8/10",
+    "verify": {
+      "kind": "frac_common",
+      "n1": 1,
+      "d1": 2,
+      "n2": 4,
+      "d2": 5
+    }
+  },
+  {
+    "id": "own_g5_q204",
+    "point_id": "own_g5_051",
+    "kind": "frac_common",
+    "stem": "把 2/5 和 1/3 通分，结果是（ ）",
+    "answer": "6/15 和 5/15",
+    "verify": {
+      "kind": "frac_common",
+      "n1": 2,
+      "d1": 5,
+      "n2": 1,
+      "d2": 3
+    }
+  },
+  {
+    "id": "own_g5_q205",
+    "point_id": "own_g5_052",
+    "kind": "frac_decimal",
+    "stem": "把 3/5 化成小数是（ ）",
+    "answer": "0.6",
+    "verify": {
+      "kind": "frac_decimal",
+      "dir": "f2d",
+      "num": 3,
+      "den": 5
+    }
+  },
+  {
+    "id": "own_g5_q206",
+    "point_id": "own_g5_052",
+    "kind": "frac_decimal",
+    "stem": "把 0.2 化成分数是（ ）",
+    "answer": "1/5",
+    "verify": {
+      "kind": "frac_decimal",
+      "dir": "d2f",
+      "value": "0.2"
+    }
+  },
+  {
+    "id": "own_g5_q207",
+    "point_id": "own_g5_052",
+    "kind": "frac_decimal",
+    "stem": "把 1/2 化成小数是（ ）",
+    "answer": "0.5",
+    "verify": {
+      "kind": "frac_decimal",
+      "dir": "f2d",
+      "num": 1,
+      "den": 2
+    }
+  },
+  {
+    "id": "own_g5_q208",
+    "point_id": "own_g5_052",
+    "kind": "frac_decimal",
+    "stem": "把 0.125 化成分数是（ ）",
+    "answer": "1/8",
+    "verify": {
+      "kind": "frac_decimal",
+      "dir": "d2f",
+      "value": "0.125"
+    }
+  },
+  {
+    "id": "own_g5_q209",
+    "point_id": "own_g5_053",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 7 逆时针旋转到 5，旋转了（ ）",
+    "answer": "60°",
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 7,
+      "to": 5,
+      "dir": "逆时针",
+      "ask": "angle",
+      "options": [
+        "30°",
+        "120°",
+        "90°",
+        "60°"
+      ],
+      "correct": 3
+    },
+    "options": [
+      "30°",
+      "120°",
+      "90°",
+      "60°"
+    ]
+  },
+  {
+    "id": "own_g5_q210",
+    "point_id": "own_g5_053",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 3 逆时针旋转 270°，指向（ ）",
+    "answer": 6,
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 3,
+      "angle": 270,
+      "dir": "逆时针",
+      "ask": "to",
+      "options": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "correct": 3
+    },
+    "options": [
+      1,
+      2,
+      3,
+      6
+    ]
+  },
+  {
+    "id": "own_g5_q211",
+    "point_id": "own_g5_053",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 7 逆时针旋转到 4，旋转了（ ）",
+    "answer": "90°",
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 7,
+      "to": 4,
+      "dir": "逆时针",
+      "ask": "angle",
+      "options": [
+        "90°",
+        "30°",
+        "120°",
+        "60°"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "90°",
+      "30°",
+      "120°",
+      "60°"
+    ]
+  },
+  {
+    "id": "own_g5_q212",
+    "point_id": "own_g5_053",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 11 顺时针旋转 270°，指向（ ）",
+    "answer": 8,
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 11,
+      "angle": 270,
+      "dir": "顺时针",
+      "ask": "to",
+      "options": [
+        2,
+        1,
+        8,
+        3
+      ],
+      "correct": 2
+    },
+    "options": [
+      2,
+      1,
+      8,
+      3
+    ]
+  },
+  {
+    "id": "own_g5_q213",
+    "point_id": "own_g5_054",
+    "kind": "choice",
+    "stem": "把正方形绕中心旋转 90°，正方形（ ）",
+    "answer": "与原来完全重合",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "与原来完全重合",
+        "变小",
+        "变大"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "与原来完全重合",
+      "变小",
+      "变大"
+    ]
+  },
+  {
+    "id": "own_g5_q214",
+    "point_id": "own_g5_054",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 8 顺时针旋转到 12，旋转了（ ）",
+    "answer": "120°",
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 8,
+      "to": 12,
+      "dir": "顺时针",
+      "ask": "angle",
+      "options": [
+        "120°",
+        "90°",
+        "60°",
+        "30°"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "120°",
+      "90°",
+      "60°",
+      "30°"
+    ]
+  },
+  {
+    "id": "own_g5_q215",
+    "point_id": "own_g5_054",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 10 顺时针旋转 270°，指向（ ）",
+    "answer": 7,
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 10,
+      "angle": 270,
+      "dir": "顺时针",
+      "ask": "to",
+      "options": [
+        3,
+        7,
+        1,
+        2
+      ],
+      "correct": 1
+    },
+    "options": [
+      3,
+      7,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "own_g5_q216",
+    "point_id": "own_g5_054",
+    "kind": "choice",
+    "stem": "旋转后的图形与原图形相比，大小（ ）",
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不变",
+        "变大",
+        "变小"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "不变",
+      "变大",
+      "变小"
+    ]
+  },
+  {
+    "id": "own_g5_q217",
+    "point_id": "own_g5_055",
+    "kind": "choice",
+    "stem": "把图形顺时针旋转 90°，图形的形状（ ）",
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不变",
+        "变小",
+        "变大"
+      ],
+      "correct": 0
+    },
+    "options": [
+      "不变",
+      "变小",
+      "变大"
+    ]
+  },
+  {
+    "id": "own_g5_q218",
+    "point_id": "own_g5_055",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 8 顺时针旋转到 2，旋转了（ ）",
+    "answer": "180°",
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 8,
+      "to": 2,
+      "dir": "顺时针",
+      "ask": "angle",
+      "options": [
+        "60°",
+        "30°",
+        "180°",
+        "90°"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "60°",
+      "30°",
+      "180°",
+      "90°"
+    ]
+  },
+  {
+    "id": "own_g5_q219",
+    "point_id": "own_g5_055",
+    "kind": "choice_rotate",
+    "stem": "钟面上的指针从 12 顺时针旋转 180°，指向（ ）",
+    "answer": 6,
+    "verify": {
+      "kind": "choice_rotate",
+      "from": 12,
+      "angle": 180,
+      "dir": "顺时针",
+      "ask": "to",
+      "options": [
+        1,
+        6,
+        2,
+        3
+      ],
+      "correct": 1
+    },
+    "options": [
+      1,
+      6,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "own_g5_q220",
+    "point_id": "own_g5_055",
+    "kind": "choice",
+    "stem": "把一个图形向右平移 3 格，再向下平移 2 格，图形的大小（ ）",
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "变大",
+        "不变",
+        "变小"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "变大",
+      "不变",
+      "变小"
+    ]
+  },
+  {
+    "id": "own_g5_q221",
+    "point_id": "own_g5_056",
+    "kind": "frac_arith",
+    "stem": "计算：2/4 + 2/4 =（ ）",
+    "answer": "1",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 2,
+      "d1": 4,
+      "n2": 2,
+      "d2": 4,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q222",
+    "point_id": "own_g5_056",
+    "kind": "frac_arith",
+    "stem": "计算：4/5 − 3/5 =（ ）",
+    "answer": "1/5",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 4,
+      "d1": 5,
+      "n2": 3,
+      "d2": 5,
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g5_q223",
+    "point_id": "own_g5_056",
+    "kind": "frac_arith",
+    "stem": "计算：1/6 + 5/6 =（ ）",
+    "answer": "1",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 1,
+      "d1": 6,
+      "n2": 5,
+      "d2": 6,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q224",
+    "point_id": "own_g5_056",
+    "kind": "frac_arith",
+    "stem": "小明看一本书，第一天看了全书的 3/7，第二天看了全书的 5/7，两天一共看了全书的（ ）",
+    "answer": "8/7",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 3,
+      "d1": 7,
+      "n2": 5,
+      "d2": 7,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q225",
+    "point_id": "own_g5_057",
+    "kind": "frac_arith",
+    "stem": "计算：2/6 + 1/3 =（ ）",
+    "answer": "2/3",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 2,
+      "d1": 6,
+      "n2": 1,
+      "d2": 3,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q226",
+    "point_id": "own_g5_057",
+    "kind": "frac_arith",
+    "stem": "计算：3/4 − 5/10 =（ ）",
+    "answer": "1/4",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 3,
+      "d1": 4,
+      "n2": 5,
+      "d2": 10,
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g5_q227",
+    "point_id": "own_g5_057",
+    "kind": "frac_arith",
+    "stem": "计算：1/2 + 5/12 =（ ）",
+    "answer": "11/12",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 1,
+      "d1": 2,
+      "n2": 5,
+      "d2": 12,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q228",
+    "point_id": "own_g5_057",
+    "kind": "frac_arith",
+    "stem": "一根绳子长 1 米，第一次用去 2/3 米，第二次用去 3/4 米，两次一共用去（ ）米",
+    "answer": "17/12",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 3,
+      "d1": 4,
+      "n2": 2,
+      "d2": 3,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q229",
+    "point_id": "own_g5_058",
+    "kind": "frac_arith3",
+    "stem": "计算：2/3 + 1/6 − 1/2 =（ ）",
+    "answer": "1/3",
+    "verify": {
+      "kind": "frac_arith3",
+      "terms": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ops": [
+        "+",
+        "-"
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q230",
+    "point_id": "own_g5_058",
+    "kind": "frac_arith3",
+    "stem": "计算：1/6 + 2/3 − 1/4 =（ ）",
+    "answer": "7/12",
+    "verify": {
+      "kind": "frac_arith3",
+      "terms": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "ops": [
+        "+",
+        "-"
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q231",
+    "point_id": "own_g5_058",
+    "kind": "frac_arith",
+    "stem": "计算：9/12 + 3/5 =（ ）",
+    "answer": "27/20",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 9,
+      "d1": 12,
+      "n2": 3,
+      "d2": 5,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q232",
+    "point_id": "own_g5_058",
+    "kind": "frac_arith3",
+    "stem": "一袋大米，第一天吃去 1/2，第二天吃去 1/4，第三天吃去 4/6，三天一共吃去这袋大米的（ ）",
+    "answer": "1/12",
+    "verify": {
+      "kind": "frac_arith3",
+      "terms": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "ops": [
+        "+",
+        "-"
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q233",
+    "point_id": "own_g5_059",
+    "kind": "frac_arith",
+    "stem": "小明看一本书，第一天看了全书的 2/4，第二天看了全书的 1/4，两天一共看了全书的（ ）",
+    "answer": "3/4",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 2,
+      "d1": 4,
+      "n2": 1,
+      "d2": 4,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q234",
+    "point_id": "own_g5_059",
+    "kind": "frac_arith3",
+    "stem": "一袋大米，第一天吃去 2/6，第二天吃去 1/4，第三天吃去 2/3，三天一共吃去这袋大米的（ ）",
+    "answer": "5/4",
+    "verify": {
+      "kind": "frac_arith3",
+      "terms": [
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ops": [
+        "+",
+        "+"
+      ]
+    }
+  },
+  {
+    "id": "own_g5_q235",
+    "point_id": "own_g5_059",
+    "kind": "frac_arith",
+    "stem": "计算：4/5 − 2/9 =（ ）",
+    "answer": "26/45",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 4,
+      "d1": 5,
+      "n2": 2,
+      "d2": 9,
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g5_q236",
+    "point_id": "own_g5_059",
+    "kind": "frac_arith",
+    "stem": "一根绳子长 1 米，第一次用去 4/5 米，第二次用去 11/12 米，两次一共用去（ ）米",
+    "answer": "103/60",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 11,
+      "d1": 12,
+      "n2": 4,
+      "d2": 5,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g5_q237",
+    "point_id": "own_g5_060",
+    "kind": "chart",
+    "stem": "某地 一月～五月降水量分别是 一月 24 毫米、二月 21 毫米、三月 29 毫米、四月 30 毫米、五月 25 毫米，降水量最多的月份是（ ）",
+    "answer": "四月",
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 24,
+        "二月": 21,
+        "三月": 29,
+        "四月": 30,
+        "五月": 25
+      },
+      "ask": "max"
+    }
+  },
+  {
+    "id": "own_g5_q238",
+    "point_id": "own_g5_060",
+    "kind": "chart",
+    "stem": "某地 一月～四月降水量分别是 一月 6 毫米、二月 14 毫米、三月 16 毫米、四月 27 毫米，降水量最少的月份是（ ）",
+    "answer": "一月",
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 6,
+        "二月": 14,
+        "三月": 16,
+        "四月": 27
+      },
+      "ask": "min"
+    }
+  },
+  {
+    "id": "own_g5_q239",
+    "point_id": "own_g5_060",
+    "kind": "chart",
+    "stem": "某地 一月～四月降水量分别是 一月 27 毫米、二月 6 毫米、三月 16 毫米、四月 17 毫米，降水量最多和最少的月份相差（ ）毫米",
+    "answer": 21,
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 27,
+        "二月": 6,
+        "三月": 16,
+        "四月": 17
+      },
+      "ask": "diff"
+    }
+  },
+  {
+    "id": "own_g5_q240",
+    "point_id": "own_g5_060",
+    "kind": "choice_chart",
+    "stem": "某地 一月～四月降水量分别是 一月 19 毫米、二月 7 毫米、三月 25 毫米、四月 18 毫米，降水量最多的月份是（ ）",
+    "answer": "三月",
+    "verify": {
+      "kind": "choice_chart",
+      "data": {
+        "一月": 19,
+        "二月": 7,
+        "三月": 25,
+        "四月": 18
+      },
+      "ask": "max",
+      "options": [
+        "二月",
+        "一月",
+        "四月",
+        "三月"
+      ],
+      "correct": 3
+    },
+    "options": [
+      "二月",
+      "一月",
+      "四月",
+      "三月"
+    ]
+  },
+  {
+    "id": "own_g5_q241",
+    "point_id": "own_g5_061",
+    "kind": "choice_chart",
+    "stem": "甲、乙两地 1 月降水量分别是 20 毫米和 10 毫米，1 月降水量更多的是（ ）",
+    "answer": "甲",
+    "verify": {
+      "kind": "choice_chart",
+      "data": {
+        "甲": 20,
+        "乙": 10
+      },
+      "ask": "max",
+      "options": [
+        "乙",
+        "甲",
+        "一样多"
+      ],
+      "correct": 1
+    },
+    "options": [
+      "乙",
+      "甲",
+      "一样多"
+    ]
+  },
+  {
+    "id": "own_g5_q242",
+    "point_id": "own_g5_061",
+    "kind": "chart",
+    "stem": "某地 一月～五月降水量分别是 一月 8 毫米、二月 7 毫米、三月 15 毫米、四月 7 毫米、五月 27 毫米，五月的降水量是（ ）毫米",
+    "answer": 27,
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 8,
+        "二月": 7,
+        "三月": 15,
+        "四月": 7,
+        "五月": 27
+      },
+      "ask": "value",
+      "month": "五月"
+    }
+  },
+  {
+    "id": "own_g5_q243",
+    "point_id": "own_g5_061",
+    "kind": "choice_chart",
+    "stem": "某地 一月～四月降水量分别是 一月 18 毫米、二月 14 毫米、三月 10 毫米、四月 9 毫米，降水量上升最快的是（ ）",
+    "answer": "三月到四月",
+    "verify": {
+      "kind": "choice_chart",
+      "data": {
+        "一月": 18,
+        "二月": 14,
+        "三月": 10,
+        "四月": 9
+      },
+      "ask": "rise",
+      "options": [
+        "一月到二月",
+        "二月到三月",
+        "三月到四月"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "一月到二月",
+      "二月到三月",
+      "三月到四月"
+    ]
+  },
+  {
+    "id": "own_g5_q244",
+    "point_id": "own_g5_061",
+    "kind": "chart",
+    "stem": "某地 一月～四月降水量分别是 一月 15 毫米、二月 5 毫米、三月 7 毫米、四月 23 毫米，降水量最多和最少的月份相差（ ）毫米",
+    "answer": 18,
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 15,
+        "二月": 5,
+        "三月": 7,
+        "四月": 23
+      },
+      "ask": "diff"
+    }
+  },
+  {
+    "id": "own_g5_q245",
+    "point_id": "own_g5_062",
+    "kind": "choice_chart",
+    "stem": "某地 一月～四月降水量分别是 一月 26 毫米、二月 15 毫米、三月 29 毫米、四月 12 毫米，降水量上升最快的是（ ）",
+    "answer": "二月到三月",
+    "verify": {
+      "kind": "choice_chart",
+      "data": {
+        "一月": 26,
+        "二月": 15,
+        "三月": 29,
+        "四月": 12
+      },
+      "ask": "rise",
+      "options": [
+        "三月到四月",
+        "一月到二月",
+        "二月到三月"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "三月到四月",
+      "一月到二月",
+      "二月到三月"
+    ]
+  },
+  {
+    "id": "own_g5_q246",
+    "point_id": "own_g5_062",
+    "kind": "chart",
+    "stem": "某地 一月～四月降水量分别是 一月 5 毫米、二月 18 毫米、三月 8 毫米、四月 6 毫米，降水量最多和最少的月份相差（ ）毫米",
+    "answer": 13,
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 5,
+        "二月": 18,
+        "三月": 8,
+        "四月": 6
+      },
+      "ask": "diff"
+    }
+  },
+  {
+    "id": "own_g5_q247",
+    "point_id": "own_g5_062",
+    "kind": "choice_chart",
+    "stem": "某地 一月～四月降水量分别是 一月 14 毫米、二月 8 毫米、三月 7 毫米、四月 27 毫米，降水量最多的月份是（ ）",
+    "answer": "四月",
+    "verify": {
+      "kind": "choice_chart",
+      "data": {
+        "一月": 14,
+        "二月": 8,
+        "三月": 7,
+        "四月": 27
+      },
+      "ask": "max",
+      "options": [
+        "二月",
+        "三月",
+        "四月",
+        "一月"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "二月",
+      "三月",
+      "四月",
+      "一月"
+    ]
+  },
+  {
+    "id": "own_g5_q248",
+    "point_id": "own_g5_062",
+    "kind": "chart",
+    "stem": "某地 一月～四月降水量分别是 一月 20 毫米、二月 28 毫米、三月 29 毫米、四月 19 毫米，二月的降水量是（ ）毫米",
+    "answer": 28,
+    "verify": {
+      "kind": "chart",
+      "data": {
+        "一月": 20,
+        "二月": 28,
+        "三月": 29,
+        "四月": 19
+      },
+      "ask": "value",
+      "month": "二月"
+    }
+  },
+  {
+    "id": "own_g5_q249",
+    "point_id": "own_g5_063",
+    "kind": "defective",
+    "stem": "9 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 2,
+    "verify": {
+      "kind": "defective",
+      "n": 9
+    }
+  },
+  {
+    "id": "own_g5_q250",
+    "point_id": "own_g5_063",
+    "kind": "defective",
+    "stem": "21 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 3,
+    "verify": {
+      "kind": "defective",
+      "n": 21
+    }
+  },
+  {
+    "id": "own_g5_q251",
+    "point_id": "own_g5_063",
+    "kind": "choice",
+    "stem": "找 81 个零件中的次品，第一次分成 3 份，每份（ ）个",
+    "answer": "27",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "9",
+        "3",
+        "27"
+      ],
+      "correct": 2
+    },
+    "options": [
+      "9",
+      "3",
+      "27"
+    ]
+  },
+  {
+    "id": "own_g5_q252",
+    "point_id": "own_g5_063",
+    "kind": "defective",
+    "stem": "60 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 4,
+    "verify": {
+      "kind": "defective",
+      "n": 60
+    }
+  },
+  {
+    "id": "own_g5_q253",
+    "point_id": "own_g5_064",
+    "kind": "defective",
+    "stem": "6 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 2,
+    "verify": {
+      "kind": "defective",
+      "n": 6
+    }
+  },
+  {
+    "id": "own_g5_q254",
+    "point_id": "own_g5_064",
+    "kind": "choice_defective",
+    "stem": "81 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 4,
+    "verify": {
+      "kind": "choice_defective",
+      "n": 81,
+      "options": [
+        5,
+        4,
+        3,
+        6
+      ],
+      "correct": 1
+    },
+    "options": [
+      5,
+      4,
+      3,
+      6
+    ]
+  },
+  {
+    "id": "own_g5_q255",
+    "point_id": "own_g5_064",
+    "kind": "defective",
+    "stem": "15 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 3,
+    "verify": {
+      "kind": "defective",
+      "n": 15
+    }
+  },
+  {
+    "id": "own_g5_q256",
+    "point_id": "own_g5_064",
+    "kind": "choice_defective",
+    "stem": "27 个零件里有 1 个次品（轻一些），用天平称，至少称（ ）次能保证找出次品",
+    "answer": 3,
+    "verify": {
+      "kind": "choice_defective",
+      "n": 27,
+      "options": [
+        4,
+        3,
+        2,
+        5
+      ],
+      "correct": 1
+    },
+    "options": [
+      4,
+      3,
+      2,
+      5
+    ]
+  }
+]

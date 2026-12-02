@@ -25,6 +25,7 @@ import type { AnswerLog, Grade, PlayKind, Question, Screen, WrongItem } from "..
 
 import { ACTIVITY_KEY, activityForBackup } from "../lib/activity.ts";
 import { CLASS_LOG_KEY, classLogForBackup } from "../lib/lesson/class-log.ts";
+import { recordAnswer, rollover, setRestDays as setLanternRestDays, type LanternState } from "../lib/math/lantern.ts";
 import { SAVE_KEY, SAVE_VERSION, TOPUP_KEY, UNREADABLE_KEY, emptyPersist, parseSave, parseTopup, salvageSave, type BackupExtras, type PersistShape } from "../lib/math/save.ts";
 import { safeLocalStorage } from "../lib/safe-storage.ts";
 
@@ -72,6 +73,13 @@ type MathState = PersistShape & {
   archiveEpoch: number;
   /** 点一次导航加一：同一页内再点也能让页面回到目录（例如课堂里再点“课堂”）。 */
   navNonce: number;
+  /** 小灯笼刚点亮时的一次性提示（不进存档）。celebrate 为 false 表示 21:00 后，只给文字提示。 */
+  lanternEvent: null | { type: "lit"; celebrate: boolean; sessionStartedAt: number };
+  /** 计算专练、图谱练一练等不走 store 会话的提交，也记进小灯笼。ms 是这道题的作答毫秒数。 */
+  recordLanternSubmission: (input: { ms: number; wrongFixed?: boolean; now?: Date }) => void;
+  /** 家长设每周固定休息日（最多 2 天）。 */
+  setRestDays: (days: number[]) => void;
+  dismissLanternEvent: () => void;
   setGrade: (grade: Grade) => void;
   /** 只改练习年级，不动当前页面与进行中的练习：供课堂页切年级时同步顶栏用。setGrade 会回首页、清掉进行中的练习，课堂内切年级不能用它。 */
   setGradeQuiet: (grade: Grade) => void;
@@ -112,6 +120,7 @@ function slicePersist(s: PersistShape): PersistShape {
     muted: s.muted,
     skillStats: s.skillStats,
     sprintBest: s.sprintBest,
+    lantern: s.lantern,
   };
 }
 
@@ -202,6 +211,7 @@ export const useMath = create<MathState>((set, get) => ({
   duel: null,
   sprintRemain: 0,
   lastStars: 0,
+  lanternEvent: null,
   storageError: null,
   storageBlocked: false,
   storageNotice: null,
@@ -213,7 +223,9 @@ export const useMath = create<MathState>((set, get) => ({
       const schedule = localStorage.getItem(REVIEW_SCHEDULE_KEY);
       let reviewData = parseReview({ content: JSON.parse(content ?? '{}'), schedule: JSON.parse(schedule ?? '{}') });
       for (const q of data.wrong) reviewData = enqueueReview(reviewData, q, Date.now());
-      set({ ...data, reviewData, storageError: null, storageBlocked: false, storageNotice: null });
+      // 进应用先翻日结算：护灯罩、断串、发罩都在这里算一次，首页直接显示最新状态。
+      const lantern = rollover(data.lantern, todayStamp(), new Date(), data.wrong.length);
+      set({ ...data, lantern, reviewData, storageError: null, storageBlocked: false, storageNotice: null });
     };
     let raw: string | null;
     try { raw = localStorage.getItem(SAVE_KEY); } catch {
@@ -261,6 +273,22 @@ export const useMath = create<MathState>((set, get) => ({
       set({ storageError: "浏览器未能保存进度。请在学情页导出备份，避免关闭后丢失。" });
     }
   },
+  recordLanternSubmission: (input) => {
+    const s = get();
+    const now = input.now ?? new Date();
+    const res = recordAnswer(s.lantern, { today: todayStamp(now), now, ms: input.ms, wrongFixed: input.wrongFixed ?? false, wrongTotal: s.wrong.length });
+    if (res.state === s.lantern && !res.litNow) return;
+    set({ lantern: res.state, lanternEvent: res.litNow ? { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: s.session?.startedAt ?? 0 } : s.lanternEvent });
+    get().persist();
+  },
+  setRestDays: (days) => {
+    try {
+      const lantern = setLanternRestDays(get().lantern, days);
+      set({ lantern });
+      get().persist();
+    } catch { /* 无效选择不写入 */ }
+  },
+  dismissLanternEvent: () => set({ lanternEvent: null }),
   setGrade: (grade) => {
     if (![1, 2, 3, 4, 5, 6].includes(grade)) return;
     set({ selectedGrade: grade, session: null, duel: null, sprintRemain: 0, screen: "home" });
@@ -297,7 +325,7 @@ export const useMath = create<MathState>((set, get) => ({
         revert(prev);
         throw error;
       }
-      set({ ...checked, reviewData, session: null, duel: null, sprintRemain: 0, screen: "report", storageError: null, storageBlocked: false, storageNotice: null, archiveEpoch: get().archiveEpoch + 1 });
+      set({ ...checked, lantern: rollover(checked.lantern, todayStamp(), new Date(), checked.wrong.length), reviewData, session: null, duel: null, sprintRemain: 0, screen: "report", storageError: null, storageBlocked: false, storageNotice: null, archiveEpoch: get().archiveEpoch + 1 });
       return true;
     } catch {
       set({ storageError: "恢复失败，原有记录未被替换。请检查文件或浏览器存储空间。" });
@@ -308,7 +336,7 @@ export const useMath = create<MathState>((set, get) => ({
     set({ muted });
     get().persist();
   },
-  go: (screen) => set({ screen, session: null, duel: null, sprintRemain: 0, navNonce: get().navNonce + 1 }),
+  go: (screen) => set({ screen, session: null, duel: null, sprintRemain: 0, navNonce: get().navNonce + 1, lanternEvent: null }),
   startLevel: (chapterId, level) => {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter || !isLevelUnlocked(get().stars, chapterId, level)) return;
@@ -447,10 +475,22 @@ export const useMath = create<MathState>((set, get) => ({
     }
     if (!session.dueReview) reviewData = exposeReview(reviewData, reviewId(q), Date.now());
     const skillStats = touchSkill(get().skillStats, skill, ok, ms, session.retried || session.kind === "review" || session.kind === "drill");
+    // 小灯笼：限时对决和 90 秒挑战不计；其余练习、错题回炉、对症练都算。
+    // 错题原题重做答对（review 会话里 fromWrong 的题）走错题通道。
+    let lantern = get().lantern;
+    let lanternEvent = get().lanternEvent;
+    if (session.kind !== "duel" && session.kind !== "sprint") {
+      const now = new Date();
+      const res = recordAnswer(lantern, { today: todayStamp(now), now, ms, wrongFixed: ok && session.kind === "review" && q.fromWrong === true, wrongTotal: get().wrong.length });
+      lantern = res.state;
+      if (res.litNow) lanternEvent = { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: session.startedAt };
+    }
     set({
       wrong,
       reviewData,
       skillStats,
+      lantern,
+      lanternEvent,
       stats: { answered: get().stats.answered + 1, correct: get().stats.correct + (ok ? 1 : 0) },
       session: {
         ...session,

@@ -1,0 +1,4597 @@
+[
+  {
+    "id": "own_g1_q001",
+    "point_id": "own_g1_001",
+    "kind": "count",
+    "stem": "篮子里有 4 个香蕉、3 个苹果，一共有几个水果？",
+    "answer": 7,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "香蕉",
+          "n": 4
+        },
+        {
+          "label": "苹果",
+          "n": 3
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q002",
+    "point_id": "own_g1_001",
+    "kind": "count",
+    "stem": "草地上有 4 个小猫、2 个小狗、4 个小鸭，一共有几个动物？",
+    "answer": 10,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小猫",
+          "n": 4
+        },
+        {
+          "label": "小狗",
+          "n": 2
+        },
+        {
+          "label": "小鸭",
+          "n": 4
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q003",
+    "point_id": "own_g1_001",
+    "kind": "count",
+    "stem": "桌子上有 2 个风筝、2 个小汽车，风筝有几个？",
+    "answer": 2,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "风筝",
+          "n": 2
+        },
+        {
+          "label": "小汽车",
+          "n": 2
+        }
+      ],
+      "ask": "风筝"
+    }
+  },
+  {
+    "id": "own_g1_q004",
+    "point_id": "own_g1_001",
+    "kind": "choice_count",
+    "stem": "数一数：△、□、△、○、□，○有（ ）个。",
+    "options": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "△",
+        "□",
+        "△",
+        "○",
+        "□"
+      ],
+      "target": "○",
+      "options": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q005",
+    "point_id": "own_g1_002",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：5 ○ 2",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 5,
+      "b": 2
+    }
+  },
+  {
+    "id": "own_g1_q006",
+    "point_id": "own_g1_002",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：10 ○ 1",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 10,
+      "b": 1
+    }
+  },
+  {
+    "id": "own_g1_q007",
+    "point_id": "own_g1_002",
+    "kind": "arith",
+    "stem": "树上有 8 只小鸟，地上有 1 只小鸟，树上的比地上的多几只小鸟？",
+    "answer": 7,
+    "verify": {
+      "kind": "arith",
+      "expr": "8-1"
+    }
+  },
+  {
+    "id": "own_g1_q008",
+    "point_id": "own_g1_002",
+    "kind": "choice_compare",
+    "stem": "在○里填上＞、＜或＝：2 ○ 6",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "answer": "<",
+    "verify": {
+      "kind": "choice_compare",
+      "a": 2,
+      "b": 6,
+      "options": [
+        ">",
+        "<",
+        "="
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q009",
+    "point_id": "own_g1_003",
+    "kind": "choice",
+    "stem": "小鸟在树枝的（ ）面。",
+    "options": [
+      "下",
+      "上"
+    ],
+    "answer": "上",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "下",
+        "上"
+      ],
+      "correct": 1,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q010",
+    "point_id": "own_g1_003",
+    "kind": "choice",
+    "stem": "小狗蹲在桌子的（ ）面。",
+    "options": [
+      "下",
+      "上"
+    ],
+    "answer": "下",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "下",
+        "上"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q011",
+    "point_id": "own_g1_003",
+    "kind": "choice",
+    "stem": "苹果挂在树枝的（ ）面。",
+    "options": [
+      "下",
+      "上"
+    ],
+    "answer": "上",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "下",
+        "上"
+      ],
+      "correct": 1,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q012",
+    "point_id": "own_g1_003",
+    "kind": "choice",
+    "stem": "鞋子放在床的（ ）面。",
+    "options": [
+      "下",
+      "上"
+    ],
+    "answer": "下",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "下",
+        "上"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q013",
+    "point_id": "own_g1_004",
+    "kind": "choice",
+    "stem": "小明排在小红的前面，小红在小明的（ ）面。",
+    "options": [
+      "后",
+      "前"
+    ],
+    "answer": "后",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "后",
+        "前"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q014",
+    "point_id": "own_g1_004",
+    "kind": "choice",
+    "stem": "小汽车开在公共汽车的前面，公共汽车在小汽车的（ ）面。",
+    "options": [
+      "后",
+      "前"
+    ],
+    "answer": "后",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "后",
+        "前"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q015",
+    "point_id": "own_g1_004",
+    "kind": "choice",
+    "stem": "小狗跑在小猫的前面，小猫在小狗的（ ）面。",
+    "options": [
+      "后",
+      "前"
+    ],
+    "answer": "后",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "后",
+        "前"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q016",
+    "point_id": "own_g1_004",
+    "kind": "choice",
+    "stem": "小鸟飞在小飞机的前面，小飞机在小鸟的（ ）面。",
+    "options": [
+      "前",
+      "后"
+    ],
+    "answer": "后",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "前",
+        "后"
+      ],
+      "correct": 1,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q017",
+    "point_id": "own_g1_005",
+    "kind": "choice",
+    "stem": "小明的左手拿着铅笔，铅笔在小明的（ ）边。",
+    "options": [
+      "右",
+      "左"
+    ],
+    "answer": "左",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "右",
+        "左"
+      ],
+      "correct": 1,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q018",
+    "point_id": "own_g1_005",
+    "kind": "choice",
+    "stem": "小红的右手拿着橡皮，橡皮在小红的（ ）边。",
+    "options": [
+      "右",
+      "左"
+    ],
+    "answer": "右",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "右",
+        "左"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q019",
+    "point_id": "own_g1_005",
+    "kind": "choice",
+    "stem": "从前往后看，小猫在小狗的左面，小狗在小猫的（ ）面。",
+    "options": [
+      "右",
+      "左"
+    ],
+    "answer": "右",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "右",
+        "左"
+      ],
+      "correct": 0,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q020",
+    "point_id": "own_g1_005",
+    "kind": "choice",
+    "stem": "从前往后看，小鸟在小鸭的右面，小鸭在小鸟的（ ）面。",
+    "options": [
+      "右",
+      "左"
+    ],
+    "answer": "左",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "右",
+        "左"
+      ],
+      "correct": 1,
+      "rule": "根据场景中物体的相对位置判断。"
+    }
+  },
+  {
+    "id": "own_g1_q021",
+    "point_id": "own_g1_006",
+    "kind": "count",
+    "stem": "篮子里有 2 个苹果、1 个梨，一共有几个东西？",
+    "answer": 3,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "苹果",
+          "n": 2
+        },
+        {
+          "label": "梨",
+          "n": 1
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q022",
+    "point_id": "own_g1_006",
+    "kind": "count",
+    "stem": "篮子里有 2 个小猫、2 个小狗，一共有几个东西？",
+    "answer": 4,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小猫",
+          "n": 2
+        },
+        {
+          "label": "小狗",
+          "n": 2
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q023",
+    "point_id": "own_g1_006",
+    "kind": "choice_count",
+    "stem": "数一数：○、○、□、□、□，○有（ ）个。",
+    "options": [
+      4,
+      1,
+      3,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "○",
+        "○",
+        "□",
+        "□",
+        "□"
+      ],
+      "target": "○",
+      "options": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g1_q024",
+    "point_id": "own_g1_006",
+    "kind": "sequence",
+    "stem": "按规律填数：2，3，4，（ ），6",
+    "answer": 5,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q025",
+    "point_id": "own_g1_007",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：3 ○ 1",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 3,
+      "b": 1
+    }
+  },
+  {
+    "id": "own_g1_q026",
+    "point_id": "own_g1_007",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：1 ○ 3",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 1,
+      "b": 3
+    }
+  },
+  {
+    "id": "own_g1_q027",
+    "point_id": "own_g1_007",
+    "kind": "choice_compare",
+    "stem": "在○里填上＞、＜或＝：1 ○ 5",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "answer": "<",
+    "verify": {
+      "kind": "choice_compare",
+      "a": 1,
+      "b": 5,
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q028",
+    "point_id": "own_g1_007",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：5 ○ 0",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 5,
+      "b": 0
+    }
+  },
+  {
+    "id": "own_g1_q029",
+    "point_id": "own_g1_008",
+    "kind": "choice_ordinal",
+    "stem": "一排东西：橘子、桃子、苹果、梨。从左往右数，第 1 个是（ ）。",
+    "options": [
+      "橘子",
+      "桃子",
+      "梨",
+      "苹果"
+    ],
+    "answer": "橘子",
+    "verify": {
+      "kind": "choice_ordinal",
+      "items": [
+        "橘子",
+        "桃子",
+        "苹果",
+        "梨"
+      ],
+      "n": 1,
+      "from": "left",
+      "options": [
+        "橘子",
+        "桃子",
+        "梨",
+        "苹果"
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q030",
+    "point_id": "own_g1_008",
+    "kind": "choice_ordinal",
+    "stem": "一排东西：小鸭、小兔、小猫、小狗。从右往左数，第 4 个是（ ）。",
+    "options": [
+      "小鸭",
+      "小狗",
+      "小猫",
+      "小兔"
+    ],
+    "answer": "小鸭",
+    "verify": {
+      "kind": "choice_ordinal",
+      "items": [
+        "小鸭",
+        "小兔",
+        "小猫",
+        "小狗"
+      ],
+      "n": 4,
+      "from": "right",
+      "options": [
+        "小鸭",
+        "小狗",
+        "小猫",
+        "小兔"
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q031",
+    "point_id": "own_g1_008",
+    "kind": "choice_ordinal",
+    "stem": "一排东西：风筝、积木、小汽车、娃娃。从左往右数，第 2 个是（ ）。",
+    "options": [
+      "积木",
+      "小汽车",
+      "娃娃",
+      "风筝"
+    ],
+    "answer": "积木",
+    "verify": {
+      "kind": "choice_ordinal",
+      "items": [
+        "风筝",
+        "积木",
+        "小汽车",
+        "娃娃"
+      ],
+      "n": 2,
+      "from": "left",
+      "options": [
+        "积木",
+        "小汽车",
+        "娃娃",
+        "风筝"
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q032",
+    "point_id": "own_g1_008",
+    "kind": "choice_ordinal",
+    "stem": "一排东西：黄花、白花、粉花、红花。从右往左数，第 2 个是（ ）。",
+    "options": [
+      "红花",
+      "粉花",
+      "黄花",
+      "白花"
+    ],
+    "answer": "粉花",
+    "verify": {
+      "kind": "choice_ordinal",
+      "items": [
+        "黄花",
+        "白花",
+        "粉花",
+        "红花"
+      ],
+      "n": 2,
+      "from": "right",
+      "options": [
+        "红花",
+        "粉花",
+        "黄花",
+        "白花"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q033",
+    "point_id": "own_g1_009",
+    "kind": "arith_missing",
+    "stem": "6 可以分成 3 和（ ）。",
+    "answer": 3,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 3,
+      "b": null,
+      "total": 6,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q034",
+    "point_id": "own_g1_009",
+    "kind": "arith_missing",
+    "stem": "4 可以分成（ ）和 3。",
+    "answer": 1,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": null,
+      "b": 3,
+      "total": 4,
+      "missing": "a"
+    }
+  },
+  {
+    "id": "own_g1_q035",
+    "point_id": "own_g1_009",
+    "kind": "arith_missing",
+    "stem": "3 + （ ） = 6",
+    "answer": 3,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 3,
+      "b": null,
+      "total": 6,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q036",
+    "point_id": "own_g1_009",
+    "kind": "arith",
+    "stem": "1 + 1 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+1"
+    }
+  },
+  {
+    "id": "own_g1_q037",
+    "point_id": "own_g1_010",
+    "kind": "arith",
+    "stem": "1 + 1 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+1"
+    }
+  },
+  {
+    "id": "own_g1_q038",
+    "point_id": "own_g1_010",
+    "kind": "arith",
+    "stem": "3 + 1 = （ ）",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "3+1"
+    }
+  },
+  {
+    "id": "own_g1_q039",
+    "point_id": "own_g1_010",
+    "kind": "arith",
+    "stem": "花坛里有 1 朵红花和 1 朵黄花，一共有几朵花？",
+    "answer": 2,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+1"
+    }
+  },
+  {
+    "id": "own_g1_q040",
+    "point_id": "own_g1_010",
+    "kind": "arith_missing",
+    "stem": "2 + （ ） = 3",
+    "answer": 1,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 2,
+      "b": null,
+      "total": 3,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q041",
+    "point_id": "own_g1_011",
+    "kind": "arith",
+    "stem": "4 - 1 = （ ）",
+    "answer": 3,
+    "verify": {
+      "kind": "arith",
+      "expr": "4-1"
+    }
+  },
+  {
+    "id": "own_g1_q042",
+    "point_id": "own_g1_011",
+    "kind": "arith",
+    "stem": "3 - 2 = （ ）",
+    "answer": 1,
+    "verify": {
+      "kind": "arith",
+      "expr": "3-2"
+    }
+  },
+  {
+    "id": "own_g1_q043",
+    "point_id": "own_g1_011",
+    "kind": "arith",
+    "stem": "停车场有 4 辆车，开走 4 辆，还剩几辆车？",
+    "answer": 0,
+    "verify": {
+      "kind": "arith",
+      "expr": "4-4"
+    }
+  },
+  {
+    "id": "own_g1_q044",
+    "point_id": "own_g1_011",
+    "kind": "arith_missing",
+    "stem": "3 - （ ） = 1",
+    "answer": 2,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 3,
+      "b": null,
+      "total": 1,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q045",
+    "point_id": "own_g1_012",
+    "kind": "arith",
+    "stem": "1 + 0 = （ ）",
+    "answer": 1,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+0"
+    }
+  },
+  {
+    "id": "own_g1_q046",
+    "point_id": "own_g1_012",
+    "kind": "arith",
+    "stem": "2 - 0 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "arith",
+      "expr": "2-0"
+    }
+  },
+  {
+    "id": "own_g1_q047",
+    "point_id": "own_g1_012",
+    "kind": "arith",
+    "stem": "0 + 3 = （ ）",
+    "answer": 3,
+    "verify": {
+      "kind": "arith",
+      "expr": "0+3"
+    }
+  },
+  {
+    "id": "own_g1_q048",
+    "point_id": "own_g1_012",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：0 ○ 4",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 0,
+      "b": 4
+    }
+  },
+  {
+    "id": "own_g1_q049",
+    "point_id": "own_g1_013",
+    "kind": "choice",
+    "stem": "牙膏盒是（ ）。",
+    "options": [
+      "圆柱",
+      "正方体",
+      "球",
+      "长方体"
+    ],
+    "answer": "长方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆柱",
+        "正方体",
+        "球",
+        "长方体"
+      ],
+      "correct": 3,
+      "rule": "牙膏盒有平平的长方形面，是长方体。"
+    }
+  },
+  {
+    "id": "own_g1_q050",
+    "point_id": "own_g1_013",
+    "kind": "choice",
+    "stem": "数学书是（ ）。",
+    "options": [
+      "正方体",
+      "圆柱",
+      "长方体",
+      "球"
+    ],
+    "answer": "长方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方体",
+        "圆柱",
+        "长方体",
+        "球"
+      ],
+      "correct": 2,
+      "rule": "数学书有平平的长方形面，是长方体。"
+    }
+  },
+  {
+    "id": "own_g1_q051",
+    "point_id": "own_g1_013",
+    "kind": "choice",
+    "stem": "鞋盒是（ ）。",
+    "options": [
+      "圆柱",
+      "正方体",
+      "长方体",
+      "球"
+    ],
+    "answer": "长方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆柱",
+        "正方体",
+        "长方体",
+        "球"
+      ],
+      "correct": 2,
+      "rule": "鞋盒有平平的长方形面，是长方体。"
+    }
+  },
+  {
+    "id": "own_g1_q052",
+    "point_id": "own_g1_013",
+    "kind": "choice_count",
+    "stem": "数一数：长方体、长方体、正方体、圆柱、球，长方体有（ ）个。",
+    "options": [
+      1,
+      2,
+      4,
+      3
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "长方体",
+        "长方体",
+        "正方体",
+        "圆柱",
+        "球"
+      ],
+      "target": "长方体",
+      "options": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q053",
+    "point_id": "own_g1_014",
+    "kind": "choice",
+    "stem": "魔方是（ ）。",
+    "options": [
+      "球",
+      "圆柱",
+      "正方体",
+      "长方体"
+    ],
+    "answer": "正方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "球",
+        "圆柱",
+        "正方体",
+        "长方体"
+      ],
+      "correct": 2,
+      "rule": "魔方每个面都是同样大的正方形，是正方体。"
+    }
+  },
+  {
+    "id": "own_g1_q054",
+    "point_id": "own_g1_014",
+    "kind": "choice",
+    "stem": "骰子是（ ）。",
+    "options": [
+      "正方体",
+      "圆柱",
+      "长方体",
+      "球"
+    ],
+    "answer": "正方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方体",
+        "圆柱",
+        "长方体",
+        "球"
+      ],
+      "correct": 0,
+      "rule": "骰子每个面都是同样大的正方形，是正方体。"
+    }
+  },
+  {
+    "id": "own_g1_q055",
+    "point_id": "own_g1_014",
+    "kind": "choice",
+    "stem": "正方体积木是（ ）。",
+    "options": [
+      "圆柱",
+      "球",
+      "长方体",
+      "正方体"
+    ],
+    "answer": "正方体",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆柱",
+        "球",
+        "长方体",
+        "正方体"
+      ],
+      "correct": 3,
+      "rule": "正方体积木每个面都是同样大的正方形，是正方体。"
+    }
+  },
+  {
+    "id": "own_g1_q056",
+    "point_id": "own_g1_014",
+    "kind": "choice_count",
+    "stem": "数一数：正方体、长方体、正方体、圆柱、球，正方体有（ ）个。",
+    "options": [
+      1,
+      3,
+      2,
+      4
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "正方体",
+        "长方体",
+        "正方体",
+        "圆柱",
+        "球"
+      ],
+      "target": "正方体",
+      "options": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q057",
+    "point_id": "own_g1_015",
+    "kind": "choice",
+    "stem": "水杯是（ ）。",
+    "options": [
+      "长方体",
+      "圆柱",
+      "正方体",
+      "球"
+    ],
+    "answer": "圆柱",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方体",
+        "圆柱",
+        "正方体",
+        "球"
+      ],
+      "correct": 1,
+      "rule": "水杯上下两个面是圆，侧面可以滚动，是圆柱。"
+    }
+  },
+  {
+    "id": "own_g1_q058",
+    "point_id": "own_g1_015",
+    "kind": "choice",
+    "stem": "易拉罐是（ ）。",
+    "options": [
+      "长方体",
+      "圆柱",
+      "球",
+      "正方体"
+    ],
+    "answer": "圆柱",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方体",
+        "圆柱",
+        "球",
+        "正方体"
+      ],
+      "correct": 1,
+      "rule": "易拉罐上下两个面是圆，是圆柱。"
+    }
+  },
+  {
+    "id": "own_g1_q059",
+    "point_id": "own_g1_015",
+    "kind": "choice",
+    "stem": "蜡烛是（ ）。",
+    "options": [
+      "圆柱",
+      "正方体",
+      "长方体",
+      "球"
+    ],
+    "answer": "圆柱",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆柱",
+        "正方体",
+        "长方体",
+        "球"
+      ],
+      "correct": 0,
+      "rule": "蜡烛上下两个面是圆，是圆柱。"
+    }
+  },
+  {
+    "id": "own_g1_q060",
+    "point_id": "own_g1_015",
+    "kind": "choice_count",
+    "stem": "数一数：圆柱、长方体、圆柱、正方体、球，圆柱有（ ）个。",
+    "options": [
+      2,
+      3,
+      4,
+      1
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "圆柱",
+        "长方体",
+        "圆柱",
+        "正方体",
+        "球"
+      ],
+      "target": "圆柱",
+      "options": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q061",
+    "point_id": "own_g1_016",
+    "kind": "choice",
+    "stem": "皮球是（ ）。",
+    "options": [
+      "圆柱",
+      "正方体",
+      "球",
+      "长方体"
+    ],
+    "answer": "球",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆柱",
+        "正方体",
+        "球",
+        "长方体"
+      ],
+      "correct": 2,
+      "rule": "皮球圆圆的，可以向任意方向滚动，是球。"
+    }
+  },
+  {
+    "id": "own_g1_q062",
+    "point_id": "own_g1_016",
+    "kind": "choice",
+    "stem": "乒乓球是（ ）。",
+    "options": [
+      "长方体",
+      "正方体",
+      "球",
+      "圆柱"
+    ],
+    "answer": "球",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方体",
+        "正方体",
+        "球",
+        "圆柱"
+      ],
+      "correct": 2,
+      "rule": "乒乓球圆圆的，是球。"
+    }
+  },
+  {
+    "id": "own_g1_q063",
+    "point_id": "own_g1_016",
+    "kind": "choice",
+    "stem": "足球是（ ）。",
+    "options": [
+      "球",
+      "长方体",
+      "圆柱",
+      "正方体"
+    ],
+    "answer": "球",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "球",
+        "长方体",
+        "圆柱",
+        "正方体"
+      ],
+      "correct": 0,
+      "rule": "足球圆圆的，是球。"
+    }
+  },
+  {
+    "id": "own_g1_q064",
+    "point_id": "own_g1_016",
+    "kind": "choice_count",
+    "stem": "数一数：球、长方体、球、圆柱、正方体，球有（ ）个。",
+    "options": [
+      2,
+      4,
+      1,
+      3
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "球",
+        "长方体",
+        "球",
+        "圆柱",
+        "正方体"
+      ],
+      "target": "球",
+      "options": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q065",
+    "point_id": "own_g1_017",
+    "kind": "classify",
+    "stem": "牙膏盒、数学书、魔方、骰子、水杯、皮球，长方体有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "牙膏盒",
+          "cat": "长方体"
+        },
+        {
+          "name": "数学书",
+          "cat": "长方体"
+        },
+        {
+          "name": "魔方",
+          "cat": "正方体"
+        },
+        {
+          "name": "骰子",
+          "cat": "正方体"
+        },
+        {
+          "name": "水杯",
+          "cat": "圆柱"
+        },
+        {
+          "name": "皮球",
+          "cat": "球"
+        }
+      ],
+      "ask": "长方体"
+    }
+  },
+  {
+    "id": "own_g1_q066",
+    "point_id": "own_g1_017",
+    "kind": "classify",
+    "stem": "牙膏盒、数学书、魔方、骰子、水杯、皮球，正方体有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "牙膏盒",
+          "cat": "长方体"
+        },
+        {
+          "name": "数学书",
+          "cat": "长方体"
+        },
+        {
+          "name": "魔方",
+          "cat": "正方体"
+        },
+        {
+          "name": "骰子",
+          "cat": "正方体"
+        },
+        {
+          "name": "水杯",
+          "cat": "圆柱"
+        },
+        {
+          "name": "皮球",
+          "cat": "球"
+        }
+      ],
+      "ask": "正方体"
+    }
+  },
+  {
+    "id": "own_g1_q067",
+    "point_id": "own_g1_017",
+    "kind": "classify",
+    "stem": "牙膏盒、数学书、魔方、骰子、水杯、皮球，球有（ ）个。",
+    "answer": 1,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "牙膏盒",
+          "cat": "长方体"
+        },
+        {
+          "name": "数学书",
+          "cat": "长方体"
+        },
+        {
+          "name": "魔方",
+          "cat": "正方体"
+        },
+        {
+          "name": "骰子",
+          "cat": "正方体"
+        },
+        {
+          "name": "水杯",
+          "cat": "圆柱"
+        },
+        {
+          "name": "皮球",
+          "cat": "球"
+        }
+      ],
+      "ask": "球"
+    }
+  },
+  {
+    "id": "own_g1_q068",
+    "point_id": "own_g1_017",
+    "kind": "choice_count",
+    "stem": "数一数：长方体、正方体、圆柱、球、圆柱、长方体，圆柱有（ ）个。",
+    "options": [
+      4,
+      3,
+      1,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "长方体",
+        "正方体",
+        "圆柱",
+        "球",
+        "圆柱",
+        "长方体"
+      ],
+      "target": "圆柱",
+      "options": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g1_q069",
+    "point_id": "own_g1_018",
+    "kind": "count",
+    "stem": "篮子里有 3 个苹果、3 个梨，一共有几个东西？",
+    "answer": 6,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "苹果",
+          "n": 3
+        },
+        {
+          "label": "梨",
+          "n": 3
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q070",
+    "point_id": "own_g1_018",
+    "kind": "count",
+    "stem": "篮子里有 3 个小猫、4 个小狗，一共有几个东西？",
+    "answer": 7,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小猫",
+          "n": 3
+        },
+        {
+          "label": "小狗",
+          "n": 4
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q071",
+    "point_id": "own_g1_018",
+    "kind": "sequence",
+    "stem": "按规律填数：4，5，6，（ ）",
+    "answer": 7,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q072",
+    "point_id": "own_g1_018",
+    "kind": "choice_count",
+    "stem": "数一数：○、○、○、○、○、○、○，○有（ ）个。",
+    "options": [
+      8,
+      9,
+      6,
+      7
+    ],
+    "answer": 7,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○"
+      ],
+      "target": "○",
+      "options": [
+        8,
+        9,
+        6,
+        7
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g1_q073",
+    "point_id": "own_g1_019",
+    "kind": "count",
+    "stem": "篮子里有 4 个苹果、4 个梨，一共有几个东西？",
+    "answer": 8,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "苹果",
+          "n": 4
+        },
+        {
+          "label": "梨",
+          "n": 4
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q074",
+    "point_id": "own_g1_019",
+    "kind": "count",
+    "stem": "篮子里有 4 个小猫、5 个小狗，一共有几个东西？",
+    "answer": 9,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小猫",
+          "n": 4
+        },
+        {
+          "label": "小狗",
+          "n": 5
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q075",
+    "point_id": "own_g1_019",
+    "kind": "sequence",
+    "stem": "按规律填数：6，7，8，（ ）",
+    "answer": 9,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q076",
+    "point_id": "own_g1_019",
+    "kind": "choice_count",
+    "stem": "数一数：○、○、○、○、○、○、○、○、○，○有（ ）个。",
+    "options": [
+      8,
+      11,
+      9,
+      10
+    ],
+    "answer": 9,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○",
+        "○"
+      ],
+      "target": "○",
+      "options": [
+        8,
+        11,
+        9,
+        10
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q077",
+    "point_id": "own_g1_020",
+    "kind": "count",
+    "stem": "篮子里有 5 个苹果、5 个梨，一共有几个东西？",
+    "answer": 10,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "苹果",
+          "n": 5
+        },
+        {
+          "label": "梨",
+          "n": 5
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q078",
+    "point_id": "own_g1_020",
+    "kind": "count",
+    "stem": "篮子里有 6 个小猫、4 个小狗，一共有几个东西？",
+    "answer": 10,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小猫",
+          "n": 6
+        },
+        {
+          "label": "小狗",
+          "n": 4
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q079",
+    "point_id": "own_g1_020",
+    "kind": "sequence",
+    "stem": "按规律填数：8，9，10，（ ）",
+    "answer": 11,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q080",
+    "point_id": "own_g1_020",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：10 ○ 6",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 10,
+      "b": 6
+    }
+  },
+  {
+    "id": "own_g1_q081",
+    "point_id": "own_g1_021",
+    "kind": "arith",
+    "stem": "6 + 2 = （ ）",
+    "answer": 8,
+    "verify": {
+      "kind": "arith",
+      "expr": "6+2"
+    }
+  },
+  {
+    "id": "own_g1_q082",
+    "point_id": "own_g1_021",
+    "kind": "arith",
+    "stem": "8 + 2 = （ ）",
+    "answer": 10,
+    "verify": {
+      "kind": "arith",
+      "expr": "8+2"
+    }
+  },
+  {
+    "id": "own_g1_q083",
+    "point_id": "own_g1_021",
+    "kind": "arith",
+    "stem": "小刚上午看了 8 页书，下午看了 2 页，一共看了几页书？",
+    "answer": 10,
+    "verify": {
+      "kind": "arith",
+      "expr": "8+2"
+    }
+  },
+  {
+    "id": "own_g1_q084",
+    "point_id": "own_g1_021",
+    "kind": "arith_missing",
+    "stem": "7 + （ ） = 9",
+    "answer": 2,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 7,
+      "b": null,
+      "total": 9,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q085",
+    "point_id": "own_g1_022",
+    "kind": "arith",
+    "stem": "8 - 5 = （ ）",
+    "answer": 3,
+    "verify": {
+      "kind": "arith",
+      "expr": "8-5"
+    }
+  },
+  {
+    "id": "own_g1_q086",
+    "point_id": "own_g1_022",
+    "kind": "arith",
+    "stem": "6 - 4 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "arith",
+      "expr": "6-4"
+    }
+  },
+  {
+    "id": "own_g1_q087",
+    "point_id": "own_g1_022",
+    "kind": "arith",
+    "stem": "小刚有 6 张贴画，贴在墙上 2 张，还剩几张贴画？",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "6-2"
+    }
+  },
+  {
+    "id": "own_g1_q088",
+    "point_id": "own_g1_022",
+    "kind": "arith_missing",
+    "stem": "7 - （ ） = 2",
+    "answer": 5,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 7,
+      "b": null,
+      "total": 2,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q089",
+    "point_id": "own_g1_023",
+    "kind": "arith",
+    "stem": "2 + 2 + 1 = （ ）",
+    "answer": 5,
+    "verify": {
+      "kind": "arith",
+      "expr": "2+2+1"
+    }
+  },
+  {
+    "id": "own_g1_q090",
+    "point_id": "own_g1_023",
+    "kind": "arith",
+    "stem": "10 - 1 - 3 = （ ）",
+    "answer": 6,
+    "verify": {
+      "kind": "arith",
+      "expr": "10-1-3"
+    }
+  },
+  {
+    "id": "own_g1_q091",
+    "point_id": "own_g1_023",
+    "kind": "arith",
+    "stem": "小红第一天看了 2 页书，第二天看了 2 页，第三天看了 1 页，三天一共看了几页书？",
+    "answer": 5,
+    "verify": {
+      "kind": "arith",
+      "expr": "2+2+1"
+    }
+  },
+  {
+    "id": "own_g1_q092",
+    "point_id": "own_g1_023",
+    "kind": "arith",
+    "stem": "4 + 1 - 1 = （ ）",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "4+1-1"
+    }
+  },
+  {
+    "id": "own_g1_q093",
+    "point_id": "own_g1_024",
+    "kind": "arith",
+    "stem": "5 + 4 - 1 = （ ）",
+    "answer": 8,
+    "verify": {
+      "kind": "arith",
+      "expr": "5+4-1"
+    }
+  },
+  {
+    "id": "own_g1_q094",
+    "point_id": "own_g1_024",
+    "kind": "arith",
+    "stem": "4 - 4 + 1 = （ ）",
+    "answer": 1,
+    "verify": {
+      "kind": "arith",
+      "expr": "4-4+1"
+    }
+  },
+  {
+    "id": "own_g1_q095",
+    "point_id": "own_g1_024",
+    "kind": "arith",
+    "stem": "树上有 7 只小鸟，飞来 3 只，又飞走 3 只，现在树上有几只小鸟？",
+    "answer": 7,
+    "verify": {
+      "kind": "arith",
+      "expr": "7+3-3"
+    }
+  },
+  {
+    "id": "own_g1_q096",
+    "point_id": "own_g1_024",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：4 ○ 10",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 4,
+      "b": 10
+    }
+  },
+  {
+    "id": "own_g1_q097",
+    "point_id": "own_g1_025",
+    "kind": "place",
+    "stem": "1 个十和 7 个一合起来是（ ）。",
+    "answer": 17,
+    "verify": {
+      "kind": "place",
+      "tens": 1,
+      "ones": 7,
+      "ask": "value"
+    }
+  },
+  {
+    "id": "own_g1_q098",
+    "point_id": "own_g1_025",
+    "kind": "place",
+    "stem": "1 个十和 9 个一合起来是（ ）。",
+    "answer": 19,
+    "verify": {
+      "kind": "place",
+      "tens": 1,
+      "ones": 9,
+      "ask": "value"
+    }
+  },
+  {
+    "id": "own_g1_q099",
+    "point_id": "own_g1_025",
+    "kind": "count",
+    "stem": "草地上有 7 个小鸟、8 个小兔，一共有几个动物？",
+    "answer": 15,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小鸟",
+          "n": 7
+        },
+        {
+          "label": "小兔",
+          "n": 8
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q100",
+    "point_id": "own_g1_025",
+    "kind": "sequence",
+    "stem": "按规律填数：11，12，13，（ ）",
+    "answer": 14,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q101",
+    "point_id": "own_g1_026",
+    "kind": "read",
+    "stem": "13 读作（ ）。",
+    "answer": "十三",
+    "verify": {
+      "kind": "read",
+      "num": 13
+    }
+  },
+  {
+    "id": "own_g1_q102",
+    "point_id": "own_g1_026",
+    "kind": "read",
+    "stem": "19 读作（ ）。",
+    "answer": "十九",
+    "verify": {
+      "kind": "read",
+      "num": 19
+    }
+  },
+  {
+    "id": "own_g1_q103",
+    "point_id": "own_g1_026",
+    "kind": "write",
+    "stem": "十九写作（ ）。",
+    "answer": "19",
+    "verify": {
+      "kind": "write",
+      "num": 19
+    }
+  },
+  {
+    "id": "own_g1_q104",
+    "point_id": "own_g1_026",
+    "kind": "place",
+    "stem": "19 里面有（ ）个一。",
+    "answer": 9,
+    "verify": {
+      "kind": "place",
+      "num": 19,
+      "ask": "ones"
+    }
+  },
+  {
+    "id": "own_g1_q105",
+    "point_id": "own_g1_027",
+    "kind": "arith",
+    "stem": "10 + 3 = （ ）",
+    "answer": 13,
+    "verify": {
+      "kind": "arith",
+      "expr": "10+3"
+    }
+  },
+  {
+    "id": "own_g1_q106",
+    "point_id": "own_g1_027",
+    "kind": "arith",
+    "stem": "13 + 1 = （ ）",
+    "answer": 14,
+    "verify": {
+      "kind": "arith",
+      "expr": "13+1"
+    }
+  },
+  {
+    "id": "own_g1_q107",
+    "point_id": "own_g1_027",
+    "kind": "arith",
+    "stem": "15 - 1 = （ ）",
+    "answer": 14,
+    "verify": {
+      "kind": "arith",
+      "expr": "15-1"
+    }
+  },
+  {
+    "id": "own_g1_q108",
+    "point_id": "own_g1_027",
+    "kind": "arith",
+    "stem": "书架上原来有 10 本书，又放上 2 本，现在一共有几本书？",
+    "answer": 12,
+    "verify": {
+      "kind": "arith",
+      "expr": "10+2"
+    }
+  },
+  {
+    "id": "own_g1_q109",
+    "point_id": "own_g1_028",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：19 ○ 17",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 19,
+      "b": 17
+    }
+  },
+  {
+    "id": "own_g1_q110",
+    "point_id": "own_g1_028",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：19 ○ 18",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 19,
+      "b": 18
+    }
+  },
+  {
+    "id": "own_g1_q111",
+    "point_id": "own_g1_028",
+    "kind": "sequence",
+    "stem": "按规律填数：14，（ ），16，17",
+    "answer": 15,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing": 1
+    }
+  },
+  {
+    "id": "own_g1_q112",
+    "point_id": "own_g1_028",
+    "kind": "choice_compare",
+    "stem": "在○里填上＞、＜或＝：19 ○ 15",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "answer": ">",
+    "verify": {
+      "kind": "choice_compare",
+      "a": 19,
+      "b": 15,
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q113",
+    "point_id": "own_g1_029",
+    "kind": "choice",
+    "stem": "钟面上有（ ）个数。",
+    "options": [
+      12,
+      10,
+      11,
+      13
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        12,
+        10,
+        11,
+        13
+      ],
+      "correct": 0,
+      "rule": "钟面上有 12 个数。"
+    }
+  },
+  {
+    "id": "own_g1_q114",
+    "point_id": "own_g1_029",
+    "kind": "choice",
+    "stem": "钟面上又短又粗的针是（ ）。",
+    "options": [
+      "秒针",
+      "时针",
+      "分针"
+    ],
+    "answer": "时针",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "秒针",
+        "时针",
+        "分针"
+      ],
+      "correct": 1,
+      "rule": "时针又短又粗，分针又细又长。"
+    }
+  },
+  {
+    "id": "own_g1_q115",
+    "point_id": "own_g1_029",
+    "kind": "choice",
+    "stem": "钟面上又细又长的针是（ ）。",
+    "options": [
+      "分针",
+      "秒针",
+      "时针"
+    ],
+    "answer": "分针",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "分针",
+        "秒针",
+        "时针"
+      ],
+      "correct": 0,
+      "rule": "分针又细又长，时针又短又粗。"
+    }
+  },
+  {
+    "id": "own_g1_q116",
+    "point_id": "own_g1_029",
+    "kind": "choice",
+    "stem": "钟面上的 12 个数中，最大的数是（ ）。",
+    "options": [
+      11,
+      6,
+      10,
+      12
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        11,
+        6,
+        10,
+        12
+      ],
+      "correct": 3,
+      "rule": "钟面上的数是 1 到 12，最大的数是 12。"
+    }
+  },
+  {
+    "id": "own_g1_q117",
+    "point_id": "own_g1_030",
+    "kind": "clock",
+    "stem": "钟面上时针指着 4，分针指着 12，是（ ）时。",
+    "answer": "4时",
+    "verify": {
+      "kind": "clock",
+      "hour": 4,
+      "minute": 0
+    }
+  },
+  {
+    "id": "own_g1_q118",
+    "point_id": "own_g1_030",
+    "kind": "clock",
+    "stem": "钟面上时针指着 10，分针指着 12，是（ ）时。",
+    "answer": "10时",
+    "verify": {
+      "kind": "clock",
+      "hour": 10,
+      "minute": 0
+    }
+  },
+  {
+    "id": "own_g1_q119",
+    "point_id": "own_g1_030",
+    "kind": "choice_clock",
+    "stem": "钟面上时针指着 1，分针指着 12，是（ ）时。",
+    "options": [
+      "12时",
+      "2时",
+      "1时",
+      "3时"
+    ],
+    "answer": "1时",
+    "verify": {
+      "kind": "choice_clock",
+      "hour": 1,
+      "minute": 0,
+      "options": [
+        "12时",
+        "2时",
+        "1时",
+        "3时"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q120",
+    "point_id": "own_g1_030",
+    "kind": "clock",
+    "stem": "钟面上时针指着 3，分针指着 12，是（ ）时。",
+    "answer": "3时",
+    "verify": {
+      "kind": "clock",
+      "hour": 3,
+      "minute": 0
+    }
+  },
+  {
+    "id": "own_g1_q121",
+    "point_id": "own_g1_031",
+    "kind": "clock",
+    "stem": "钟面上时针走过 8，分针指着 6，是（ ）时。",
+    "answer": "8时半",
+    "verify": {
+      "kind": "clock",
+      "hour": 8,
+      "minute": 30
+    }
+  },
+  {
+    "id": "own_g1_q122",
+    "point_id": "own_g1_031",
+    "kind": "clock",
+    "stem": "钟面上时针走过 1，分针指着 6，是（ ）时。",
+    "answer": "1时半",
+    "verify": {
+      "kind": "clock",
+      "hour": 1,
+      "minute": 30
+    }
+  },
+  {
+    "id": "own_g1_q123",
+    "point_id": "own_g1_031",
+    "kind": "choice_clock",
+    "stem": "钟面上时针走过 9，分针指着 6，是（ ）时。",
+    "options": [
+      "8时半",
+      "9时半",
+      "11时半",
+      "10时半"
+    ],
+    "answer": "9时半",
+    "verify": {
+      "kind": "choice_clock",
+      "hour": 9,
+      "minute": 30,
+      "options": [
+        "8时半",
+        "9时半",
+        "11时半",
+        "10时半"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q124",
+    "point_id": "own_g1_031",
+    "kind": "clock",
+    "stem": "钟面上时针走过 7，分针指着 6，是（ ）时。",
+    "answer": "7时半",
+    "verify": {
+      "kind": "clock",
+      "hour": 7,
+      "minute": 30
+    }
+  },
+  {
+    "id": "own_g1_q125",
+    "point_id": "own_g1_032",
+    "kind": "arith",
+    "stem": "9 + 7 = （ ）",
+    "answer": 16,
+    "verify": {
+      "kind": "arith",
+      "expr": "9+7"
+    }
+  },
+  {
+    "id": "own_g1_q126",
+    "point_id": "own_g1_032",
+    "kind": "arith",
+    "stem": "9 + 3 = （ ）",
+    "answer": 12,
+    "verify": {
+      "kind": "arith",
+      "expr": "9+3"
+    }
+  },
+  {
+    "id": "own_g1_q127",
+    "point_id": "own_g1_032",
+    "kind": "arith",
+    "stem": "花坛里有 9 朵红花和 4 朵黄花，一共有几朵花？",
+    "answer": 13,
+    "verify": {
+      "kind": "arith",
+      "expr": "9+4"
+    }
+  },
+  {
+    "id": "own_g1_q128",
+    "point_id": "own_g1_032",
+    "kind": "arith_missing",
+    "stem": "9 + （ ） = 12",
+    "answer": 3,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 9,
+      "b": null,
+      "total": 12,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q129",
+    "point_id": "own_g1_033",
+    "kind": "arith",
+    "stem": "6 + 9 = （ ）",
+    "answer": 15,
+    "verify": {
+      "kind": "arith",
+      "expr": "6+9"
+    }
+  },
+  {
+    "id": "own_g1_q130",
+    "point_id": "own_g1_033",
+    "kind": "arith",
+    "stem": "6 + 7 = （ ）",
+    "answer": 13,
+    "verify": {
+      "kind": "arith",
+      "expr": "6+7"
+    }
+  },
+  {
+    "id": "own_g1_q131",
+    "point_id": "own_g1_033",
+    "kind": "arith",
+    "stem": "花坛里有 7 朵红花和 8 朵黄花，一共有几朵花？",
+    "answer": 15,
+    "verify": {
+      "kind": "arith",
+      "expr": "7+8"
+    }
+  },
+  {
+    "id": "own_g1_q132",
+    "point_id": "own_g1_033",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：17 ○ 14",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 17,
+      "b": 14
+    }
+  },
+  {
+    "id": "own_g1_q133",
+    "point_id": "own_g1_034",
+    "kind": "arith",
+    "stem": "5 + 7 = （ ）",
+    "answer": 12,
+    "verify": {
+      "kind": "arith",
+      "expr": "5+7"
+    }
+  },
+  {
+    "id": "own_g1_q134",
+    "point_id": "own_g1_034",
+    "kind": "arith",
+    "stem": "5 + 6 = （ ）",
+    "answer": 11,
+    "verify": {
+      "kind": "arith",
+      "expr": "5+6"
+    }
+  },
+  {
+    "id": "own_g1_q135",
+    "point_id": "own_g1_034",
+    "kind": "arith",
+    "stem": "树上有 4 只小鸟，又飞来 8 只，一共有几只小鸟？",
+    "answer": 12,
+    "verify": {
+      "kind": "arith",
+      "expr": "4+8"
+    }
+  },
+  {
+    "id": "own_g1_q136",
+    "point_id": "own_g1_034",
+    "kind": "arith_missing",
+    "stem": "4 + （ ） = 11",
+    "answer": 7,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 4,
+      "b": null,
+      "total": 11,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q137",
+    "point_id": "own_g1_035",
+    "kind": "arith",
+    "stem": "小明有 7 元，妈妈又给他 7 元，小明现在一共有几元？",
+    "answer": 14,
+    "verify": {
+      "kind": "arith",
+      "expr": "7+7"
+    }
+  },
+  {
+    "id": "own_g1_q138",
+    "point_id": "own_g1_035",
+    "kind": "arith",
+    "stem": "一班做了 9 个灯笼，二班做了 5 个，两个班一共做了几个灯笼？",
+    "answer": 14,
+    "verify": {
+      "kind": "arith",
+      "expr": "9+5"
+    }
+  },
+  {
+    "id": "own_g1_q139",
+    "point_id": "own_g1_035",
+    "kind": "arith",
+    "stem": "书架上原来有 6 本书，又放上 5 本，现在一共有几本书？",
+    "answer": 11,
+    "verify": {
+      "kind": "arith",
+      "expr": "6+5"
+    }
+  },
+  {
+    "id": "own_g1_q140",
+    "point_id": "own_g1_035",
+    "kind": "arith",
+    "stem": "6 + 5 = （ ）",
+    "answer": 11,
+    "verify": {
+      "kind": "arith",
+      "expr": "6+5"
+    }
+  },
+  {
+    "id": "own_g1_q141",
+    "point_id": "own_g1_036",
+    "kind": "choice",
+    "stem": "课桌桌面是（ ）。",
+    "options": [
+      "圆",
+      "长方形",
+      "正方形",
+      "三角形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "长方形",
+        "正方形",
+        "三角形"
+      ],
+      "correct": 1,
+      "rule": "课桌桌面有四条边，对边一样长，是长方形。"
+    }
+  },
+  {
+    "id": "own_g1_q142",
+    "point_id": "own_g1_036",
+    "kind": "choice",
+    "stem": "黑板是（ ）。",
+    "options": [
+      "三角形",
+      "平行四边形",
+      "正方形",
+      "长方形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "平行四边形",
+        "正方形",
+        "长方形"
+      ],
+      "correct": 3,
+      "rule": "黑板有四条边，对边一样长，是长方形。"
+    }
+  },
+  {
+    "id": "own_g1_q143",
+    "point_id": "own_g1_036",
+    "kind": "choice",
+    "stem": "书本封面是（ ）。",
+    "options": [
+      "圆",
+      "正方形",
+      "三角形",
+      "长方形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "正方形",
+        "三角形",
+        "长方形"
+      ],
+      "correct": 3,
+      "rule": "书本封面是长方形。"
+    }
+  },
+  {
+    "id": "own_g1_q144",
+    "point_id": "own_g1_036",
+    "kind": "choice_count",
+    "stem": "数一数：长方形、正方形、长方形、三角形、长方形，长方形有（ ）个。",
+    "options": [
+      3,
+      2,
+      4,
+      5
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "长方形",
+        "正方形",
+        "长方形",
+        "三角形",
+        "长方形"
+      ],
+      "target": "长方形",
+      "options": [
+        3,
+        2,
+        4,
+        5
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q145",
+    "point_id": "own_g1_037",
+    "kind": "choice",
+    "stem": "手帕是（ ）。",
+    "options": [
+      "正方形",
+      "长方形",
+      "三角形",
+      "圆"
+    ],
+    "answer": "正方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方形",
+        "长方形",
+        "三角形",
+        "圆"
+      ],
+      "correct": 0,
+      "rule": "手帕四条边都一样长，是正方形。"
+    }
+  },
+  {
+    "id": "own_g1_q146",
+    "point_id": "own_g1_037",
+    "kind": "choice",
+    "stem": "方桌桌面是（ ）。",
+    "options": [
+      "长方形",
+      "圆",
+      "平行四边形",
+      "正方形"
+    ],
+    "answer": "正方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "圆",
+        "平行四边形",
+        "正方形"
+      ],
+      "correct": 3,
+      "rule": "方桌桌面四条边都一样长，是正方形。"
+    }
+  },
+  {
+    "id": "own_g1_q147",
+    "point_id": "own_g1_037",
+    "kind": "choice",
+    "stem": "地砖是（ ）。",
+    "options": [
+      "长方形",
+      "三角形",
+      "正方形",
+      "平行四边形"
+    ],
+    "answer": "正方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "三角形",
+        "正方形",
+        "平行四边形"
+      ],
+      "correct": 2,
+      "rule": "地砖四条边都一样长，是正方形。"
+    }
+  },
+  {
+    "id": "own_g1_q148",
+    "point_id": "own_g1_037",
+    "kind": "choice_count",
+    "stem": "数一数：正方形、长方形、正方形、三角形、正方形，正方形有（ ）个。",
+    "options": [
+      3,
+      4,
+      2,
+      5
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "正方形",
+        "长方形",
+        "正方形",
+        "三角形",
+        "正方形"
+      ],
+      "target": "正方形",
+      "options": [
+        3,
+        4,
+        2,
+        5
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q149",
+    "point_id": "own_g1_038",
+    "kind": "choice",
+    "stem": "伸缩门是（ ）。",
+    "options": [
+      "平行四边形",
+      "三角形",
+      "长方形",
+      "正方形"
+    ],
+    "answer": "平行四边形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "平行四边形",
+        "三角形",
+        "长方形",
+        "正方形"
+      ],
+      "correct": 0,
+      "rule": "伸缩门是平行四边形。"
+    }
+  },
+  {
+    "id": "own_g1_q150",
+    "point_id": "own_g1_038",
+    "kind": "choice",
+    "stem": "停车场标志牌是（ ）。",
+    "options": [
+      "正方形",
+      "平行四边形",
+      "圆",
+      "长方形"
+    ],
+    "answer": "平行四边形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方形",
+        "平行四边形",
+        "圆",
+        "长方形"
+      ],
+      "correct": 1,
+      "rule": "停车场标志牌是平行四边形。"
+    }
+  },
+  {
+    "id": "own_g1_q151",
+    "point_id": "own_g1_038",
+    "kind": "choice",
+    "stem": "平行四边形有（ ）条边。",
+    "options": [
+      6,
+      3,
+      5,
+      4
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        6,
+        3,
+        5,
+        4
+      ],
+      "correct": 3,
+      "rule": "平行四边形有四条边。"
+    }
+  },
+  {
+    "id": "own_g1_q152",
+    "point_id": "own_g1_038",
+    "kind": "choice_count",
+    "stem": "数一数：平行四边形、长方形、平行四边形、三角形，平行四边形有（ ）个。",
+    "options": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "平行四边形",
+        "长方形",
+        "平行四边形",
+        "三角形"
+      ],
+      "target": "平行四边形",
+      "options": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q153",
+    "point_id": "own_g1_039",
+    "kind": "choice",
+    "stem": "红领巾是（ ）。",
+    "options": [
+      "圆",
+      "正方形",
+      "三角形",
+      "长方形"
+    ],
+    "answer": "三角形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "正方形",
+        "三角形",
+        "长方形"
+      ],
+      "correct": 2,
+      "rule": "红领巾有三条边，是三角形。"
+    }
+  },
+  {
+    "id": "own_g1_q154",
+    "point_id": "own_g1_039",
+    "kind": "choice",
+    "stem": "三角尺是（ ）。",
+    "options": [
+      "圆",
+      "三角形",
+      "平行四边形",
+      "长方形"
+    ],
+    "answer": "三角形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "三角形",
+        "平行四边形",
+        "长方形"
+      ],
+      "correct": 1,
+      "rule": "三角尺有三条边，是三角形。"
+    }
+  },
+  {
+    "id": "own_g1_q155",
+    "point_id": "own_g1_039",
+    "kind": "choice",
+    "stem": "三角形有（ ）条边。",
+    "options": [
+      4,
+      3,
+      2,
+      5
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        3,
+        2,
+        5
+      ],
+      "correct": 1,
+      "rule": "三角形有三条边。"
+    }
+  },
+  {
+    "id": "own_g1_q156",
+    "point_id": "own_g1_039",
+    "kind": "choice_count",
+    "stem": "数一数：三角形、三角形、圆、三角形、正方形，三角形有（ ）个。",
+    "options": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "三角形",
+        "三角形",
+        "圆",
+        "三角形",
+        "正方形"
+      ],
+      "target": "三角形",
+      "options": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q157",
+    "point_id": "own_g1_040",
+    "kind": "choice",
+    "stem": "硬币是（ ）。",
+    "options": [
+      "长方形",
+      "圆",
+      "正方形",
+      "三角形"
+    ],
+    "answer": "圆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "圆",
+        "正方形",
+        "三角形"
+      ],
+      "correct": 1,
+      "rule": "硬币圆圆的，是圆。"
+    }
+  },
+  {
+    "id": "own_g1_q158",
+    "point_id": "own_g1_040",
+    "kind": "choice",
+    "stem": "车轮是（ ）。",
+    "options": [
+      "三角形",
+      "正方形",
+      "圆",
+      "长方形"
+    ],
+    "answer": "圆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "正方形",
+        "圆",
+        "长方形"
+      ],
+      "correct": 2,
+      "rule": "车轮圆圆的，是圆。"
+    }
+  },
+  {
+    "id": "own_g1_q159",
+    "point_id": "own_g1_040",
+    "kind": "choice",
+    "stem": "钟面是（ ）。",
+    "options": [
+      "圆",
+      "长方形",
+      "三角形",
+      "正方形"
+    ],
+    "answer": "圆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "长方形",
+        "三角形",
+        "正方形"
+      ],
+      "correct": 0,
+      "rule": "钟面圆圆的，是圆。"
+    }
+  },
+  {
+    "id": "own_g1_q160",
+    "point_id": "own_g1_040",
+    "kind": "choice_count",
+    "stem": "数一数：圆、圆、三角形、圆、长方形，圆有（ ）个。",
+    "options": [
+      3,
+      2,
+      5,
+      4
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "圆",
+        "圆",
+        "三角形",
+        "圆",
+        "长方形"
+      ],
+      "target": "圆",
+      "options": [
+        3,
+        2,
+        5,
+        4
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q161",
+    "point_id": "own_g1_041",
+    "kind": "classify",
+    "stem": "长方形、长方形、正方形、三角形、三角形、三角形、圆，三角形有（ ）个。",
+    "answer": 3,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "长方形",
+          "cat": "长方形"
+        },
+        {
+          "name": "长方形",
+          "cat": "长方形"
+        },
+        {
+          "name": "正方形",
+          "cat": "正方形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "圆",
+          "cat": "圆"
+        }
+      ],
+      "ask": "三角形"
+    }
+  },
+  {
+    "id": "own_g1_q162",
+    "point_id": "own_g1_041",
+    "kind": "classify",
+    "stem": "长方形、长方形、正方形、三角形、三角形、三角形、圆，长方形有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "长方形",
+          "cat": "长方形"
+        },
+        {
+          "name": "长方形",
+          "cat": "长方形"
+        },
+        {
+          "name": "正方形",
+          "cat": "正方形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "圆",
+          "cat": "圆"
+        }
+      ],
+      "ask": "长方形"
+    }
+  },
+  {
+    "id": "own_g1_q163",
+    "point_id": "own_g1_041",
+    "kind": "choice_count",
+    "stem": "数一数：长方形、正方形、三角形、圆、三角形、长方形，三角形有（ ）个。",
+    "options": [
+      3,
+      2,
+      1,
+      4
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "长方形",
+        "正方形",
+        "三角形",
+        "圆",
+        "三角形",
+        "长方形"
+      ],
+      "target": "三角形",
+      "options": [
+        3,
+        2,
+        1,
+        4
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q164",
+    "point_id": "own_g1_041",
+    "kind": "pattern",
+    "stem": "按规律填一填：○ △ ○ △ ○ △，下一个是（ ）。",
+    "answer": "○",
+    "verify": {
+      "kind": "pattern",
+      "cycle": [
+        "○",
+        "△"
+      ],
+      "shown": 6
+    }
+  },
+  {
+    "id": "own_g1_q165",
+    "point_id": "own_g1_042",
+    "kind": "arith",
+    "stem": "17 - 9 = （ ）",
+    "answer": 8,
+    "verify": {
+      "kind": "arith",
+      "expr": "17-9"
+    }
+  },
+  {
+    "id": "own_g1_q166",
+    "point_id": "own_g1_042",
+    "kind": "arith",
+    "stem": "13 - 9 = （ ）",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "13-9"
+    }
+  },
+  {
+    "id": "own_g1_q167",
+    "point_id": "own_g1_042",
+    "kind": "arith",
+    "stem": "一共有 14 个气球，飞走了 9 个，还剩几个气球？",
+    "answer": 5,
+    "verify": {
+      "kind": "arith",
+      "expr": "14-9"
+    }
+  },
+  {
+    "id": "own_g1_q168",
+    "point_id": "own_g1_042",
+    "kind": "arith_missing",
+    "stem": "11 - （ ） = 2",
+    "answer": 9,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 11,
+      "b": null,
+      "total": 2,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q169",
+    "point_id": "own_g1_043",
+    "kind": "arith",
+    "stem": "12 - 8 = （ ）",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "12-8"
+    }
+  },
+  {
+    "id": "own_g1_q170",
+    "point_id": "own_g1_043",
+    "kind": "arith",
+    "stem": "14 - 6 = （ ）",
+    "answer": 8,
+    "verify": {
+      "kind": "arith",
+      "expr": "14-6"
+    }
+  },
+  {
+    "id": "own_g1_q171",
+    "point_id": "own_g1_043",
+    "kind": "arith",
+    "stem": "一共有 13 个气球，飞走了 8 个，还剩几个气球？",
+    "answer": 5,
+    "verify": {
+      "kind": "arith",
+      "expr": "13-8"
+    }
+  },
+  {
+    "id": "own_g1_q172",
+    "point_id": "own_g1_043",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：8 ○ 2",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 8,
+      "b": 2
+    }
+  },
+  {
+    "id": "own_g1_q173",
+    "point_id": "own_g1_044",
+    "kind": "arith",
+    "stem": "17 - 2 = （ ）",
+    "answer": 15,
+    "verify": {
+      "kind": "arith",
+      "expr": "17-2"
+    }
+  },
+  {
+    "id": "own_g1_q174",
+    "point_id": "own_g1_044",
+    "kind": "arith",
+    "stem": "15 - 3 = （ ）",
+    "answer": 12,
+    "verify": {
+      "kind": "arith",
+      "expr": "15-3"
+    }
+  },
+  {
+    "id": "own_g1_q175",
+    "point_id": "own_g1_044",
+    "kind": "arith",
+    "stem": "小明有 16 元，买文具花了 5 元，还剩几元？",
+    "answer": 11,
+    "verify": {
+      "kind": "arith",
+      "expr": "16-5"
+    }
+  },
+  {
+    "id": "own_g1_q176",
+    "point_id": "own_g1_044",
+    "kind": "arith_missing",
+    "stem": "13 - （ ） = 8",
+    "answer": 5,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 13,
+      "b": null,
+      "total": 8,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q177",
+    "point_id": "own_g1_045",
+    "kind": "arith",
+    "stem": "小明有 17 元，买文具花了 2 元，还剩几元？",
+    "answer": 15,
+    "verify": {
+      "kind": "arith",
+      "expr": "17-2"
+    }
+  },
+  {
+    "id": "own_g1_q178",
+    "point_id": "own_g1_045",
+    "kind": "arith",
+    "stem": "小明有 12 元，买文具花了 5 元，还剩几元？",
+    "answer": 7,
+    "verify": {
+      "kind": "arith",
+      "expr": "12-5"
+    }
+  },
+  {
+    "id": "own_g1_q179",
+    "point_id": "own_g1_045",
+    "kind": "arith",
+    "stem": "一筐鸡蛋有 16 个，卖了 3 个，还剩几个鸡蛋？",
+    "answer": 13,
+    "verify": {
+      "kind": "arith",
+      "expr": "16-3"
+    }
+  },
+  {
+    "id": "own_g1_q180",
+    "point_id": "own_g1_045",
+    "kind": "arith",
+    "stem": "12 - 3 = （ ）",
+    "answer": 9,
+    "verify": {
+      "kind": "arith",
+      "expr": "12-3"
+    }
+  },
+  {
+    "id": "own_g1_q181",
+    "point_id": "own_g1_046",
+    "kind": "classify",
+    "stem": "苹果、梨、苹果、小猫、小狗，水果有（ ）个。",
+    "answer": 3,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "苹果",
+          "cat": "水果"
+        },
+        {
+          "name": "梨",
+          "cat": "水果"
+        },
+        {
+          "name": "苹果",
+          "cat": "水果"
+        },
+        {
+          "name": "小猫",
+          "cat": "动物"
+        },
+        {
+          "name": "小狗",
+          "cat": "动物"
+        }
+      ],
+      "ask": "水果"
+    }
+  },
+  {
+    "id": "own_g1_q182",
+    "point_id": "own_g1_046",
+    "kind": "classify",
+    "stem": "苹果、梨、苹果、小猫、小狗，动物有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "苹果",
+          "cat": "水果"
+        },
+        {
+          "name": "梨",
+          "cat": "水果"
+        },
+        {
+          "name": "苹果",
+          "cat": "水果"
+        },
+        {
+          "name": "小猫",
+          "cat": "动物"
+        },
+        {
+          "name": "小狗",
+          "cat": "动物"
+        }
+      ],
+      "ask": "动物"
+    }
+  },
+  {
+    "id": "own_g1_q183",
+    "point_id": "own_g1_046",
+    "kind": "classify",
+    "stem": "红花、红花、黄花、粉花，红色有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "红花",
+          "cat": "红色"
+        },
+        {
+          "name": "红花",
+          "cat": "红色"
+        },
+        {
+          "name": "黄花",
+          "cat": "黄色"
+        },
+        {
+          "name": "粉花",
+          "cat": "粉色"
+        }
+      ],
+      "ask": "红色"
+    }
+  },
+  {
+    "id": "own_g1_q184",
+    "point_id": "own_g1_046",
+    "kind": "choice_count",
+    "stem": "数一数：○、○、△、△、□，○有（ ）个。",
+    "options": [
+      3,
+      1,
+      4,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "○",
+        "○",
+        "△",
+        "△",
+        "□"
+      ],
+      "target": "○",
+      "options": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g1_q185",
+    "point_id": "own_g1_047",
+    "kind": "classify",
+    "stem": "红色圆形、红色三角形、蓝色圆形、蓝色三角形，红色有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "红色圆形",
+          "cat": "红色"
+        },
+        {
+          "name": "红色三角形",
+          "cat": "红色"
+        },
+        {
+          "name": "蓝色圆形",
+          "cat": "蓝色"
+        },
+        {
+          "name": "蓝色三角形",
+          "cat": "蓝色"
+        }
+      ],
+      "ask": "红色"
+    }
+  },
+  {
+    "id": "own_g1_q186",
+    "point_id": "own_g1_047",
+    "kind": "classify",
+    "stem": "红色圆形、红色三角形、蓝色圆形、蓝色三角形，圆形有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "红色圆形",
+          "cat": "圆形"
+        },
+        {
+          "name": "红色三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "蓝色圆形",
+          "cat": "圆形"
+        },
+        {
+          "name": "蓝色三角形",
+          "cat": "三角形"
+        }
+      ],
+      "ask": "圆形"
+    }
+  },
+  {
+    "id": "own_g1_q187",
+    "point_id": "own_g1_047",
+    "kind": "classify",
+    "stem": "红色圆形、红色三角形、蓝色圆形、蓝色三角形，三角形有（ ）个。",
+    "answer": 2,
+    "verify": {
+      "kind": "classify",
+      "items": [
+        {
+          "name": "红色圆形",
+          "cat": "圆形"
+        },
+        {
+          "name": "红色三角形",
+          "cat": "三角形"
+        },
+        {
+          "name": "蓝色圆形",
+          "cat": "圆形"
+        },
+        {
+          "name": "蓝色三角形",
+          "cat": "三角形"
+        }
+      ],
+      "ask": "三角形"
+    }
+  },
+  {
+    "id": "own_g1_q188",
+    "point_id": "own_g1_047",
+    "kind": "count",
+    "stem": "篮子里有 4 个香蕉、5 个梨，一共有几个水果？",
+    "answer": 9,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "香蕉",
+          "n": 4
+        },
+        {
+          "label": "梨",
+          "n": 5
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q189",
+    "point_id": "own_g1_048",
+    "kind": "count",
+    "stem": "草地上有 42 个小狗、46 个小兔，一共有几个动物？",
+    "answer": 88,
+    "verify": {
+      "kind": "count",
+      "groups": [
+        {
+          "label": "小狗",
+          "n": 42
+        },
+        {
+          "label": "小兔",
+          "n": 46
+        }
+      ],
+      "ask": "total"
+    }
+  },
+  {
+    "id": "own_g1_q190",
+    "point_id": "own_g1_048",
+    "kind": "place",
+    "stem": "6 个十是（ ）。",
+    "answer": 60,
+    "verify": {
+      "kind": "place",
+      "tens": 6,
+      "ones": 0,
+      "ask": "value"
+    }
+  },
+  {
+    "id": "own_g1_q191",
+    "point_id": "own_g1_048",
+    "kind": "sequence",
+    "stem": "按规律填数：88，（ ），90，91",
+    "answer": 89,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        88,
+        89,
+        90,
+        91
+      ],
+      "missing": 1
+    }
+  },
+  {
+    "id": "own_g1_q192",
+    "point_id": "own_g1_048",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：79 ○ 62",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 79,
+      "b": 62
+    }
+  },
+  {
+    "id": "own_g1_q193",
+    "point_id": "own_g1_049",
+    "kind": "read",
+    "stem": "34 读作（ ）。",
+    "answer": "三十四",
+    "verify": {
+      "kind": "read",
+      "num": 34
+    }
+  },
+  {
+    "id": "own_g1_q194",
+    "point_id": "own_g1_049",
+    "kind": "read",
+    "stem": "52 读作（ ）。",
+    "answer": "五十二",
+    "verify": {
+      "kind": "read",
+      "num": 52
+    }
+  },
+  {
+    "id": "own_g1_q195",
+    "point_id": "own_g1_049",
+    "kind": "write",
+    "stem": "六十五写作（ ）。",
+    "answer": "65",
+    "verify": {
+      "kind": "write",
+      "num": 65
+    }
+  },
+  {
+    "id": "own_g1_q196",
+    "point_id": "own_g1_049",
+    "kind": "place",
+    "stem": "99 里面有（ ）个一。",
+    "answer": 9,
+    "verify": {
+      "kind": "place",
+      "num": 99,
+      "ask": "ones"
+    }
+  },
+  {
+    "id": "own_g1_q197",
+    "point_id": "own_g1_050",
+    "kind": "sequence",
+    "stem": "按规律填数：44，45，（ ），47，48",
+    "answer": 46,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "missing": 2
+    }
+  },
+  {
+    "id": "own_g1_q198",
+    "point_id": "own_g1_050",
+    "kind": "sequence",
+    "stem": "按规律填数：84，94，104，（ ）",
+    "answer": 114,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        84,
+        94,
+        104,
+        114
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q199",
+    "point_id": "own_g1_050",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：27 ○ 43",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 27,
+      "b": 43
+    }
+  },
+  {
+    "id": "own_g1_q200",
+    "point_id": "own_g1_050",
+    "kind": "choice",
+    "stem": "和 58 相邻的两个数是（ ）。",
+    "options": [
+      "59 和 60",
+      "56 和 58",
+      "57 和 59",
+      "57 和 58"
+    ],
+    "answer": "57 和 59",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "59 和 60",
+        "56 和 58",
+        "57 和 59",
+        "57 和 58"
+      ],
+      "correct": 2,
+      "rule": "和 58 相邻的数是比 58 小 1 的 57 和比 58 大 1 的 59。"
+    }
+  },
+  {
+    "id": "own_g1_q201",
+    "point_id": "own_g1_051",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：23 ○ 41",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 23,
+      "b": 41
+    }
+  },
+  {
+    "id": "own_g1_q202",
+    "point_id": "own_g1_051",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：71 ○ 97",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 71,
+      "b": 97
+    }
+  },
+  {
+    "id": "own_g1_q203",
+    "point_id": "own_g1_051",
+    "kind": "choice_compare",
+    "stem": "在○里填上＞、＜或＝：59 ○ 32",
+    "options": [
+      "=",
+      "<",
+      ">"
+    ],
+    "answer": ">",
+    "verify": {
+      "kind": "choice_compare",
+      "a": 59,
+      "b": 32,
+      "options": [
+        "=",
+        "<",
+        ">"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q204",
+    "point_id": "own_g1_051",
+    "kind": "sequence",
+    "stem": "按规律填数：53，54，（ ），56",
+    "answer": 55,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "missing": 2
+    }
+  },
+  {
+    "id": "own_g1_q205",
+    "point_id": "own_g1_052",
+    "kind": "arith",
+    "stem": "30 + 6 = （ ）",
+    "answer": 36,
+    "verify": {
+      "kind": "arith",
+      "expr": "30+6"
+    }
+  },
+  {
+    "id": "own_g1_q206",
+    "point_id": "own_g1_052",
+    "kind": "arith",
+    "stem": "52 - 2 = （ ）",
+    "answer": 50,
+    "verify": {
+      "kind": "arith",
+      "expr": "52-2"
+    }
+  },
+  {
+    "id": "own_g1_q207",
+    "point_id": "own_g1_052",
+    "kind": "arith",
+    "stem": "42 - 10 = （ ）",
+    "answer": 32,
+    "verify": {
+      "kind": "arith",
+      "expr": "42-10"
+    }
+  },
+  {
+    "id": "own_g1_q208",
+    "point_id": "own_g1_052",
+    "kind": "arith",
+    "stem": "小明有 50 元，妈妈又给他 8 元，小明现在一共有几元？",
+    "answer": 58,
+    "verify": {
+      "kind": "arith",
+      "expr": "50+8"
+    }
+  },
+  {
+    "id": "own_g1_q209",
+    "point_id": "own_g1_053",
+    "kind": "choice",
+    "stem": "1 元等于（ ）角。",
+    "options": [
+      20,
+      5,
+      10,
+      100
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        20,
+        5,
+        10,
+        100
+      ],
+      "correct": 2,
+      "rule": "1 元等于 10 角。"
+    }
+  },
+  {
+    "id": "own_g1_q210",
+    "point_id": "own_g1_053",
+    "kind": "choice",
+    "stem": "1 角等于（ ）分。",
+    "options": [
+      100,
+      20,
+      5,
+      10
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        100,
+        20,
+        5,
+        10
+      ],
+      "correct": 3,
+      "rule": "1 角等于 10 分。"
+    }
+  },
+  {
+    "id": "own_g1_q211",
+    "point_id": "own_g1_053",
+    "kind": "choice",
+    "stem": "人民币的单位有（ ）。",
+    "options": [
+      "个、十、百",
+      "元、角、分",
+      "米、厘米",
+      "时、分、秒"
+    ],
+    "answer": "元、角、分",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "个、十、百",
+        "元、角、分",
+        "米、厘米",
+        "时、分、秒"
+      ],
+      "correct": 1,
+      "rule": "人民币的单位是元、角、分。"
+    }
+  },
+  {
+    "id": "own_g1_q212",
+    "point_id": "own_g1_053",
+    "kind": "money_sum",
+    "stem": "1 个 5 角、2 个 1 角，一共是（ ）角。",
+    "answer": 7,
+    "verify": {
+      "kind": "money_sum",
+      "coins": [
+        5,
+        1,
+        1
+      ],
+      "unit": "角"
+    }
+  },
+  {
+    "id": "own_g1_q213",
+    "point_id": "own_g1_054",
+    "kind": "money_convert",
+    "stem": "1 元 = （ ）角。",
+    "answer": 10,
+    "verify": {
+      "kind": "money_convert",
+      "value": 1,
+      "from": "元",
+      "to": "角"
+    }
+  },
+  {
+    "id": "own_g1_q214",
+    "point_id": "own_g1_054",
+    "kind": "money_convert",
+    "stem": "1 角 = （ ）分。",
+    "answer": 10,
+    "verify": {
+      "kind": "money_convert",
+      "value": 1,
+      "from": "角",
+      "to": "分"
+    }
+  },
+  {
+    "id": "own_g1_q215",
+    "point_id": "own_g1_054",
+    "kind": "money_convert",
+    "stem": "2 元 = （ ）角。",
+    "answer": 20,
+    "verify": {
+      "kind": "money_convert",
+      "value": 2,
+      "from": "元",
+      "to": "角"
+    }
+  },
+  {
+    "id": "own_g1_q216",
+    "point_id": "own_g1_054",
+    "kind": "money_convert",
+    "stem": "40 角 = （ ）元。",
+    "answer": 4,
+    "verify": {
+      "kind": "money_convert",
+      "value": 40,
+      "from": "角",
+      "to": "元"
+    }
+  },
+  {
+    "id": "own_g1_q217",
+    "point_id": "own_g1_055",
+    "kind": "money_sum",
+    "stem": "2 个 1 元、1 个 5 元，一共是（ ）元。",
+    "answer": 7,
+    "verify": {
+      "kind": "money_sum",
+      "coins": [
+        1,
+        1,
+        5
+      ],
+      "unit": "元"
+    }
+  },
+  {
+    "id": "own_g1_q218",
+    "point_id": "own_g1_055",
+    "kind": "money_sum",
+    "stem": "1 个 10 角、2 个 5 角，一共是（ ）角。",
+    "answer": 20,
+    "verify": {
+      "kind": "money_sum",
+      "coins": [
+        10,
+        5,
+        5
+      ],
+      "unit": "角"
+    }
+  },
+  {
+    "id": "own_g1_q219",
+    "point_id": "own_g1_055",
+    "kind": "arith",
+    "stem": "小红有 11 张彩纸，用了 5 张，还剩几张彩纸？",
+    "answer": 6,
+    "verify": {
+      "kind": "arith",
+      "expr": "11-5"
+    }
+  },
+  {
+    "id": "own_g1_q220",
+    "point_id": "own_g1_055",
+    "kind": "money_convert",
+    "stem": "3 元 = （ ）分。",
+    "answer": 300,
+    "verify": {
+      "kind": "money_convert",
+      "value": 3,
+      "from": "元",
+      "to": "分"
+    }
+  },
+  {
+    "id": "own_g1_q221",
+    "point_id": "own_g1_056",
+    "kind": "arith",
+    "stem": "30 + 40 = （ ）",
+    "answer": 70,
+    "verify": {
+      "kind": "arith",
+      "expr": "30+40"
+    }
+  },
+  {
+    "id": "own_g1_q222",
+    "point_id": "own_g1_056",
+    "kind": "arith",
+    "stem": "40 - 20 = （ ）",
+    "answer": 20,
+    "verify": {
+      "kind": "arith",
+      "expr": "40-20"
+    }
+  },
+  {
+    "id": "own_g1_q223",
+    "point_id": "own_g1_056",
+    "kind": "arith",
+    "stem": "小明有 30 元，妈妈又给他 40 元，小明现在一共有几元？",
+    "answer": 70,
+    "verify": {
+      "kind": "arith",
+      "expr": "30+40"
+    }
+  },
+  {
+    "id": "own_g1_q224",
+    "point_id": "own_g1_056",
+    "kind": "arith_missing",
+    "stem": "40 + （ ） = 70",
+    "answer": 30,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 40,
+      "b": null,
+      "total": 70,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q225",
+    "point_id": "own_g1_057",
+    "kind": "arith",
+    "stem": "56 + 2 = （ ）",
+    "answer": 58,
+    "verify": {
+      "kind": "arith",
+      "expr": "56+2"
+    }
+  },
+  {
+    "id": "own_g1_q226",
+    "point_id": "own_g1_057",
+    "kind": "arith",
+    "stem": "30 + 20 = （ ）",
+    "answer": 50,
+    "verify": {
+      "kind": "arith",
+      "expr": "30+20"
+    }
+  },
+  {
+    "id": "own_g1_q227",
+    "point_id": "own_g1_057",
+    "kind": "arith",
+    "stem": "果园里上午摘了 72 箱苹果，下午摘了 6 箱，今天一共摘了几箱苹果？",
+    "answer": 78,
+    "verify": {
+      "kind": "arith",
+      "expr": "72+6"
+    }
+  },
+  {
+    "id": "own_g1_q228",
+    "point_id": "own_g1_057",
+    "kind": "arith_missing",
+    "stem": "30 + （ ） = 37",
+    "answer": 7,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 30,
+      "b": null,
+      "total": 37,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q229",
+    "point_id": "own_g1_058",
+    "kind": "arith",
+    "stem": "34 + 7 = （ ）",
+    "answer": 41,
+    "verify": {
+      "kind": "arith",
+      "expr": "34+7"
+    }
+  },
+  {
+    "id": "own_g1_q230",
+    "point_id": "own_g1_058",
+    "kind": "arith",
+    "stem": "66 + 9 = （ ）",
+    "answer": 75,
+    "verify": {
+      "kind": "arith",
+      "expr": "66+9"
+    }
+  },
+  {
+    "id": "own_g1_q231",
+    "point_id": "own_g1_058",
+    "kind": "arith",
+    "stem": "一班做了 66 个灯笼，二班做了 5 个，两个班一共做了几个灯笼？",
+    "answer": 71,
+    "verify": {
+      "kind": "arith",
+      "expr": "66+5"
+    }
+  },
+  {
+    "id": "own_g1_q232",
+    "point_id": "own_g1_058",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：61 ○ 34",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 61,
+      "b": 34
+    }
+  },
+  {
+    "id": "own_g1_q233",
+    "point_id": "own_g1_059",
+    "kind": "arith",
+    "stem": "38 - 6 = （ ）",
+    "answer": 32,
+    "verify": {
+      "kind": "arith",
+      "expr": "38-6"
+    }
+  },
+  {
+    "id": "own_g1_q234",
+    "point_id": "own_g1_059",
+    "kind": "arith",
+    "stem": "95 - 30 = （ ）",
+    "answer": 65,
+    "verify": {
+      "kind": "arith",
+      "expr": "95-30"
+    }
+  },
+  {
+    "id": "own_g1_q235",
+    "point_id": "own_g1_059",
+    "kind": "arith",
+    "stem": "小明有 75 元，买文具花了 4 元，还剩几元？",
+    "answer": 71,
+    "verify": {
+      "kind": "arith",
+      "expr": "75-4"
+    }
+  },
+  {
+    "id": "own_g1_q236",
+    "point_id": "own_g1_059",
+    "kind": "arith_missing",
+    "stem": "42 - （ ） = 41",
+    "answer": 1,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 42,
+      "b": null,
+      "total": 41,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g1_q237",
+    "point_id": "own_g1_060",
+    "kind": "arith",
+    "stem": "74 - 9 = （ ）",
+    "answer": 65,
+    "verify": {
+      "kind": "arith",
+      "expr": "74-9"
+    }
+  },
+  {
+    "id": "own_g1_q238",
+    "point_id": "own_g1_060",
+    "kind": "arith",
+    "stem": "42 - 7 = （ ）",
+    "answer": 35,
+    "verify": {
+      "kind": "arith",
+      "expr": "42-7"
+    }
+  },
+  {
+    "id": "own_g1_q239",
+    "point_id": "own_g1_060",
+    "kind": "arith",
+    "stem": "一共有 90 个气球，飞走了 5 个，还剩几个气球？",
+    "answer": 85,
+    "verify": {
+      "kind": "arith",
+      "expr": "90-5"
+    }
+  },
+  {
+    "id": "own_g1_q240",
+    "point_id": "own_g1_060",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：50 ○ 87",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 50,
+      "b": 87
+    }
+  },
+  {
+    "id": "own_g1_q241",
+    "point_id": "own_g1_061",
+    "kind": "arith",
+    "stem": "60 - （7 + 5） = （ ）",
+    "answer": 48,
+    "verify": {
+      "kind": "arith",
+      "expr": "60-(7+5)"
+    }
+  },
+  {
+    "id": "own_g1_q242",
+    "point_id": "own_g1_061",
+    "kind": "arith",
+    "stem": "40 - （7 - 4） = （ ）",
+    "answer": 37,
+    "verify": {
+      "kind": "arith",
+      "expr": "40-(7-4)"
+    }
+  },
+  {
+    "id": "own_g1_q243",
+    "point_id": "own_g1_061",
+    "kind": "arith",
+    "stem": "一筐鸡蛋有 49 个，第一天卖了 11 个，第二天卖了 4 个，还剩几个鸡蛋？",
+    "answer": 34,
+    "verify": {
+      "kind": "arith",
+      "expr": "49-(11+4)"
+    }
+  },
+  {
+    "id": "own_g1_q244",
+    "point_id": "own_g1_061",
+    "kind": "arith",
+    "stem": "50 - （8 + 7） = （ ）",
+    "answer": 35,
+    "verify": {
+      "kind": "arith",
+      "expr": "50-(8+7)"
+    }
+  },
+  {
+    "id": "own_g1_q245",
+    "point_id": "own_g1_062",
+    "kind": "arith",
+    "stem": "41 + 17 + 8 = （ ）",
+    "answer": 66,
+    "verify": {
+      "kind": "arith",
+      "expr": "41+17+8"
+    }
+  },
+  {
+    "id": "own_g1_q246",
+    "point_id": "own_g1_062",
+    "kind": "arith",
+    "stem": "75 - 21 - 11 = （ ）",
+    "answer": 43,
+    "verify": {
+      "kind": "arith",
+      "expr": "75-21-11"
+    }
+  },
+  {
+    "id": "own_g1_q247",
+    "point_id": "own_g1_062",
+    "kind": "arith",
+    "stem": "72 + 11 - 11 = （ ）",
+    "answer": 72,
+    "verify": {
+      "kind": "arith",
+      "expr": "72+11-11"
+    }
+  },
+  {
+    "id": "own_g1_q248",
+    "point_id": "own_g1_062",
+    "kind": "arith",
+    "stem": "果园里上午摘了 42 箱苹果，下午摘了 23 箱，今天一共摘了几箱苹果？",
+    "answer": 65,
+    "verify": {
+      "kind": "arith",
+      "expr": "42+23"
+    }
+  },
+  {
+    "id": "own_g1_q249",
+    "point_id": "own_g1_063",
+    "kind": "pattern",
+    "stem": "按规律填一填：○ △ ○ △ ○ △，下一个是（ ）。",
+    "answer": "○",
+    "verify": {
+      "kind": "pattern",
+      "cycle": [
+        "○",
+        "△"
+      ],
+      "shown": 6
+    }
+  },
+  {
+    "id": "own_g1_q250",
+    "point_id": "own_g1_063",
+    "kind": "pattern",
+    "stem": "按规律填一填：□ ○ △ □ ○ △ □，下一个是（ ）。",
+    "answer": "○",
+    "verify": {
+      "kind": "pattern",
+      "cycle": [
+        "□",
+        "○",
+        "△"
+      ],
+      "shown": 7
+    }
+  },
+  {
+    "id": "own_g1_q251",
+    "point_id": "own_g1_063",
+    "kind": "pattern",
+    "stem": "按规律填一填：○ ○ △ ○ ○ △ ○ ○，下一个是（ ）。",
+    "answer": "△",
+    "verify": {
+      "kind": "pattern",
+      "cycle": [
+        "○",
+        "○",
+        "△"
+      ],
+      "shown": 8
+    }
+  },
+  {
+    "id": "own_g1_q252",
+    "point_id": "own_g1_063",
+    "kind": "choice_pattern",
+    "stem": "按规律填一填：△ □ △ □ △，下一个是（ ）。",
+    "options": [
+      "□",
+      "△",
+      "▭",
+      "○"
+    ],
+    "answer": "□",
+    "verify": {
+      "kind": "choice_pattern",
+      "cycle": [
+        "△",
+        "□"
+      ],
+      "shown": 5,
+      "options": [
+        "□",
+        "△",
+        "▭",
+        "○"
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g1_q253",
+    "point_id": "own_g1_064",
+    "kind": "sequence",
+    "stem": "按规律填数：6，9，（ ），15，18",
+    "answer": 12,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "missing": 2
+    }
+  },
+  {
+    "id": "own_g1_q254",
+    "point_id": "own_g1_064",
+    "kind": "sequence",
+    "stem": "按规律填数：50，58，66，（ ）",
+    "answer": 74,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        50,
+        58,
+        66,
+        74
+      ],
+      "missing": 3
+    }
+  },
+  {
+    "id": "own_g1_q255",
+    "point_id": "own_g1_064",
+    "kind": "sequence",
+    "stem": "按规律填数：97，95，（ ），91",
+    "answer": 93,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        97,
+        95,
+        93,
+        91
+      ],
+      "missing": 2
+    }
+  },
+  {
+    "id": "own_g1_q256",
+    "point_id": "own_g1_064",
+    "kind": "choice_sequence",
+    "stem": "按规律填数：19，21，23，（ ）",
+    "options": [
+      27,
+      25,
+      23,
+      26
+    ],
+    "answer": 25,
+    "verify": {
+      "kind": "choice_sequence",
+      "terms": [
+        19,
+        21,
+        23,
+        25
+      ],
+      "missing": 3,
+      "options": [
+        27,
+        25,
+        23,
+        26
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g1_q257",
+    "point_id": "own_g1_065",
+    "kind": "pattern",
+    "stem": "按规律填一填：○ △ □ ○ △ □ ○，下一个是（ ）。",
+    "answer": "△",
+    "verify": {
+      "kind": "pattern",
+      "cycle": [
+        "○",
+        "△",
+        "□"
+      ],
+      "shown": 7
+    }
+  },
+  {
+    "id": "own_g1_q258",
+    "point_id": "own_g1_065",
+    "kind": "sequence",
+    "stem": "按规律填数：30，35，（ ），45",
+    "answer": 40,
+    "verify": {
+      "kind": "sequence",
+      "terms": [
+        30,
+        35,
+        40,
+        45
+      ],
+      "missing": 2
+    }
+  },
+  {
+    "id": "own_g1_q259",
+    "point_id": "own_g1_065",
+    "kind": "choice_pattern",
+    "stem": "按规律填一填：○ △ ○ △ ○ △，下一个是（ ）。",
+    "options": [
+      "△",
+      "□",
+      "○",
+      "▭"
+    ],
+    "answer": "○",
+    "verify": {
+      "kind": "choice_pattern",
+      "cycle": [
+        "○",
+        "△"
+      ],
+      "shown": 6,
+      "options": [
+        "△",
+        "□",
+        "○",
+        "▭"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g1_q260",
+    "point_id": "own_g1_065",
+    "kind": "choice_sequence",
+    "stem": "按规律填数：29，31，33，（ ）",
+    "options": [
+      35,
+      37,
+      36,
+      33
+    ],
+    "answer": 35,
+    "verify": {
+      "kind": "choice_sequence",
+      "terms": [
+        29,
+        31,
+        33,
+        35
+      ],
+      "missing": 3,
+      "options": [
+        35,
+        37,
+        36,
+        33
+      ],
+      "correct": 0
+    }
+  }
+]

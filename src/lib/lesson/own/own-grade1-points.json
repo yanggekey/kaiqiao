@@ -1,0 +1,743 @@
+[
+  {
+    "id": "own_g1_001",
+    "name": "数一数",
+    "grade": 1,
+    "volume": "上",
+    "unit": "准备课",
+    "description": "按顺序点数 1 到 10 个物体，说出总数，做到手口一致、不多数、不漏数。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g1_002",
+    "name": "比多少",
+    "grade": 1,
+    "volume": "上",
+    "unit": "准备课",
+    "description": "用一一对应的方法比较两组物体的多少，认识同样多、多、少。",
+    "prerequisites": [
+      "own_g1_001"
+    ]
+  },
+  {
+    "id": "own_g1_003",
+    "name": "上、下",
+    "grade": 1,
+    "volume": "上",
+    "unit": "位置",
+    "description": "认识上和下，能用上、下描述物体的相对位置。",
+    "prerequisites": [
+      "own_g1_001"
+    ]
+  },
+  {
+    "id": "own_g1_004",
+    "name": "前、后",
+    "grade": 1,
+    "volume": "上",
+    "unit": "位置",
+    "description": "认识前和后，能用前、后描述物体的相对位置。",
+    "prerequisites": [
+      "own_g1_003"
+    ]
+  },
+  {
+    "id": "own_g1_005",
+    "name": "左、右",
+    "grade": 1,
+    "volume": "上",
+    "unit": "位置",
+    "description": "认识左和右，能用左、右描述物体的相对位置，分清自己的左手和右手。",
+    "prerequisites": [
+      "own_g1_003"
+    ]
+  },
+  {
+    "id": "own_g1_006",
+    "name": "认识 1～5",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "认识 1 到 5，会数、会读、会写 1～5，知道每个数的含义和顺序。",
+    "prerequisites": [
+      "own_g1_001"
+    ]
+  },
+  {
+    "id": "own_g1_007",
+    "name": "比大小",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "比较 1～5 各数的大小，会用＞、＜、＝表示两个数的大小关系。",
+    "prerequisites": [
+      "own_g1_006"
+    ]
+  },
+  {
+    "id": "own_g1_008",
+    "name": "第几",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "认识序数第几，能从左往右或从右往左数出排在第几个的物体。",
+    "prerequisites": [
+      "own_g1_006"
+    ]
+  },
+  {
+    "id": "own_g1_009",
+    "name": "1～5 的分成",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "知道 2～5 各数可以分成两个较小的数，两个较小的数也可以合成一个较大的数。",
+    "prerequisites": [
+      "own_g1_006"
+    ]
+  },
+  {
+    "id": "own_g1_010",
+    "name": "1～5 的加法",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "理解加法的含义是把两部分合起来，会算 1～5 的加法，和不超过 10。",
+    "prerequisites": [
+      "own_g1_009"
+    ]
+  },
+  {
+    "id": "own_g1_011",
+    "name": "1～5 的减法",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "理解减法的含义是从总数里去掉一部分，会算 1～5 的减法，被减数不超过 10。",
+    "prerequisites": [
+      "own_g1_009"
+    ]
+  },
+  {
+    "id": "own_g1_012",
+    "name": "认识 0",
+    "grade": 1,
+    "volume": "上",
+    "unit": "1～5 的认识和加减法",
+    "description": "认识 0，知道 0 表示一个也没有，也表示起点；会算带 0 的加减法。",
+    "prerequisites": [
+      "own_g1_006"
+    ]
+  },
+  {
+    "id": "own_g1_013",
+    "name": "认识长方体",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识图形（一）",
+    "description": "认识长方体，知道它有平平的长方形面，能从实物中辨认长方体。",
+    "prerequisites": [
+      "own_g1_001"
+    ]
+  },
+  {
+    "id": "own_g1_014",
+    "name": "认识正方体",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识图形（一）",
+    "description": "认识正方体，知道它的每个面都是同样大的正方形，能从实物中辨认正方体。",
+    "prerequisites": [
+      "own_g1_013"
+    ]
+  },
+  {
+    "id": "own_g1_015",
+    "name": "认识圆柱",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识图形（一）",
+    "description": "认识圆柱，知道它上下两个面是圆，侧面可以滚动，能从实物中辨认圆柱。",
+    "prerequisites": [
+      "own_g1_014"
+    ]
+  },
+  {
+    "id": "own_g1_016",
+    "name": "认识球",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识图形（一）",
+    "description": "认识球，知道球圆圆的、可以向任意方向滚动，能从实物中辨认球。",
+    "prerequisites": [
+      "own_g1_015"
+    ]
+  },
+  {
+    "id": "own_g1_017",
+    "name": "立体图形的分类",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识图形（一）",
+    "description": "按形状把长方体、正方体、圆柱和球分一类，数出每类各有几个。",
+    "prerequisites": [
+      "own_g1_013",
+      "own_g1_014",
+      "own_g1_015",
+      "own_g1_016"
+    ]
+  },
+  {
+    "id": "own_g1_018",
+    "name": "认识 6 和 7",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "认识 6 和 7，会数、会读、会写，知道 6 和 7 的分成。",
+    "prerequisites": [
+      "own_g1_006",
+      "own_g1_012"
+    ]
+  },
+  {
+    "id": "own_g1_019",
+    "name": "认识 8 和 9",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "认识 8 和 9，会数、会读、会写，知道 8 和 9 的分成。",
+    "prerequisites": [
+      "own_g1_018"
+    ]
+  },
+  {
+    "id": "own_g1_020",
+    "name": "认识 10",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "认识 10，知道 10 是由 1 个十组成的，会数、会读、会写 10。",
+    "prerequisites": [
+      "own_g1_019"
+    ]
+  },
+  {
+    "id": "own_g1_021",
+    "name": "6～10 的加法",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "会算 6～10 的加法，和不超过 10，能用加法解决简单的实际问题。",
+    "prerequisites": [
+      "own_g1_020",
+      "own_g1_010"
+    ]
+  },
+  {
+    "id": "own_g1_022",
+    "name": "6～10 的减法",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "会算 6～10 的减法，被减数不超过 10，能用减法解决简单的实际问题。",
+    "prerequisites": [
+      "own_g1_021",
+      "own_g1_011"
+    ]
+  },
+  {
+    "id": "own_g1_023",
+    "name": "连加、连减",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "会算三个数连加、连减，按从左往右的顺序一步一步算。",
+    "prerequisites": [
+      "own_g1_021",
+      "own_g1_022"
+    ]
+  },
+  {
+    "id": "own_g1_024",
+    "name": "加减混合",
+    "grade": 1,
+    "volume": "上",
+    "unit": "6～10 的认识和加减法",
+    "description": "会算加减混合算式，按从左往右的顺序算，知道先算的部分可以用横线标出来。",
+    "prerequisites": [
+      "own_g1_023"
+    ]
+  },
+  {
+    "id": "own_g1_025",
+    "name": "11～20 的数数",
+    "grade": 1,
+    "volume": "上",
+    "unit": "11～20 各数的认识",
+    "description": "会数 11 到 20，知道 10 个一是 1 个十，1 个十和几个一合起来是十几。",
+    "prerequisites": [
+      "own_g1_020"
+    ]
+  },
+  {
+    "id": "own_g1_026",
+    "name": "11～20 的读数与写数",
+    "grade": 1,
+    "volume": "上",
+    "unit": "11～20 各数的认识",
+    "description": "会读、会写 11～20 各数，知道十位和个位，十位上是 1 表示 1 个十。",
+    "prerequisites": [
+      "own_g1_025"
+    ]
+  },
+  {
+    "id": "own_g1_027",
+    "name": "10 加几与十几加减",
+    "grade": 1,
+    "volume": "上",
+    "unit": "11～20 各数的认识",
+    "description": "会算 10 加几得十几，十几加几（不进位）和十几减几（不退位）。",
+    "prerequisites": [
+      "own_g1_026",
+      "own_g1_021"
+    ]
+  },
+  {
+    "id": "own_g1_028",
+    "name": "11～20 的大小比较与顺序",
+    "grade": 1,
+    "volume": "上",
+    "unit": "11～20 各数的认识",
+    "description": "会按顺序数 11～20，会比较十几的大小，会用＞、＜、＝表示。",
+    "prerequisites": [
+      "own_g1_026"
+    ]
+  },
+  {
+    "id": "own_g1_029",
+    "name": "认识钟面",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识钟表",
+    "description": "认识钟面：钟面上有 12 个数，有又短又粗的时针和又细又长的分针。",
+    "prerequisites": [
+      "own_g1_001"
+    ]
+  },
+  {
+    "id": "own_g1_030",
+    "name": "认识整时",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识钟表",
+    "description": "认识整时：分针指着 12，时针指着几就是几时。",
+    "prerequisites": [
+      "own_g1_029"
+    ]
+  },
+  {
+    "id": "own_g1_031",
+    "name": "认识半时",
+    "grade": 1,
+    "volume": "上",
+    "unit": "认识钟表",
+    "description": "认识半时：分针指着 6，时针走过几就是几时半。",
+    "prerequisites": [
+      "own_g1_030"
+    ]
+  },
+  {
+    "id": "own_g1_032",
+    "name": "9 加几",
+    "grade": 1,
+    "volume": "上",
+    "unit": "20 以内的进位加法",
+    "description": "用凑十法算 9 加几：把另一个加数分成 1 和几，9 加 1 得 10，再加剩下的几。",
+    "prerequisites": [
+      "own_g1_027",
+      "own_g1_023"
+    ]
+  },
+  {
+    "id": "own_g1_033",
+    "name": "8、7、6 加几",
+    "grade": 1,
+    "volume": "上",
+    "unit": "20 以内的进位加法",
+    "description": "用凑十法算 8、7、6 加几，把加数凑成 10 再加剩下的数。",
+    "prerequisites": [
+      "own_g1_032"
+    ]
+  },
+  {
+    "id": "own_g1_034",
+    "name": "5、4、3、2 加几",
+    "grade": 1,
+    "volume": "上",
+    "unit": "20 以内的进位加法",
+    "description": "用凑十法算 5、4、3、2 加几，也可以用交换加数位置的方法算得更快。",
+    "prerequisites": [
+      "own_g1_033"
+    ]
+  },
+  {
+    "id": "own_g1_035",
+    "name": "20 以内进位加法的应用",
+    "grade": 1,
+    "volume": "上",
+    "unit": "20 以内的进位加法",
+    "description": "用 20 以内的进位加法解决求一共是多少的实际问题。",
+    "prerequisites": [
+      "own_g1_034"
+    ]
+  },
+  {
+    "id": "own_g1_036",
+    "name": "认识长方形",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "认识长方形，知道它有四条边，对边一样长，四个角都是直角；长方体的面是长方形。",
+    "prerequisites": [
+      "own_g1_013"
+    ]
+  },
+  {
+    "id": "own_g1_037",
+    "name": "认识正方形",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "认识正方形，知道它的四条边都一样长，四个角都是直角；正方体的面是正方形。",
+    "prerequisites": [
+      "own_g1_014",
+      "own_g1_036"
+    ]
+  },
+  {
+    "id": "own_g1_038",
+    "name": "认识平行四边形",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "认识平行四边形，知道它有四条边，对边一样长，样子像被推斜了的长方形。",
+    "prerequisites": [
+      "own_g1_036"
+    ]
+  },
+  {
+    "id": "own_g1_039",
+    "name": "认识三角形",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "认识三角形，知道它有三条边、三个角，能从实物和图形中辨认三角形。",
+    "prerequisites": [
+      "own_g1_036"
+    ]
+  },
+  {
+    "id": "own_g1_040",
+    "name": "认识圆",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "认识圆，知道圆圆的、没有角，圆柱的底面和球的切面都是圆。",
+    "prerequisites": [
+      "own_g1_015",
+      "own_g1_016"
+    ]
+  },
+  {
+    "id": "own_g1_041",
+    "name": "平面图形的拼组",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识图形（二）",
+    "description": "用长方形、正方形、平行四边形、三角形和圆拼出新的图形，数出用了几个图形。",
+    "prerequisites": [
+      "own_g1_036",
+      "own_g1_037",
+      "own_g1_038",
+      "own_g1_039",
+      "own_g1_040"
+    ]
+  },
+  {
+    "id": "own_g1_042",
+    "name": "十几减 9",
+    "grade": 1,
+    "volume": "下",
+    "unit": "20 以内的退位减法",
+    "description": "用破十法算十几减 9：把十几分成 10 和几，先用 10 减 9 得 1，再加剩下的几。",
+    "prerequisites": [
+      "own_g1_027",
+      "own_g1_034"
+    ]
+  },
+  {
+    "id": "own_g1_043",
+    "name": "十几减 8、7、6",
+    "grade": 1,
+    "volume": "下",
+    "unit": "20 以内的退位减法",
+    "description": "用破十法算十几减 8、7、6，也可以用想加算减的方法。",
+    "prerequisites": [
+      "own_g1_042"
+    ]
+  },
+  {
+    "id": "own_g1_044",
+    "name": "十几减 5、4、3、2",
+    "grade": 1,
+    "volume": "下",
+    "unit": "20 以内的退位减法",
+    "description": "用破十法或想加算减算十几减 5、4、3、2。",
+    "prerequisites": [
+      "own_g1_043"
+    ]
+  },
+  {
+    "id": "own_g1_045",
+    "name": "20 以内退位减法的应用",
+    "grade": 1,
+    "volume": "下",
+    "unit": "20 以内的退位减法",
+    "description": "用 20 以内的退位减法解决求还剩多少、多多少、少多少的实际问题。",
+    "prerequisites": [
+      "own_g1_044"
+    ]
+  },
+  {
+    "id": "own_g1_046",
+    "name": "按单一标准分类",
+    "grade": 1,
+    "volume": "下",
+    "unit": "分类与整理",
+    "description": "按一个标准把物体分成两类，例如按形状分、按颜色分、按种类分。",
+    "prerequisites": [
+      "own_g1_001",
+      "own_g1_017"
+    ]
+  },
+  {
+    "id": "own_g1_047",
+    "name": "按不同标准分类与整理",
+    "grade": 1,
+    "volume": "下",
+    "unit": "分类与整理",
+    "description": "同一组物体可以按不同标准分类，分类后整理记录，数出每类各有几个。",
+    "prerequisites": [
+      "own_g1_046"
+    ]
+  },
+  {
+    "id": "own_g1_048",
+    "name": "100 以内数的数数",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内数的认识",
+    "description": "会数 100 以内的数，知道 10 个十是 100，几十里面有几个十。",
+    "prerequisites": [
+      "own_g1_025"
+    ]
+  },
+  {
+    "id": "own_g1_049",
+    "name": "100 以内数的读数与写数",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内数的认识",
+    "description": "会读、会写 100 以内的数，知道十位和个位，十位上的数表示几个十。",
+    "prerequisites": [
+      "own_g1_048"
+    ]
+  },
+  {
+    "id": "own_g1_050",
+    "name": "100 以内数的顺序",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内数的认识",
+    "description": "会按顺序数 100 以内的数，会填百数表，知道相邻两数的关系。",
+    "prerequisites": [
+      "own_g1_049"
+    ]
+  },
+  {
+    "id": "own_g1_051",
+    "name": "100 以内数的大小比较",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内数的认识",
+    "description": "会比较 100 以内数的大小，先看十位，十位相同再看个位。",
+    "prerequisites": [
+      "own_g1_050"
+    ]
+  },
+  {
+    "id": "own_g1_052",
+    "name": "整十数加一位数与相应的减法",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内数的认识",
+    "description": "会算整十数加一位数得几十几，以及几十几减整十数、几十几减一位数。",
+    "prerequisites": [
+      "own_g1_049",
+      "own_g1_027"
+    ]
+  },
+  {
+    "id": "own_g1_053",
+    "name": "认识人民币",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识人民币",
+    "description": "认识人民币的单位元、角、分，认识 1 元、5 角、1 角等常见面值。",
+    "prerequisites": [
+      "own_g1_048"
+    ]
+  },
+  {
+    "id": "own_g1_054",
+    "name": "元、角、分的换算",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识人民币",
+    "description": "知道 1 元等于 10 角，1 角等于 10 分，会在元、角、分之间换算。",
+    "prerequisites": [
+      "own_g1_053"
+    ]
+  },
+  {
+    "id": "own_g1_055",
+    "name": "人民币的简单计算",
+    "grade": 1,
+    "volume": "下",
+    "unit": "认识人民币",
+    "description": "会算几元几角的加减，会解决买东西、付钱、找零的简单问题。",
+    "prerequisites": [
+      "own_g1_054",
+      "own_g1_052"
+    ]
+  },
+  {
+    "id": "own_g1_056",
+    "name": "整十数加、减整十数",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算整十数加、减整十数，几十加几十、几十减几十，结果是整十数。",
+    "prerequisites": [
+      "own_g1_052",
+      "own_g1_048"
+    ]
+  },
+  {
+    "id": "own_g1_057",
+    "name": "两位数加一位数、整十数（不进位）",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算两位数加一位数（不进位）和两位数加整十数，相同数位对齐再加。",
+    "prerequisites": [
+      "own_g1_056"
+    ]
+  },
+  {
+    "id": "own_g1_058",
+    "name": "两位数加一位数（进位）",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算两位数加一位数（进位），个位满十向十位进一。",
+    "prerequisites": [
+      "own_g1_057",
+      "own_g1_034"
+    ]
+  },
+  {
+    "id": "own_g1_059",
+    "name": "两位数减一位数、整十数（不退位）",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算两位数减一位数（不退位）和两位数减整十数，相同数位对齐再减。",
+    "prerequisites": [
+      "own_g1_056"
+    ]
+  },
+  {
+    "id": "own_g1_060",
+    "name": "两位数减一位数（退位）",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算两位数减一位数（退位），个位不够减时从十位退一当十。",
+    "prerequisites": [
+      "own_g1_059",
+      "own_g1_044"
+    ]
+  },
+  {
+    "id": "own_g1_061",
+    "name": "小括号",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "认识小括号，知道有小括号的算式要先算括号里面的。",
+    "prerequisites": [
+      "own_g1_057",
+      "own_g1_059"
+    ]
+  },
+  {
+    "id": "own_g1_062",
+    "name": "连加、连减与加减混合（100 以内）",
+    "grade": 1,
+    "volume": "下",
+    "unit": "100 以内的加法和减法（一）",
+    "description": "会算 100 以内的连加、连减和加减混合算式，按从左往右的顺序算。",
+    "prerequisites": [
+      "own_g1_058",
+      "own_g1_060",
+      "own_g1_061"
+    ]
+  },
+  {
+    "id": "own_g1_063",
+    "name": "图形的排列规律",
+    "grade": 1,
+    "volume": "下",
+    "unit": "找规律",
+    "description": "发现图形按一定顺序重复排列的规律，接着画出下一个图形。",
+    "prerequisites": [
+      "own_g1_041",
+      "own_g1_047"
+    ]
+  },
+  {
+    "id": "own_g1_064",
+    "name": "数字的排列规律",
+    "grade": 1,
+    "volume": "下",
+    "unit": "找规律",
+    "description": "发现数的排列规律（每次加几或减几），按规律接着写出后面的数。",
+    "prerequisites": [
+      "own_g1_050",
+      "own_g1_051"
+    ]
+  },
+  {
+    "id": "own_g1_065",
+    "name": "综合规律与应用",
+    "grade": 1,
+    "volume": "下",
+    "unit": "找规律",
+    "description": "综合运用图形规律和数字规律，找出缺失的一项并说明理由。",
+    "prerequisites": [
+      "own_g1_063",
+      "own_g1_064"
+    ]
+  }
+]

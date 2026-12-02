@@ -1,0 +1,5543 @@
+[
+  {
+    "id": "own_g4_q001",
+    "point_id": "own_g4_001",
+    "kind": "choice",
+    "stem": "从右边起，第 5 位是（ ）位。",
+    "options": [
+      "千",
+      "万",
+      "十万",
+      "百万"
+    ],
+    "answer": "万",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "千",
+        "万",
+        "十万",
+        "百万"
+      ],
+      "correct": 1,
+      "rule": "从右边起，第 5 位是万位。"
+    }
+  },
+  {
+    "id": "own_g4_q002",
+    "point_id": "own_g4_001",
+    "kind": "choice",
+    "stem": "10 个一百万是（ ）。",
+    "options": [
+      "一百万",
+      "一亿",
+      "十万",
+      "一千万"
+    ],
+    "answer": "一千万",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一百万",
+        "一亿",
+        "十万",
+        "一千万"
+      ],
+      "correct": 3,
+      "rule": "10 个一百万是一千万。"
+    }
+  },
+  {
+    "id": "own_g4_q003",
+    "point_id": "own_g4_001",
+    "kind": "choice",
+    "stem": "千万位的计数单位是（ ）。",
+    "options": [
+      "百万",
+      "亿",
+      "千万",
+      "十万"
+    ],
+    "answer": "千万",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "百万",
+        "亿",
+        "千万",
+        "十万"
+      ],
+      "correct": 2,
+      "rule": "千万位的计数单位是千万。"
+    }
+  },
+  {
+    "id": "own_g4_q004",
+    "point_id": "own_g4_001",
+    "kind": "choice",
+    "stem": "100 个一万是（ ）。",
+    "options": [
+      "一百万",
+      "十万",
+      "一千万",
+      "一亿"
+    ],
+    "answer": "一百万",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一百万",
+        "十万",
+        "一千万",
+        "一亿"
+      ],
+      "correct": 0,
+      "rule": "100 个一万是一百万。"
+    }
+  },
+  {
+    "id": "own_g4_q005",
+    "point_id": "own_g4_002",
+    "kind": "bignum_read",
+    "stem": "68780 读作（ ）。",
+    "answer": "六万八千七百八十",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 68780
+    }
+  },
+  {
+    "id": "own_g4_q006",
+    "point_id": "own_g4_002",
+    "kind": "bignum_read",
+    "stem": "714918 读作（ ）。",
+    "answer": "七十一万四千九百一十八",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 714918
+    }
+  },
+  {
+    "id": "own_g4_q007",
+    "point_id": "own_g4_002",
+    "kind": "bignum_read",
+    "stem": "1006937 读作（ ）。",
+    "answer": "一百万六千九百三十七",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 1006937
+    }
+  },
+  {
+    "id": "own_g4_q008",
+    "point_id": "own_g4_002",
+    "kind": "bignum_read",
+    "stem": "25134890 读作（ ）。",
+    "answer": "二千五百一十三万四千八百九十",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 25134890
+    }
+  },
+  {
+    "id": "own_g4_q009",
+    "point_id": "own_g4_003",
+    "kind": "write",
+    "stem": "九万三千七百三十八写作（ ）。",
+    "answer": "93738",
+    "verify": {
+      "kind": "write",
+      "num": 93738
+    }
+  },
+  {
+    "id": "own_g4_q010",
+    "point_id": "own_g4_003",
+    "kind": "write",
+    "stem": "四十万五千五百二十七写作（ ）。",
+    "answer": "405527",
+    "verify": {
+      "kind": "write",
+      "num": 405527
+    }
+  },
+  {
+    "id": "own_g4_q011",
+    "point_id": "own_g4_003",
+    "kind": "write",
+    "stem": "四百二十九万五千六百写作（ ）。",
+    "answer": "4295600",
+    "verify": {
+      "kind": "write",
+      "num": 4295600
+    }
+  },
+  {
+    "id": "own_g4_q012",
+    "point_id": "own_g4_003",
+    "kind": "write",
+    "stem": "八千四百六十万八千九百零一写作（ ）。",
+    "answer": "84608901",
+    "verify": {
+      "kind": "write",
+      "num": 84608901
+    }
+  },
+  {
+    "id": "own_g4_q013",
+    "point_id": "own_g4_004",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：55040549 ○ 56105229",
+    "answer": "<",
+    "verify": {
+      "kind": "compare",
+      "a": 55040549,
+      "b": 56105229
+    }
+  },
+  {
+    "id": "own_g4_q014",
+    "point_id": "own_g4_004",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：7068922 ○ 2404799",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 7068922,
+      "b": 2404799
+    }
+  },
+  {
+    "id": "own_g4_q015",
+    "point_id": "own_g4_004",
+    "kind": "choice_compare",
+    "stem": "在○里填上＞、＜或＝：964448 ○ 684169",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "answer": ">",
+    "verify": {
+      "kind": "choice_compare",
+      "a": 964448,
+      "b": 684169,
+      "options": [
+        ">",
+        "<",
+        "="
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g4_q016",
+    "point_id": "own_g4_004",
+    "kind": "choice",
+    "stem": "下面各数中，最大的是（ ）。",
+    "options": [
+      40333,
+      41643,
+      28163,
+      99403
+    ],
+    "answer": 99403,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        40333,
+        41643,
+        28163,
+        99403
+      ],
+      "correct": 3,
+      "rule": "从大到小排列：99403＞41643＞40333＞28163，最大的是 99403。"
+    }
+  },
+  {
+    "id": "own_g4_q017",
+    "point_id": "own_g4_005",
+    "kind": "rewrite_unit",
+    "stem": "2480000 = （ ）万。",
+    "answer": 248,
+    "verify": {
+      "kind": "rewrite_unit",
+      "num": 2480000,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q018",
+    "point_id": "own_g4_005",
+    "kind": "rewrite_unit",
+    "stem": "58270000 = （ ）万。",
+    "answer": 5827,
+    "verify": {
+      "kind": "rewrite_unit",
+      "num": 58270000,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q019",
+    "point_id": "own_g4_005",
+    "kind": "choice",
+    "stem": "把 300000 改写成用“万”作单位的数是（ ）。",
+    "options": [
+      3,
+      3000,
+      30,
+      300
+    ],
+    "answer": 30,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        3000,
+        30,
+        300
+      ],
+      "correct": 2,
+      "rule": "300000 末尾去掉 4 个 0，再写上“万”字，是 30 万。"
+    }
+  },
+  {
+    "id": "own_g4_q020",
+    "point_id": "own_g4_005",
+    "kind": "rewrite_unit",
+    "stem": "2630000 = （ ）万。",
+    "answer": 263,
+    "verify": {
+      "kind": "rewrite_unit",
+      "num": 2630000,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q021",
+    "point_id": "own_g4_006",
+    "kind": "approx",
+    "stem": "32798 省略万位后面的尾数，约是（ ）万。",
+    "answer": 3,
+    "verify": {
+      "kind": "approx",
+      "num": 32798,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q022",
+    "point_id": "own_g4_006",
+    "kind": "approx",
+    "stem": "447149 省略万位后面的尾数，约是（ ）万。",
+    "answer": 45,
+    "verify": {
+      "kind": "approx",
+      "num": 447149,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q023",
+    "point_id": "own_g4_006",
+    "kind": "approx",
+    "stem": "813081 省略万位后面的尾数，约是（ ）万。",
+    "answer": 81,
+    "verify": {
+      "kind": "approx",
+      "num": 813081,
+      "unit": "万"
+    }
+  },
+  {
+    "id": "own_g4_q024",
+    "point_id": "own_g4_006",
+    "kind": "choice",
+    "stem": "29654 省略万位后面的尾数，约是（ ）万。",
+    "options": [
+      3,
+      30,
+      2,
+      29
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        30,
+        2,
+        29
+      ],
+      "correct": 0,
+      "rule": "29654 的千位是 9，大于 5，要向前一位进 1，约是 3 万。"
+    }
+  },
+  {
+    "id": "own_g4_q025",
+    "point_id": "own_g4_007",
+    "kind": "bignum_read",
+    "stem": "446231707 读作（ ）。",
+    "answer": "四亿四千六百二十三万一千七百零七",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 446231707
+    }
+  },
+  {
+    "id": "own_g4_q026",
+    "point_id": "own_g4_007",
+    "kind": "bignum_read",
+    "stem": "3930587165 读作（ ）。",
+    "answer": "三十九亿三千零五十八万七千一百六十五",
+    "verify": {
+      "kind": "bignum_read",
+      "num": 3930587165
+    }
+  },
+  {
+    "id": "own_g4_q027",
+    "point_id": "own_g4_007",
+    "kind": "write",
+    "stem": "七亿零四十六万一千四百九十六写作（ ）。",
+    "answer": "700461496",
+    "verify": {
+      "kind": "write",
+      "num": 700461496
+    }
+  },
+  {
+    "id": "own_g4_q028",
+    "point_id": "own_g4_007",
+    "kind": "write",
+    "stem": "九百六十亿二千五百五十万九千六百九十二写作（ ）。",
+    "answer": "96025509692",
+    "verify": {
+      "kind": "write",
+      "num": 96025509692
+    }
+  },
+  {
+    "id": "own_g4_q029",
+    "point_id": "own_g4_008",
+    "kind": "choice",
+    "stem": "1 公顷等于（ ）平方米。",
+    "options": [
+      100000,
+      100,
+      10000,
+      1000
+    ],
+    "answer": 10000,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        100000,
+        100,
+        10000,
+        1000
+      ],
+      "correct": 2,
+      "rule": "1 公顷等于 10000 平方米。"
+    }
+  },
+  {
+    "id": "own_g4_q030",
+    "point_id": "own_g4_008",
+    "kind": "choice",
+    "stem": "边长是 100 米的正方形，面积是（ ）公顷。",
+    "options": [
+      10000,
+      10,
+      1,
+      100
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10000,
+        10,
+        1,
+        100
+      ],
+      "correct": 2,
+      "rule": "边长 100 米的正方形面积是 10000 平方米，也就是 1 公顷。"
+    }
+  },
+  {
+    "id": "own_g4_q031",
+    "point_id": "own_g4_008",
+    "kind": "choice",
+    "stem": "计量一块菜地的面积，一般用（ ）作单位。",
+    "options": [
+      "公顷",
+      "平方千米",
+      "米",
+      "平方米"
+    ],
+    "answer": "公顷",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "公顷",
+        "平方千米",
+        "米",
+        "平方米"
+      ],
+      "correct": 0,
+      "rule": "计量菜地、果园等比较大的土地面积，一般用公顷作单位。"
+    }
+  },
+  {
+    "id": "own_g4_q032",
+    "point_id": "own_g4_008",
+    "kind": "unit_convert",
+    "stem": "4 公顷 = （ ）平方米。",
+    "answer": 40000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4,
+      "from": "公顷",
+      "to": "平方米",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q033",
+    "point_id": "own_g4_009",
+    "kind": "choice",
+    "stem": "1 平方千米等于（ ）公顷。",
+    "options": [
+      10000,
+      100,
+      10,
+      1000
+    ],
+    "answer": 100,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10000,
+        100,
+        10,
+        1000
+      ],
+      "correct": 1,
+      "rule": "1 平方千米等于 100 公顷。"
+    }
+  },
+  {
+    "id": "own_g4_q034",
+    "point_id": "own_g4_009",
+    "kind": "choice",
+    "stem": "边长是 1 千米的正方形，面积是（ ）平方千米。",
+    "options": [
+      1000,
+      100,
+      10,
+      1
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1000,
+        100,
+        10,
+        1
+      ],
+      "correct": 3,
+      "rule": "边长 1 千米的正方形面积是 1 平方千米。"
+    }
+  },
+  {
+    "id": "own_g4_q035",
+    "point_id": "own_g4_009",
+    "kind": "choice",
+    "stem": "计量一个省的土地面积，一般用（ ）作单位。",
+    "options": [
+      "平方千米",
+      "公顷",
+      "千米",
+      "平方米"
+    ],
+    "answer": "平方千米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "平方千米",
+        "公顷",
+        "千米",
+        "平方米"
+      ],
+      "correct": 0,
+      "rule": "计量省、市等很大的土地面积，一般用平方千米作单位。"
+    }
+  },
+  {
+    "id": "own_g4_q036",
+    "point_id": "own_g4_009",
+    "kind": "unit_convert",
+    "stem": "1 平方千米 = （ ）公顷。",
+    "answer": 100,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 1,
+      "from": "平方千米",
+      "to": "公顷",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q037",
+    "point_id": "own_g4_010",
+    "kind": "unit_convert",
+    "stem": "6 公顷 = （ ）平方米。",
+    "answer": 60000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 6,
+      "from": "公顷",
+      "to": "平方米",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q038",
+    "point_id": "own_g4_010",
+    "kind": "unit_convert",
+    "stem": "30000 平方米 = （ ）公顷。",
+    "answer": 3,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 30000,
+      "from": "平方米",
+      "to": "公顷",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q039",
+    "point_id": "own_g4_010",
+    "kind": "unit_convert",
+    "stem": "8 平方千米 = （ ）公顷。",
+    "answer": 800,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 8,
+      "from": "平方千米",
+      "to": "公顷",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q040",
+    "point_id": "own_g4_010",
+    "kind": "unit_convert",
+    "stem": "200 公顷 = （ ）平方千米。",
+    "answer": 2,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 200,
+      "from": "公顷",
+      "to": "平方千米",
+      "rates": {
+        "平方米": 1,
+        "公顷": 10000,
+        "平方千米": 1000000
+      }
+    }
+  },
+  {
+    "id": "own_g4_q041",
+    "point_id": "own_g4_011",
+    "kind": "choice",
+    "stem": "直线（ ）端点。",
+    "options": [
+      "有无数个",
+      "有 1 个",
+      "有 2 个",
+      "没有"
+    ],
+    "answer": "没有",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "有无数个",
+        "有 1 个",
+        "有 2 个",
+        "没有"
+      ],
+      "correct": 3,
+      "rule": "直线没有端点，向两端无限延长。"
+    }
+  },
+  {
+    "id": "own_g4_q042",
+    "point_id": "own_g4_011",
+    "kind": "choice",
+    "stem": "射线有（ ）个端点。",
+    "options": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "correct": 1,
+      "rule": "射线有一个端点，向一端无限延长。"
+    }
+  },
+  {
+    "id": "own_g4_q043",
+    "point_id": "own_g4_011",
+    "kind": "choice",
+    "stem": "线段有（ ）个端点。",
+    "options": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "correct": 0,
+      "rule": "线段有两个端点，可以量出长度。"
+    }
+  },
+  {
+    "id": "own_g4_q044",
+    "point_id": "own_g4_011",
+    "kind": "choice",
+    "stem": "把线段向一端无限延长，就得到一条（ ）。",
+    "options": [
+      "线段",
+      "角",
+      "直线",
+      "射线"
+    ],
+    "answer": "射线",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "线段",
+        "角",
+        "直线",
+        "射线"
+      ],
+      "correct": 3,
+      "rule": "把线段向一端无限延长，就得到一条射线。"
+    }
+  },
+  {
+    "id": "own_g4_q045",
+    "point_id": "own_g4_012",
+    "kind": "choice",
+    "stem": "角的度量单位是（ ）。",
+    "options": [
+      "厘米",
+      "米",
+      "千克",
+      "度"
+    ],
+    "answer": "度",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "厘米",
+        "米",
+        "千克",
+        "度"
+      ],
+      "correct": 3,
+      "rule": "角的度量单位是度，用符号“°”表示。"
+    }
+  },
+  {
+    "id": "own_g4_q046",
+    "point_id": "own_g4_012",
+    "kind": "choice",
+    "stem": "把半圆平均分成 180 等份，每一份所对的角是（ ）。",
+    "options": [
+      "1°",
+      "180°",
+      "90°",
+      "10°"
+    ],
+    "answer": "1°",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "1°",
+        "180°",
+        "90°",
+        "10°"
+      ],
+      "correct": 0,
+      "rule": "把半圆平均分成 180 份，每一份所对的角是 1°。"
+    }
+  },
+  {
+    "id": "own_g4_q047",
+    "point_id": "own_g4_012",
+    "kind": "choice",
+    "stem": "角的大小与（ ）有关。",
+    "options": [
+      "边的长短",
+      "两条边张开的大小",
+      "边的粗细",
+      "角的位置"
+    ],
+    "answer": "两条边张开的大小",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "边的长短",
+        "两条边张开的大小",
+        "边的粗细",
+        "角的位置"
+      ],
+      "correct": 1,
+      "rule": "角的大小与两条边张开的大小有关，与边的长短无关。"
+    }
+  },
+  {
+    "id": "own_g4_q048",
+    "point_id": "own_g4_012",
+    "kind": "choice",
+    "stem": "角的两条边越长，角就（ ）。",
+    "options": [
+      "越大",
+      "越小",
+      "不变",
+      "无法确定"
+    ],
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "越大",
+        "越小",
+        "不变",
+        "无法确定"
+      ],
+      "correct": 2,
+      "rule": "角的大小与边的长短无关，边越长角的大小不变。"
+    }
+  },
+  {
+    "id": "own_g4_q049",
+    "point_id": "own_g4_013",
+    "kind": "angle_read",
+    "stem": "量角器上，角的一边与 0° 刻度线重合，另一边指着 45°，这个角是（ ）度。",
+    "answer": 45,
+    "verify": {
+      "kind": "angle_read",
+      "deg": 45
+    }
+  },
+  {
+    "id": "own_g4_q050",
+    "point_id": "own_g4_013",
+    "kind": "angle_read",
+    "stem": "量角器上，角的一边与 0° 刻度线重合，另一边指着 160°，这个角是（ ）度。",
+    "answer": 160,
+    "verify": {
+      "kind": "angle_read",
+      "deg": 160
+    }
+  },
+  {
+    "id": "own_g4_q051",
+    "point_id": "own_g4_013",
+    "kind": "choice",
+    "stem": "用量角器量角时，角的顶点要与量角器的（ ）重合。",
+    "options": [
+      "外圈刻度",
+      "0 刻度线",
+      "中心点",
+      "内圈刻度"
+    ],
+    "answer": "中心点",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "外圈刻度",
+        "0 刻度线",
+        "中心点",
+        "内圈刻度"
+      ],
+      "correct": 2,
+      "rule": "量角时，角的顶点与量角器的中心点重合。"
+    }
+  },
+  {
+    "id": "own_g4_q052",
+    "point_id": "own_g4_013",
+    "kind": "choice",
+    "stem": "用量角器量角时，角的一条边要与量角器的（ ）重合。",
+    "options": [
+      "中心点",
+      "0 刻度线",
+      "180° 刻度线",
+      "90° 刻度线"
+    ],
+    "answer": "0 刻度线",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "中心点",
+        "0 刻度线",
+        "180° 刻度线",
+        "90° 刻度线"
+      ],
+      "correct": 1,
+      "rule": "量角时，角的一条边与量角器的 0 刻度线重合。"
+    }
+  },
+  {
+    "id": "own_g4_q053",
+    "point_id": "own_g4_014",
+    "kind": "angle_type",
+    "stem": "一个角是 45°，它是（ ）。",
+    "answer": "锐角",
+    "verify": {
+      "kind": "angle_type",
+      "deg": 45
+    }
+  },
+  {
+    "id": "own_g4_q054",
+    "point_id": "own_g4_014",
+    "kind": "angle_type",
+    "stem": "一个角是 150°，它是（ ）。",
+    "answer": "钝角",
+    "verify": {
+      "kind": "angle_type",
+      "deg": 150
+    }
+  },
+  {
+    "id": "own_g4_q055",
+    "point_id": "own_g4_014",
+    "kind": "angle_type",
+    "stem": "一个角是 90°，它是（ ）。",
+    "answer": "直角",
+    "verify": {
+      "kind": "angle_type",
+      "deg": 90
+    }
+  },
+  {
+    "id": "own_g4_q056",
+    "point_id": "own_g4_014",
+    "kind": "angle_type",
+    "stem": "一个角是 360°，它是（ ）。",
+    "answer": "周角",
+    "verify": {
+      "kind": "angle_type",
+      "deg": 360
+    }
+  },
+  {
+    "id": "own_g4_q057",
+    "point_id": "own_g4_015",
+    "kind": "choice",
+    "stem": "画一个 60° 的角，第一步是画（ ）。",
+    "options": [
+      "一条直线",
+      "一条射线",
+      "一个点",
+      "一个圆"
+    ],
+    "answer": "一条射线",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一条直线",
+        "一条射线",
+        "一个点",
+        "一个圆"
+      ],
+      "correct": 1,
+      "rule": "画角时，先画一条射线作为角的一条边。"
+    }
+  },
+  {
+    "id": "own_g4_q058",
+    "point_id": "own_g4_015",
+    "kind": "choice",
+    "stem": "用量角器画 120° 的角时，要在量角器（ ）° 的刻度线的地方点一个点。",
+    "options": [
+      60,
+      120,
+      90,
+      30
+    ],
+    "answer": 120,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        60,
+        120,
+        90,
+        30
+      ],
+      "correct": 1,
+      "rule": "画 120° 的角，在 120° 刻度线处点一个点。"
+    }
+  },
+  {
+    "id": "own_g4_q059",
+    "point_id": "own_g4_015",
+    "kind": "choice",
+    "stem": "画角时，量角器的中心点要与角的（ ）重合。",
+    "options": [
+      "顶点",
+      "0 刻度线",
+      "端点",
+      "边"
+    ],
+    "answer": "顶点",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "顶点",
+        "0 刻度线",
+        "端点",
+        "边"
+      ],
+      "correct": 0,
+      "rule": "画角时，量角器的中心点与角的顶点重合。"
+    }
+  },
+  {
+    "id": "own_g4_q060",
+    "point_id": "own_g4_015",
+    "kind": "angle_add",
+    "stem": "把一个 60° 的角和一个 34° 的角拼在一起，拼成的角是（ ）°。",
+    "answer": 94,
+    "verify": {
+      "kind": "angle_add",
+      "a": 60,
+      "b": 34
+    }
+  },
+  {
+    "id": "own_g4_q061",
+    "point_id": "own_g4_016",
+    "kind": "arith",
+    "stem": "200 × 10 = （ ）",
+    "answer": 2000,
+    "verify": {
+      "kind": "arith",
+      "expr": "200*10"
+    }
+  },
+  {
+    "id": "own_g4_q062",
+    "point_id": "own_g4_016",
+    "kind": "arith",
+    "stem": "300 × 20 = （ ）",
+    "answer": 6000,
+    "verify": {
+      "kind": "arith",
+      "expr": "300*20"
+    }
+  },
+  {
+    "id": "own_g4_q063",
+    "point_id": "own_g4_016",
+    "kind": "arith",
+    "stem": "一本字典有 200 页，30 本字典一共有几页？",
+    "answer": 6000,
+    "verify": {
+      "kind": "arith",
+      "expr": "200*30"
+    }
+  },
+  {
+    "id": "own_g4_q064",
+    "point_id": "own_g4_016",
+    "kind": "arith",
+    "stem": "400 × 40 = （ ）",
+    "answer": 16000,
+    "verify": {
+      "kind": "arith",
+      "expr": "400*40"
+    }
+  },
+  {
+    "id": "own_g4_q065",
+    "point_id": "own_g4_017",
+    "kind": "arith",
+    "stem": "221 × 11 = （ ）",
+    "answer": 2431,
+    "verify": {
+      "kind": "arith",
+      "expr": "221*11"
+    }
+  },
+  {
+    "id": "own_g4_q066",
+    "point_id": "own_g4_017",
+    "kind": "arith",
+    "stem": "635 × 11 = （ ）",
+    "answer": 6985,
+    "verify": {
+      "kind": "arith",
+      "expr": "635*11"
+    }
+  },
+  {
+    "id": "own_g4_q067",
+    "point_id": "own_g4_017",
+    "kind": "arith",
+    "stem": "一辆卡车一次运 220 袋大米，运 12 次一共运了几袋大米？",
+    "answer": 2640,
+    "verify": {
+      "kind": "arith",
+      "expr": "220*12"
+    }
+  },
+  {
+    "id": "own_g4_q068",
+    "point_id": "own_g4_017",
+    "kind": "arith_missing",
+    "stem": "727 × （ ） = 18902",
+    "answer": 26,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 727,
+      "b": null,
+      "total": 18902,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g4_q069",
+    "point_id": "own_g4_018",
+    "kind": "arith",
+    "stem": "467 × 16 = （ ）",
+    "answer": 7472,
+    "verify": {
+      "kind": "arith",
+      "expr": "467*16"
+    }
+  },
+  {
+    "id": "own_g4_q070",
+    "point_id": "own_g4_018",
+    "kind": "arith",
+    "stem": "127 × 68 = （ ）",
+    "answer": 8636,
+    "verify": {
+      "kind": "arith",
+      "expr": "127*68"
+    }
+  },
+  {
+    "id": "own_g4_q071",
+    "point_id": "own_g4_018",
+    "kind": "arith",
+    "stem": "每箱装 134 个零件，96 箱一共装了几个零件？",
+    "answer": 12864,
+    "verify": {
+      "kind": "arith",
+      "expr": "134*96"
+    }
+  },
+  {
+    "id": "own_g4_q072",
+    "point_id": "own_g4_018",
+    "kind": "arith_missing",
+    "stem": "（ ） × 38 = 17898",
+    "answer": 471,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": null,
+      "b": 38,
+      "total": 17898,
+      "missing": "a"
+    }
+  },
+  {
+    "id": "own_g4_q073",
+    "point_id": "own_g4_019",
+    "kind": "arith",
+    "stem": "101 × 25 = （ ）",
+    "answer": 2525,
+    "verify": {
+      "kind": "arith",
+      "expr": "101*25"
+    }
+  },
+  {
+    "id": "own_g4_q074",
+    "point_id": "own_g4_019",
+    "kind": "arith",
+    "stem": "100 × 17 = （ ）",
+    "answer": 1700,
+    "verify": {
+      "kind": "arith",
+      "expr": "100*17"
+    }
+  },
+  {
+    "id": "own_g4_q075",
+    "point_id": "own_g4_019",
+    "kind": "arith",
+    "stem": "202 × 50 = （ ）",
+    "answer": 10100,
+    "verify": {
+      "kind": "arith",
+      "expr": "202*50"
+    }
+  },
+  {
+    "id": "own_g4_q076",
+    "point_id": "own_g4_019",
+    "kind": "arith",
+    "stem": "一辆卡车一次运 400 袋大米，运 21 次一共运了几袋大米？",
+    "answer": 8400,
+    "verify": {
+      "kind": "arith",
+      "expr": "400*21"
+    }
+  },
+  {
+    "id": "own_g4_q077",
+    "point_id": "own_g4_020",
+    "kind": "choice",
+    "stem": "一个因数不变，另一个因数乘 3，积（ ）。",
+    "options": [
+      "乘 3",
+      "不变",
+      "除以 3",
+      "加 3"
+    ],
+    "answer": "乘 3",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "乘 3",
+        "不变",
+        "除以 3",
+        "加 3"
+      ],
+      "correct": 0,
+      "rule": "一个因数不变，另一个因数乘几，积也乘几。"
+    }
+  },
+  {
+    "id": "own_g4_q078",
+    "point_id": "own_g4_020",
+    "kind": "choice",
+    "stem": "两个因数相乘，一个因数乘 2，另一个因数除以 2，积（ ）。",
+    "options": [
+      "不变",
+      "乘 4",
+      "乘 2",
+      "除以 2"
+    ],
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不变",
+        "乘 4",
+        "乘 2",
+        "除以 2"
+      ],
+      "correct": 0,
+      "rule": "一个因数乘 2，另一个因数除以 2，积不变。"
+    }
+  },
+  {
+    "id": "own_g4_q079",
+    "point_id": "own_g4_020",
+    "kind": "choice",
+    "stem": "25 × 4 = 100，如果 25 不变，4 乘 10，积是（ ）。",
+    "options": [
+      1000,
+      100,
+      10000,
+      200
+    ],
+    "answer": 1000,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1000,
+        100,
+        10000,
+        200
+      ],
+      "correct": 0,
+      "rule": "一个因数不变，另一个因数乘 10，积也乘 10，100×10=1000。"
+    }
+  },
+  {
+    "id": "own_g4_q080",
+    "point_id": "own_g4_020",
+    "kind": "choice",
+    "stem": "一个因数乘 5，另一个因数也乘 5，积（ ）。",
+    "options": [
+      "乘 5",
+      "乘 10",
+      "不变",
+      "乘 25"
+    ],
+    "answer": "乘 25",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "乘 5",
+        "乘 10",
+        "不变",
+        "乘 25"
+      ],
+      "correct": 3,
+      "rule": "两个因数都乘 5，积乘 5×5=25。"
+    }
+  },
+  {
+    "id": "own_g4_q081",
+    "point_id": "own_g4_021",
+    "kind": "choice",
+    "stem": "在同一平面内，不相交的两条直线（ ）。",
+    "options": [
+      "互相垂直",
+      "重合",
+      "相交",
+      "互相平行"
+    ],
+    "answer": "互相平行",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "互相垂直",
+        "重合",
+        "相交",
+        "互相平行"
+      ],
+      "correct": 3,
+      "rule": "在同一平面内，不相交的两条直线互相平行。"
+    }
+  },
+  {
+    "id": "own_g4_q082",
+    "point_id": "own_g4_021",
+    "kind": "choice",
+    "stem": "两条直线相交成直角时，这两条直线（ ）。",
+    "options": [
+      "重合",
+      "互相平行",
+      "互相垂直",
+      "不相交"
+    ],
+    "answer": "互相垂直",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "重合",
+        "互相平行",
+        "互相垂直",
+        "不相交"
+      ],
+      "correct": 2,
+      "rule": "两条直线相交成直角时，这两条直线互相垂直。"
+    }
+  },
+  {
+    "id": "own_g4_q083",
+    "point_id": "own_g4_021",
+    "kind": "choice",
+    "stem": "互相垂直的两条直线相交成的角是（ ）。",
+    "options": [
+      "锐角",
+      "平角",
+      "直角",
+      "钝角"
+    ],
+    "answer": "直角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "锐角",
+        "平角",
+        "直角",
+        "钝角"
+      ],
+      "correct": 2,
+      "rule": "互相垂直的两条直线相交成直角。"
+    }
+  },
+  {
+    "id": "own_g4_q084",
+    "point_id": "own_g4_021",
+    "kind": "choice",
+    "stem": "平行线之间的距离（ ）。",
+    "options": [
+      "不相等",
+      "处处相等",
+      "越来越小",
+      "越来越大"
+    ],
+    "answer": "处处相等",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不相等",
+        "处处相等",
+        "越来越小",
+        "越来越大"
+      ],
+      "correct": 1,
+      "rule": "平行线之间的距离处处相等。"
+    }
+  },
+  {
+    "id": "own_g4_q085",
+    "point_id": "own_g4_022",
+    "kind": "choice",
+    "stem": "从直线外一点到这条直线所画的线段中，（ ）最短。",
+    "options": [
+      "斜线段",
+      "垂直线段",
+      "任意线段",
+      "平行线段"
+    ],
+    "answer": "垂直线段",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "斜线段",
+        "垂直线段",
+        "任意线段",
+        "平行线段"
+      ],
+      "correct": 1,
+      "rule": "从直线外一点到这条直线所画的线段中，垂直线段最短。"
+    }
+  },
+  {
+    "id": "own_g4_q086",
+    "point_id": "own_g4_022",
+    "kind": "choice",
+    "stem": "点到直线的距离是指（ ）。",
+    "options": [
+      "点到直线的水平距离",
+      "点到直线的直线距离",
+      "从直线外一点到这条直线所画任意线段的长度",
+      "从直线外一点到这条直线所画垂直线段的长度"
+    ],
+    "answer": "从直线外一点到这条直线所画垂直线段的长度",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "点到直线的水平距离",
+        "点到直线的直线距离",
+        "从直线外一点到这条直线所画任意线段的长度",
+        "从直线外一点到这条直线所画垂直线段的长度"
+      ],
+      "correct": 3,
+      "rule": "点到直线的距离是这点到直线所画垂直线段的长度。"
+    }
+  },
+  {
+    "id": "own_g4_q087",
+    "point_id": "own_g4_022",
+    "kind": "choice",
+    "stem": "过直线上一点画这条直线的垂线，可以画（ ）条。",
+    "options": [
+      2,
+      0,
+      "无数",
+      1
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        2,
+        0,
+        "无数",
+        1
+      ],
+      "correct": 3,
+      "rule": "过一点画已知直线的垂线，只能画一条。"
+    }
+  },
+  {
+    "id": "own_g4_q088",
+    "point_id": "own_g4_022",
+    "kind": "choice",
+    "stem": "过直线外一点画这条直线的垂线，可以画（ ）条。",
+    "options": [
+      "无数",
+      1,
+      2,
+      0
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "无数",
+        1,
+        2,
+        0
+      ],
+      "correct": 1,
+      "rule": "过直线外一点画已知直线的垂线，只能画一条。"
+    }
+  },
+  {
+    "id": "own_g4_q089",
+    "point_id": "own_g4_023",
+    "kind": "shape_prop",
+    "stem": "平行四边形有（ ）条边。",
+    "answer": 4,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "平行四边形",
+      "prop": "边"
+    }
+  },
+  {
+    "id": "own_g4_q090",
+    "point_id": "own_g4_023",
+    "kind": "shape_prop",
+    "stem": "平行四边形有（ ）组对边互相平行。",
+    "answer": 2,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "平行四边形",
+      "prop": "平行组"
+    }
+  },
+  {
+    "id": "own_g4_q091",
+    "point_id": "own_g4_023",
+    "kind": "choice",
+    "stem": "平行四边形的对边（ ）。",
+    "options": [
+      "相等但不平行",
+      "平行且相等",
+      "既不平行也不相等",
+      "平行但不相等"
+    ],
+    "answer": "平行且相等",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "相等但不平行",
+        "平行且相等",
+        "既不平行也不相等",
+        "平行但不相等"
+      ],
+      "correct": 1,
+      "rule": "平行四边形的对边平行且相等。"
+    }
+  },
+  {
+    "id": "own_g4_q092",
+    "point_id": "own_g4_023",
+    "kind": "choice_count",
+    "stem": "数一数：平行四边形、梯形、平行四边形、长方形、平行四边形、三角形，平行四边形有（ ）个。",
+    "options": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "平行四边形",
+        "梯形",
+        "平行四边形",
+        "长方形",
+        "平行四边形",
+        "三角形"
+      ],
+      "target": "平行四边形",
+      "options": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g4_q093",
+    "point_id": "own_g4_024",
+    "kind": "shape_prop",
+    "stem": "梯形有（ ）条边。",
+    "answer": 4,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "梯形",
+      "prop": "边"
+    }
+  },
+  {
+    "id": "own_g4_q094",
+    "point_id": "own_g4_024",
+    "kind": "shape_prop",
+    "stem": "梯形有（ ）组对边互相平行。",
+    "answer": 1,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "梯形",
+      "prop": "平行组"
+    }
+  },
+  {
+    "id": "own_g4_q095",
+    "point_id": "own_g4_024",
+    "kind": "choice",
+    "stem": "只有一组对边平行的四边形是（ ）。",
+    "options": [
+      "正方形",
+      "平行四边形",
+      "长方形",
+      "梯形"
+    ],
+    "answer": "梯形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方形",
+        "平行四边形",
+        "长方形",
+        "梯形"
+      ],
+      "correct": 3,
+      "rule": "只有一组对边平行的四边形叫梯形。"
+    }
+  },
+  {
+    "id": "own_g4_q096",
+    "point_id": "own_g4_024",
+    "kind": "choice_count",
+    "stem": "数一数：梯形、平行四边形、梯形、长方形、梯形、正方形，梯形有（ ）个。",
+    "options": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "梯形",
+        "平行四边形",
+        "梯形",
+        "长方形",
+        "梯形",
+        "正方形"
+      ],
+      "target": "梯形",
+      "options": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g4_q097",
+    "point_id": "own_g4_025",
+    "kind": "choice",
+    "stem": "正方形是特殊的（ ）。",
+    "options": [
+      "长方形",
+      "平行四边形",
+      "梯形",
+      "三角形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "平行四边形",
+        "梯形",
+        "三角形"
+      ],
+      "correct": 0,
+      "rule": "正方形是特殊的长方形。"
+    }
+  },
+  {
+    "id": "own_g4_q098",
+    "point_id": "own_g4_025",
+    "kind": "choice",
+    "stem": "长方形是特殊的（ ）。",
+    "options": [
+      "梯形",
+      "平行四边形",
+      "四边形",
+      "正方形"
+    ],
+    "answer": "平行四边形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "梯形",
+        "平行四边形",
+        "四边形",
+        "正方形"
+      ],
+      "correct": 1,
+      "rule": "长方形是特殊的平行四边形。"
+    }
+  },
+  {
+    "id": "own_g4_q099",
+    "point_id": "own_g4_025",
+    "kind": "choice",
+    "stem": "平行四边形、长方形、正方形、梯形都是（ ）。",
+    "options": [
+      "五边形",
+      "四边形",
+      "三角形",
+      "多边形"
+    ],
+    "answer": "四边形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "五边形",
+        "四边形",
+        "三角形",
+        "多边形"
+      ],
+      "correct": 1,
+      "rule": "它们都是由四条线段围成的四边形。"
+    }
+  },
+  {
+    "id": "own_g4_q100",
+    "point_id": "own_g4_025",
+    "kind": "choice",
+    "stem": "下面图形中，（ ）不是四边形。",
+    "options": [
+      "平行四边形",
+      "长方形",
+      "梯形",
+      "三角形"
+    ],
+    "answer": "三角形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "平行四边形",
+        "长方形",
+        "梯形",
+        "三角形"
+      ],
+      "correct": 3,
+      "rule": "三角形由三条线段围成，不是四边形。"
+    }
+  },
+  {
+    "id": "own_g4_q101",
+    "point_id": "own_g4_026",
+    "kind": "div",
+    "stem": "40 ÷ 20 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "div",
+      "dividend": 40,
+      "divisor": 20
+    }
+  },
+  {
+    "id": "own_g4_q102",
+    "point_id": "own_g4_026",
+    "kind": "div",
+    "stem": "180 ÷ 90 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "div",
+      "dividend": 180,
+      "divisor": 90
+    }
+  },
+  {
+    "id": "own_g4_q103",
+    "point_id": "own_g4_026",
+    "kind": "div",
+    "stem": "480 ÷ 30 = （ ）",
+    "answer": 16,
+    "verify": {
+      "kind": "div",
+      "dividend": 480,
+      "divisor": 30
+    }
+  },
+  {
+    "id": "own_g4_q104",
+    "point_id": "own_g4_026",
+    "kind": "div",
+    "stem": "把 630 千克苹果装进每袋 30 千克的袋子，可以装几袋？",
+    "answer": 21,
+    "verify": {
+      "kind": "div",
+      "dividend": 630,
+      "divisor": 30
+    }
+  },
+  {
+    "id": "own_g4_q105",
+    "point_id": "own_g4_027",
+    "kind": "div",
+    "stem": "1470 ÷ 30 = （ ）",
+    "answer": 49,
+    "verify": {
+      "kind": "div",
+      "dividend": 1470,
+      "divisor": 30
+    }
+  },
+  {
+    "id": "own_g4_q106",
+    "point_id": "own_g4_027",
+    "kind": "div_rem",
+    "stem": "651 ÷ 70 = （ ）",
+    "answer": "商 9 余 21",
+    "verify": {
+      "kind": "div_rem",
+      "dividend": 651,
+      "divisor": 70
+    }
+  },
+  {
+    "id": "own_g4_q107",
+    "point_id": "own_g4_027",
+    "kind": "div",
+    "stem": "360 ÷ 30 = （ ）",
+    "answer": 12,
+    "verify": {
+      "kind": "div",
+      "dividend": 360,
+      "divisor": 30
+    }
+  },
+  {
+    "id": "own_g4_q108",
+    "point_id": "own_g4_027",
+    "kind": "div_digits",
+    "stem": "1717 ÷ 80 的商是（ ）位数。",
+    "answer": 2,
+    "verify": {
+      "kind": "div_digits",
+      "dividend": 1717,
+      "divisor": 80
+    }
+  },
+  {
+    "id": "own_g4_q109",
+    "point_id": "own_g4_028",
+    "kind": "choice",
+    "stem": "计算 196 ÷ 32 时，可以把 32 看成（ ）来试商。",
+    "options": [
+      30,
+      40,
+      20,
+      35
+    ],
+    "answer": 30,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        30,
+        40,
+        20,
+        35
+      ],
+      "correct": 0,
+      "rule": "试商时，把 32 看成 30 来试商。"
+    }
+  },
+  {
+    "id": "own_g4_q110",
+    "point_id": "own_g4_028",
+    "kind": "choice",
+    "stem": "计算 240 ÷ 28 时，可以把 28 看成（ ）来试商。",
+    "options": [
+      20,
+      25,
+      30,
+      40
+    ],
+    "answer": 30,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        20,
+        25,
+        30,
+        40
+      ],
+      "correct": 2,
+      "rule": "把 28 看成 30 来试商。"
+    }
+  },
+  {
+    "id": "own_g4_q111",
+    "point_id": "own_g4_028",
+    "kind": "choice",
+    "stem": "用“四舍”法试商时，初商容易（ ）。",
+    "options": [
+      "偏小",
+      "正好",
+      "偏大",
+      "不变"
+    ],
+    "answer": "偏大",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "偏小",
+        "正好",
+        "偏大",
+        "不变"
+      ],
+      "correct": 2,
+      "rule": "用“四舍”法试商时，除数变小了，初商容易偏大。"
+    }
+  },
+  {
+    "id": "own_g4_q112",
+    "point_id": "own_g4_028",
+    "kind": "choice",
+    "stem": "用“五入”法试商时，初商容易（ ）。",
+    "options": [
+      "偏大",
+      "偏小",
+      "不变",
+      "正好"
+    ],
+    "answer": "偏小",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "偏大",
+        "偏小",
+        "不变",
+        "正好"
+      ],
+      "correct": 1,
+      "rule": "用“五入”法试商时，除数变大了，初商容易偏小。"
+    }
+  },
+  {
+    "id": "own_g4_q113",
+    "point_id": "own_g4_029",
+    "kind": "div",
+    "stem": "891 ÷ 99 = （ ）",
+    "answer": 9,
+    "verify": {
+      "kind": "div",
+      "dividend": 891,
+      "divisor": 99
+    }
+  },
+  {
+    "id": "own_g4_q114",
+    "point_id": "own_g4_029",
+    "kind": "div",
+    "stem": "144 ÷ 72 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "div",
+      "dividend": 144,
+      "divisor": 72
+    }
+  },
+  {
+    "id": "own_g4_q115",
+    "point_id": "own_g4_029",
+    "kind": "div_rem",
+    "stem": "377 ÷ 72 = （ ）",
+    "answer": "商 5 余 17",
+    "verify": {
+      "kind": "div_rem",
+      "dividend": 377,
+      "divisor": 72
+    }
+  },
+  {
+    "id": "own_g4_q116",
+    "point_id": "own_g4_029",
+    "kind": "div",
+    "stem": "把 280 千克苹果装进每袋 35 千克的袋子，可以装几袋？",
+    "answer": 8,
+    "verify": {
+      "kind": "div",
+      "dividend": 280,
+      "divisor": 35
+    }
+  },
+  {
+    "id": "own_g4_q117",
+    "point_id": "own_g4_030",
+    "kind": "div",
+    "stem": "468 ÷ 36 = （ ）",
+    "answer": 13,
+    "verify": {
+      "kind": "div",
+      "dividend": 468,
+      "divisor": 36
+    }
+  },
+  {
+    "id": "own_g4_q118",
+    "point_id": "own_g4_030",
+    "kind": "div",
+    "stem": "7380 ÷ 90 = （ ）",
+    "answer": 82,
+    "verify": {
+      "kind": "div",
+      "dividend": 7380,
+      "divisor": 90
+    }
+  },
+  {
+    "id": "own_g4_q119",
+    "point_id": "own_g4_030",
+    "kind": "div_rem",
+    "stem": "1437 ÷ 87 = （ ）",
+    "answer": "商 16 余 45",
+    "verify": {
+      "kind": "div_rem",
+      "dividend": 1437,
+      "divisor": 87
+    }
+  },
+  {
+    "id": "own_g4_q120",
+    "point_id": "own_g4_030",
+    "kind": "div_digits",
+    "stem": "3447 ÷ 40 的商是（ ）位数。",
+    "answer": 2,
+    "verify": {
+      "kind": "div_digits",
+      "dividend": 3447,
+      "divisor": 40
+    }
+  },
+  {
+    "id": "own_g4_q121",
+    "point_id": "own_g4_031",
+    "kind": "choice",
+    "stem": "被除数不变，除数乘 2，商（ ）。",
+    "options": [
+      "除以 2",
+      "乘 2",
+      "不变",
+      "加 2"
+    ],
+    "answer": "除以 2",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "除以 2",
+        "乘 2",
+        "不变",
+        "加 2"
+      ],
+      "correct": 0,
+      "rule": "被除数不变，除数乘几，商反而除以几。"
+    }
+  },
+  {
+    "id": "own_g4_q122",
+    "point_id": "own_g4_031",
+    "kind": "choice",
+    "stem": "除数不变，被除数乘 3，商（ ）。",
+    "options": [
+      "不变",
+      "除以 3",
+      "加 3",
+      "乘 3"
+    ],
+    "answer": "乘 3",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不变",
+        "除以 3",
+        "加 3",
+        "乘 3"
+      ],
+      "correct": 3,
+      "rule": "除数不变，被除数乘几，商也乘几。"
+    }
+  },
+  {
+    "id": "own_g4_q123",
+    "point_id": "own_g4_031",
+    "kind": "choice",
+    "stem": "被除数和除数同时乘 5，商（ ）。",
+    "options": [
+      "乘 25",
+      "不变",
+      "除以 5",
+      "乘 5"
+    ],
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "乘 25",
+        "不变",
+        "除以 5",
+        "乘 5"
+      ],
+      "correct": 1,
+      "rule": "被除数和除数同时乘或除以相同的数（0 除外），商不变。"
+    }
+  },
+  {
+    "id": "own_g4_q124",
+    "point_id": "own_g4_031",
+    "kind": "choice",
+    "stem": "240 ÷ 8 = 30，如果被除数乘 2，除数不变，商是（ ）。",
+    "options": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "answer": 60,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        15,
+        30,
+        60,
+        120
+      ],
+      "correct": 2,
+      "rule": "除数不变，被除数乘 2，商也乘 2，30×2=60。"
+    }
+  },
+  {
+    "id": "own_g4_q125",
+    "point_id": "own_g4_032",
+    "kind": "choice",
+    "stem": "条形统计图用（ ）来表示数量的多少。",
+    "options": [
+      "直条的粗细",
+      "直条的长短",
+      "直条的位置",
+      "直条的颜色"
+    ],
+    "answer": "直条的长短",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "直条的粗细",
+        "直条的长短",
+        "直条的位置",
+        "直条的颜色"
+      ],
+      "correct": 1,
+      "rule": "条形统计图用直条的长短表示数量的多少。"
+    }
+  },
+  {
+    "id": "own_g4_q126",
+    "point_id": "own_g4_032",
+    "kind": "choice",
+    "stem": "条形统计图中，1 格表示（ ）时，3 格表示 15 人。",
+    "options": [
+      15,
+      10,
+      3,
+      5
+    ],
+    "answer": 5,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        15,
+        10,
+        3,
+        5
+      ],
+      "correct": 3,
+      "rule": "1 格表示 5 人，3 格表示 15 人。"
+    }
+  },
+  {
+    "id": "own_g4_q127",
+    "point_id": "own_g4_032",
+    "kind": "table",
+    "stem": "四（1）班最喜欢的运动统计：跑步 12 人，跳绳 18 人，游泳 10 人，踢球 15 人。最喜欢跳绳的有（ ）人。",
+    "answer": 18,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "跑步": 12,
+        "跳绳": 18,
+        "游泳": 10,
+        "踢球": 15
+      },
+      "ask": "跳绳"
+    }
+  },
+  {
+    "id": "own_g4_q128",
+    "point_id": "own_g4_032",
+    "kind": "table_extreme",
+    "stem": "四（1）班最喜欢的运动统计：跑步 12 人，跳绳 18 人，游泳 10 人，踢球 15 人。数量最多的是（ ）。",
+    "answer": "跳绳",
+    "verify": {
+      "kind": "table_extreme",
+      "cells": {
+        "跑步": 12,
+        "跳绳": 18,
+        "游泳": 10,
+        "踢球": 15
+      },
+      "mode": "max"
+    }
+  },
+  {
+    "id": "own_g4_q129",
+    "point_id": "own_g4_033",
+    "kind": "arith",
+    "stem": "条形统计图中 1 格表示 5 人，4 格表示（ ）人。",
+    "answer": 20,
+    "verify": {
+      "kind": "arith",
+      "expr": "4*5"
+    }
+  },
+  {
+    "id": "own_g4_q130",
+    "point_id": "own_g4_033",
+    "kind": "arith",
+    "stem": "条形统计图中 1 格表示 10 本书，7 格表示（ ）本书。",
+    "answer": 70,
+    "verify": {
+      "kind": "arith",
+      "expr": "7*10"
+    }
+  },
+  {
+    "id": "own_g4_q131",
+    "point_id": "own_g4_033",
+    "kind": "choice",
+    "stem": "统计全校 2000 名学生最喜欢的运动，条形统计图 1 格表示（ ）人比较合适。",
+    "options": [
+      200,
+      1,
+      10,
+      2000
+    ],
+    "answer": 200,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        200,
+        1,
+        10,
+        2000
+      ],
+      "correct": 0,
+      "rule": "数据比较大时，1 格表示多个单位比较合适。"
+    }
+  },
+  {
+    "id": "own_g4_q132",
+    "point_id": "own_g4_033",
+    "kind": "table_diff",
+    "stem": "四（1）班最喜欢的运动统计：跑步 12 人，跳绳 18 人，游泳 10 人，踢球 15 人。最喜欢跳绳的比最喜欢游泳的多（ ）人。",
+    "answer": 8,
+    "verify": {
+      "kind": "table_diff",
+      "cells": {
+        "跑步": 12,
+        "跳绳": 18,
+        "游泳": 10,
+        "踢球": 15
+      },
+      "a": "跳绳",
+      "b": "游泳"
+    }
+  },
+  {
+    "id": "own_g4_q133",
+    "point_id": "own_g4_034",
+    "kind": "table",
+    "stem": "某商店 4 个月卖出空调的数量：1 月 25 台，2 月 30 台，3 月 35 台，4 月 28 台。3 月卖出（ ）台。",
+    "answer": 35,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "1 月": 25,
+        "2 月": 30,
+        "3 月": 35,
+        "4 月": 28
+      },
+      "ask": "3 月"
+    }
+  },
+  {
+    "id": "own_g4_q134",
+    "point_id": "own_g4_034",
+    "kind": "table_extreme",
+    "stem": "某商店 4 个月卖出空调的数量：1 月 25 台，2 月 30 台，3 月 35 台，4 月 28 台。数量最多的是（ ）。",
+    "answer": "3 月",
+    "verify": {
+      "kind": "table_extreme",
+      "cells": {
+        "1 月": 25,
+        "2 月": 30,
+        "3 月": 35,
+        "4 月": 28
+      },
+      "mode": "max"
+    }
+  },
+  {
+    "id": "own_g4_q135",
+    "point_id": "own_g4_034",
+    "kind": "table_diff",
+    "stem": "某商店 4 个月卖出空调的数量：1 月 25 台，2 月 30 台，3 月 35 台，4 月 28 台。3 月比 1 月多卖出（ ）台。",
+    "answer": 10,
+    "verify": {
+      "kind": "table_diff",
+      "cells": {
+        "1 月": 25,
+        "2 月": 30,
+        "3 月": 35,
+        "4 月": 28
+      },
+      "a": "3 月",
+      "b": "1 月"
+    }
+  },
+  {
+    "id": "own_g4_q136",
+    "point_id": "own_g4_034",
+    "kind": "arith",
+    "stem": "某商店 1 月卖出 25 台空调，2 月卖出 30 台，两个月一共卖出（ ）台。",
+    "answer": 55,
+    "verify": {
+      "kind": "arith",
+      "expr": "25+30"
+    }
+  },
+  {
+    "id": "own_g4_q137",
+    "point_id": "own_g4_035",
+    "kind": "arith",
+    "stem": "沏茶时，洗水壶用 1 分钟，接水用 1 分钟，烧水用 8 分钟，沏茶用 1 分钟；洗茶杯、找茶叶可以在烧水时同时做。沏茶最少需要（ ）分钟。",
+    "answer": 11,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+1+8+1"
+    }
+  },
+  {
+    "id": "own_g4_q138",
+    "point_id": "own_g4_035",
+    "kind": "choice",
+    "stem": "沏茶时，洗茶杯和找茶叶应该在（ ）做。",
+    "options": [
+      "洗水壶之前",
+      "烧水之后",
+      "烧水的时候同时",
+      "沏茶之后"
+    ],
+    "answer": "烧水的时候同时",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "洗水壶之前",
+        "烧水之后",
+        "烧水的时候同时",
+        "沏茶之后"
+      ],
+      "correct": 2,
+      "rule": "洗茶杯、找茶叶可以在烧水时同时做，不用另外花时间。"
+    }
+  },
+  {
+    "id": "own_g4_q139",
+    "point_id": "own_g4_035",
+    "kind": "choice",
+    "stem": "沏茶最少需要 11 分钟，是因为（ ）。",
+    "options": [
+      "洗水壶和烧水同时进行",
+      "接水和烧水同时进行",
+      "洗茶杯、找茶叶和烧水同时进行",
+      "所有事情都同时进行"
+    ],
+    "answer": "洗茶杯、找茶叶和烧水同时进行",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "洗水壶和烧水同时进行",
+        "接水和烧水同时进行",
+        "洗茶杯、找茶叶和烧水同时进行",
+        "所有事情都同时进行"
+      ],
+      "correct": 2,
+      "rule": "只有烧水时可以同时做洗茶杯、找茶叶，其他步骤必须按顺序做。"
+    }
+  },
+  {
+    "id": "own_g4_q140",
+    "point_id": "own_g4_035",
+    "kind": "arith",
+    "stem": "沏茶时，洗水壶用 1 分钟，烧水用 8 分钟，沏茶用 1 分钟，洗茶杯 2 分钟在烧水时同时做；洗茶杯、找茶叶可以在烧水时同时做。沏茶最少需要（ ）分钟。",
+    "answer": 10,
+    "verify": {
+      "kind": "arith",
+      "expr": "1+8+1"
+    }
+  },
+  {
+    "id": "own_g4_q141",
+    "point_id": "own_g4_036",
+    "kind": "pancake",
+    "stem": "烙饼时，每面要烙 3 分钟，烙 3 张饼最少需要（ ）分钟。",
+    "answer": 9,
+    "verify": {
+      "kind": "pancake",
+      "n": 3,
+      "m": 3
+    }
+  },
+  {
+    "id": "own_g4_q142",
+    "point_id": "own_g4_036",
+    "kind": "pancake",
+    "stem": "烙饼时，每面要烙 2 分钟，烙 5 张饼最少需要（ ）分钟。",
+    "answer": 10,
+    "verify": {
+      "kind": "pancake",
+      "n": 5,
+      "m": 2
+    }
+  },
+  {
+    "id": "own_g4_q143",
+    "point_id": "own_g4_036",
+    "kind": "pancake",
+    "stem": "烙饼时，每面要烙 3 分钟，烙 4 张饼最少需要（ ）分钟。",
+    "answer": 12,
+    "verify": {
+      "kind": "pancake",
+      "n": 4,
+      "m": 3
+    }
+  },
+  {
+    "id": "own_g4_q144",
+    "point_id": "own_g4_036",
+    "kind": "choice",
+    "stem": "烙 3 张饼，每面 3 分钟，最少需要 9 分钟，是因为（ ）。",
+    "options": [
+      "每次最多烙 2 张，3 张饼要烙 3 次",
+      "每次烙 1 张，3 张饼要烙 3 次",
+      "每次烙 3 张，3 张饼要烙 1 次",
+      "3 张饼要烙 6 次"
+    ],
+    "answer": "每次最多烙 2 张，3 张饼要烙 3 次",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "每次最多烙 2 张，3 张饼要烙 3 次",
+        "每次烙 1 张，3 张饼要烙 3 次",
+        "每次烙 3 张，3 张饼要烙 1 次",
+        "3 张饼要烙 6 次"
+      ],
+      "correct": 0,
+      "rule": "每次最多烙 2 张，3 张饼每面都要烙，共 3 次，每次 3 分钟。"
+    }
+  },
+  {
+    "id": "own_g4_q145",
+    "point_id": "own_g4_037",
+    "kind": "choice",
+    "stem": "田忌赛马时，用下等马对齐威王的（ ）马。",
+    "options": [
+      "上等",
+      "中等",
+      "下等",
+      "任意"
+    ],
+    "answer": "上等",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "上等",
+        "中等",
+        "下等",
+        "任意"
+      ],
+      "correct": 0,
+      "rule": "田忌用下等马对齐威王的上等马，用上等马对中等马，用中等马对下等马。"
+    }
+  },
+  {
+    "id": "own_g4_q146",
+    "point_id": "own_g4_037",
+    "kind": "choice",
+    "stem": "田忌要想在三局两胜中获胜，关键是（ ）。",
+    "options": [
+      "马跑得更快",
+      "让对方先出马",
+      "多带几匹马",
+      "合理安排出场顺序"
+    ],
+    "answer": "合理安排出场顺序",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "马跑得更快",
+        "让对方先出马",
+        "多带几匹马",
+        "合理安排出场顺序"
+      ],
+      "correct": 3,
+      "rule": "田忌获胜的关键是合理安排三匹马的出场顺序。"
+    }
+  },
+  {
+    "id": "own_g4_q147",
+    "point_id": "own_g4_037",
+    "kind": "arith",
+    "stem": "田忌有上、中、下三匹马，对方也有三匹马，田忌的出场顺序一共有（ ）种。",
+    "answer": 6,
+    "verify": {
+      "kind": "arith",
+      "expr": "3*2*1"
+    }
+  },
+  {
+    "id": "own_g4_q148",
+    "point_id": "own_g4_037",
+    "kind": "choice",
+    "stem": "田忌赛马的故事告诉我们（ ）。",
+    "options": [
+      "做事情要讲究策略",
+      "运气最重要",
+      "马越快越好",
+      "规则不重要"
+    ],
+    "answer": "做事情要讲究策略",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "做事情要讲究策略",
+        "运气最重要",
+        "马越快越好",
+        "规则不重要"
+      ],
+      "correct": 0,
+      "rule": "田忌赛马告诉我们，做事情要讲究策略，合理安排就能取胜。"
+    }
+  },
+  {
+    "id": "own_g4_q149",
+    "point_id": "own_g4_038",
+    "kind": "choice",
+    "stem": "减法是加法的（ ）运算。",
+    "options": [
+      "逆",
+      "加",
+      "正",
+      "同"
+    ],
+    "answer": "逆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "逆",
+        "加",
+        "正",
+        "同"
+      ],
+      "correct": 0,
+      "rule": "减法是加法的逆运算。"
+    }
+  },
+  {
+    "id": "own_g4_q150",
+    "point_id": "own_g4_038",
+    "kind": "choice",
+    "stem": "被减数 = （ ）。",
+    "options": [
+      "差 - 减数",
+      "减数 + 差",
+      "减数 × 差",
+      "减数 - 差"
+    ],
+    "answer": "减数 + 差",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "差 - 减数",
+        "减数 + 差",
+        "减数 × 差",
+        "减数 - 差"
+      ],
+      "correct": 1,
+      "rule": "被减数 = 减数 + 差。"
+    }
+  },
+  {
+    "id": "own_g4_q151",
+    "point_id": "own_g4_038",
+    "kind": "choice",
+    "stem": "一个加数 = （ ）。",
+    "options": [
+      "和 × 另一个加数",
+      "和 + 另一个加数",
+      "另一个加数 - 和",
+      "和 - 另一个加数"
+    ],
+    "answer": "和 - 另一个加数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "和 × 另一个加数",
+        "和 + 另一个加数",
+        "另一个加数 - 和",
+        "和 - 另一个加数"
+      ],
+      "correct": 3,
+      "rule": "一个加数 = 和 - 另一个加数。"
+    }
+  },
+  {
+    "id": "own_g4_q152",
+    "point_id": "own_g4_038",
+    "kind": "arith_missing",
+    "stem": "384 + （ ） = 585",
+    "answer": 201,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 384,
+      "b": null,
+      "total": 585,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g4_q153",
+    "point_id": "own_g4_039",
+    "kind": "choice",
+    "stem": "除法是乘法的（ ）运算。",
+    "options": [
+      "加",
+      "同",
+      "逆",
+      "正"
+    ],
+    "answer": "逆",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "加",
+        "同",
+        "逆",
+        "正"
+      ],
+      "correct": 2,
+      "rule": "除法是乘法的逆运算。"
+    }
+  },
+  {
+    "id": "own_g4_q154",
+    "point_id": "own_g4_039",
+    "kind": "choice",
+    "stem": "被除数 = （ ）。",
+    "options": [
+      "商 ÷ 除数",
+      "商 × 除数 + 余数",
+      "商 + 除数",
+      "商 × 除数 - 余数"
+    ],
+    "answer": "商 × 除数 + 余数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "商 ÷ 除数",
+        "商 × 除数 + 余数",
+        "商 + 除数",
+        "商 × 除数 - 余数"
+      ],
+      "correct": 1,
+      "rule": "被除数 = 商 × 除数 + 余数。"
+    }
+  },
+  {
+    "id": "own_g4_q155",
+    "point_id": "own_g4_039",
+    "kind": "choice",
+    "stem": "一个因数 = （ ）。",
+    "options": [
+      "积 + 另一个因数",
+      "积 ÷ 另一个因数",
+      "积 × 另一个因数",
+      "积 - 另一个因数"
+    ],
+    "answer": "积 ÷ 另一个因数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "积 + 另一个因数",
+        "积 ÷ 另一个因数",
+        "积 × 另一个因数",
+        "积 - 另一个因数"
+      ],
+      "correct": 1,
+      "rule": "一个因数 = 积 ÷ 另一个因数。"
+    }
+  },
+  {
+    "id": "own_g4_q156",
+    "point_id": "own_g4_039",
+    "kind": "arith_missing",
+    "stem": "35 × （ ） = 105",
+    "answer": 3,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 35,
+      "b": null,
+      "total": 105,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g4_q157",
+    "point_id": "own_g4_040",
+    "kind": "arith",
+    "stem": "108 + 81 ÷ 3 = （ ）",
+    "answer": 135,
+    "verify": {
+      "kind": "arith",
+      "expr": "108+81/3"
+    }
+  },
+  {
+    "id": "own_g4_q158",
+    "point_id": "own_g4_040",
+    "kind": "arith",
+    "stem": "159 - 4 × 18 = （ ）",
+    "answer": 87,
+    "verify": {
+      "kind": "arith",
+      "expr": "159-4*18"
+    }
+  },
+  {
+    "id": "own_g4_q159",
+    "point_id": "own_g4_040",
+    "kind": "arith",
+    "stem": "6 × 20 + 7 × 19 = （ ）",
+    "answer": 253,
+    "verify": {
+      "kind": "arith",
+      "expr": "6*20+7*19"
+    }
+  },
+  {
+    "id": "own_g4_q160",
+    "point_id": "own_g4_040",
+    "kind": "arith",
+    "stem": "117 + 8 × 11 - 11 = （ ）",
+    "answer": 194,
+    "verify": {
+      "kind": "arith",
+      "expr": "117+8*11-11"
+    }
+  },
+  {
+    "id": "own_g4_q161",
+    "point_id": "own_g4_041",
+    "kind": "arith",
+    "stem": "(148 - 21) × 6 = （ ）",
+    "answer": 762,
+    "verify": {
+      "kind": "arith",
+      "expr": "(148-21)*6"
+    }
+  },
+  {
+    "id": "own_g4_q162",
+    "point_id": "own_g4_041",
+    "kind": "arith",
+    "stem": "136 ÷ (3 + 5) = （ ）",
+    "answer": 17,
+    "verify": {
+      "kind": "arith",
+      "expr": "136/(3+5)"
+    }
+  },
+  {
+    "id": "own_g4_q163",
+    "point_id": "own_g4_041",
+    "kind": "arith",
+    "stem": "(41 + 31) × 5 = （ ）",
+    "answer": 360,
+    "verify": {
+      "kind": "arith",
+      "expr": "(41+31)*5"
+    }
+  },
+  {
+    "id": "own_g4_q164",
+    "point_id": "own_g4_041",
+    "kind": "arith",
+    "stem": "282 - (68 - 16) = （ ）",
+    "answer": 230,
+    "verify": {
+      "kind": "arith",
+      "expr": "282-(68-16)"
+    }
+  },
+  {
+    "id": "own_g4_q165",
+    "point_id": "own_g4_042",
+    "kind": "arith",
+    "stem": "0 + 543 = （ ）",
+    "answer": 543,
+    "verify": {
+      "kind": "arith",
+      "expr": "0+543"
+    }
+  },
+  {
+    "id": "own_g4_q166",
+    "point_id": "own_g4_042",
+    "kind": "arith",
+    "stem": "765 - 0 = （ ）",
+    "answer": 765,
+    "verify": {
+      "kind": "arith",
+      "expr": "765-0"
+    }
+  },
+  {
+    "id": "own_g4_q167",
+    "point_id": "own_g4_042",
+    "kind": "arith",
+    "stem": "920 × 0 = （ ）",
+    "answer": 0,
+    "verify": {
+      "kind": "arith",
+      "expr": "920*0"
+    }
+  },
+  {
+    "id": "own_g4_q168",
+    "point_id": "own_g4_042",
+    "kind": "choice",
+    "stem": "0 不能作（ ）。",
+    "options": [
+      "加数",
+      "被除数",
+      "被减数",
+      "除数"
+    ],
+    "answer": "除数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "加数",
+        "被除数",
+        "被减数",
+        "除数"
+      ],
+      "correct": 3,
+      "rule": "0 不能作除数。"
+    }
+  },
+  {
+    "id": "own_g4_q169",
+    "point_id": "own_g4_043",
+    "kind": "ceil_div",
+    "stem": "每条船限乘 6 人，28 人去划船，至少要租（ ）条船。",
+    "answer": 5,
+    "verify": {
+      "kind": "ceil_div",
+      "total": 28,
+      "per": 6
+    }
+  },
+  {
+    "id": "own_g4_q170",
+    "point_id": "own_g4_043",
+    "kind": "ceil_div",
+    "stem": "每条船限乘 8 人，58 人去划船，至少要租（ ）条船。",
+    "answer": 8,
+    "verify": {
+      "kind": "ceil_div",
+      "total": 58,
+      "per": 8
+    }
+  },
+  {
+    "id": "own_g4_q171",
+    "point_id": "own_g4_043",
+    "kind": "ceil_div",
+    "stem": "每条船限乘 4 人，24 人去划船，至少要租（ ）条船。",
+    "answer": 6,
+    "verify": {
+      "kind": "ceil_div",
+      "total": 24,
+      "per": 4
+    }
+  },
+  {
+    "id": "own_g4_q172",
+    "point_id": "own_g4_043",
+    "kind": "arith",
+    "stem": "每条船的租金是 8 元，租 8 条船要（ ）元。",
+    "answer": 64,
+    "verify": {
+      "kind": "arith",
+      "expr": "8*8"
+    }
+  },
+  {
+    "id": "own_g4_q173",
+    "point_id": "own_g4_044",
+    "kind": "choice",
+    "stem": "从前面看一个长方体，看到的图形是（ ）。",
+    "options": [
+      "正方形",
+      "长方形",
+      "圆形",
+      "三角形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "正方形",
+        "长方形",
+        "圆形",
+        "三角形"
+      ],
+      "correct": 1,
+      "rule": "从前面看长方体，看到的图形是长方形。"
+    }
+  },
+  {
+    "id": "own_g4_q174",
+    "point_id": "own_g4_044",
+    "kind": "choice",
+    "stem": "从上面看一个圆柱，看到的图形是（ ）。",
+    "options": [
+      "长方形",
+      "圆形",
+      "三角形",
+      "正方形"
+    ],
+    "answer": "圆形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长方形",
+        "圆形",
+        "三角形",
+        "正方形"
+      ],
+      "correct": 1,
+      "rule": "从上面看圆柱，看到的图形是圆形。"
+    }
+  },
+  {
+    "id": "own_g4_q175",
+    "point_id": "own_g4_044",
+    "kind": "choice",
+    "stem": "从左面看一个正方体，看到的图形是（ ）。",
+    "options": [
+      "三角形",
+      "正方形",
+      "长方形",
+      "圆形"
+    ],
+    "answer": "正方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "正方形",
+        "长方形",
+        "圆形"
+      ],
+      "correct": 1,
+      "rule": "从任何方向看正方体，看到的图形都是正方形。"
+    }
+  },
+  {
+    "id": "own_g4_q176",
+    "point_id": "own_g4_044",
+    "kind": "choice",
+    "stem": "从前面看一个球，看到的图形是（ ）。",
+    "options": [
+      "圆形",
+      "三角形",
+      "正方形",
+      "长方形"
+    ],
+    "answer": "圆形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆形",
+        "三角形",
+        "正方形",
+        "长方形"
+      ],
+      "correct": 0,
+      "rule": "从任何方向看球，看到的图形都是圆形。"
+    }
+  },
+  {
+    "id": "own_g4_q177",
+    "point_id": "own_g4_045",
+    "kind": "observe",
+    "stem": "用小正方体搭一个物体：第 1 层：前面一排的第 1 个位置各有 1 个小正方体；后面一排的第 1、3 个位置各有 1 个小正方体。第 2 层：在第 1 层后面一排第 1、3 个位置的上面各有 1 个小正方体。第 3 层：在第 2 层后面一排第 3 个位置的上面有 1 个小正方体。从前面看，能看到（ ）个小正方形。",
+    "answer": 5,
+    "verify": {
+      "kind": "observe",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "view": "前面"
+    }
+  },
+  {
+    "id": "own_g4_q178",
+    "point_id": "own_g4_045",
+    "kind": "observe",
+    "stem": "用小正方体搭一个物体：第 1 层：后面一排的第 1、3 个位置各有 1 个小正方体。第 2 层：在第 1 层后面一排第 1 个位置的上面有 1 个小正方体。从上面看，能看到（ ）个小正方形。",
+    "answer": 2,
+    "verify": {
+      "kind": "observe",
+      "cubes": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "view": "上面"
+    }
+  },
+  {
+    "id": "own_g4_q179",
+    "point_id": "own_g4_045",
+    "kind": "observe",
+    "stem": "用小正方体搭一个物体：第 1 层：前面一排的第 1、2、3 个位置各有 1 个小正方体。第 2 层：在第 1 层前面一排第 1、2、3 个位置的上面各有 1 个小正方体。第 3 层：在第 2 层前面一排第 1 个位置的上面有 1 个小正方体。从左面看，能看到（ ）个小正方形。",
+    "answer": 3,
+    "verify": {
+      "kind": "observe",
+      "cubes": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "view": "左面"
+    }
+  },
+  {
+    "id": "own_g4_q180",
+    "point_id": "own_g4_045",
+    "kind": "observe",
+    "stem": "用小正方体搭一个物体：第 1 层：前面一排的第 1、3 个位置各有 1 个小正方体。第 2 层：在第 1 层前面一排第 1、3 个位置的上面各有 1 个小正方体。从前面看，能看到（ ）个小正方形。",
+    "answer": 4,
+    "verify": {
+      "kind": "observe",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "view": "前面"
+    }
+  },
+  {
+    "id": "own_g4_q181",
+    "point_id": "own_g4_046",
+    "kind": "observe_min",
+    "stem": "从前面看能看到 4 个小正方形，从上面看能看到 4 个小正方形，这个物体至少由（ ）个小正方体搭成。",
+    "answer": 4,
+    "verify": {
+      "kind": "observe_min",
+      "front": 4,
+      "top": 4
+    }
+  },
+  {
+    "id": "own_g4_q182",
+    "point_id": "own_g4_046",
+    "kind": "observe_min",
+    "stem": "从前面看能看到 2 个小正方形，从上面看能看到 3 个小正方形，这个物体至少由（ ）个小正方体搭成。",
+    "answer": 3,
+    "verify": {
+      "kind": "observe_min",
+      "front": 2,
+      "top": 3
+    }
+  },
+  {
+    "id": "own_g4_q183",
+    "point_id": "own_g4_046",
+    "kind": "observe_min",
+    "stem": "从前面看能看到 5 个小正方形，从上面看能看到 4 个小正方形，这个物体至少由（ ）个小正方体搭成。",
+    "answer": 5,
+    "verify": {
+      "kind": "observe_min",
+      "front": 5,
+      "top": 4
+    }
+  },
+  {
+    "id": "own_g4_q184",
+    "point_id": "own_g4_046",
+    "kind": "choice",
+    "stem": "用 5 个小正方体搭一个物体，从前面看最多能看到（ ）个小正方形。",
+    "options": [
+      4,
+      3,
+      6,
+      5
+    ],
+    "answer": 5,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        3,
+        6,
+        5
+      ],
+      "correct": 3,
+      "rule": "把 5 个小正方体排成一排，从前面看能看到 5 个小正方形。"
+    }
+  },
+  {
+    "id": "own_g4_q185",
+    "point_id": "own_g4_047",
+    "kind": "law",
+    "stem": "39 + 15 = 15 + 39，运用了（ ）。",
+    "options": [
+      "乘法分配律",
+      "乘法交换律",
+      "加法交换律",
+      "乘法结合律",
+      "加法结合律"
+    ],
+    "answer": "加法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_add",
+      "a": 39,
+      "b": 15,
+      "options": [
+        "乘法分配律",
+        "乘法交换律",
+        "加法交换律",
+        "乘法结合律",
+        "加法结合律"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g4_q186",
+    "point_id": "own_g4_047",
+    "kind": "law",
+    "stem": "52 + 42 = 42 + 52，运用了（ ）。",
+    "options": [
+      "乘法分配律",
+      "加法交换律",
+      "乘法交换律",
+      "加法结合律",
+      "乘法结合律"
+    ],
+    "answer": "加法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_add",
+      "a": 52,
+      "b": 42,
+      "options": [
+        "乘法分配律",
+        "加法交换律",
+        "乘法交换律",
+        "加法结合律",
+        "乘法结合律"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g4_q187",
+    "point_id": "own_g4_047",
+    "kind": "law",
+    "stem": "988 + 226 = 226 + 988，运用了（ ）。",
+    "options": [
+      "加法结合律",
+      "乘法结合律",
+      "乘法交换律",
+      "加法交换律",
+      "乘法分配律"
+    ],
+    "answer": "加法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_add",
+      "a": 988,
+      "b": 226,
+      "options": [
+        "加法结合律",
+        "乘法结合律",
+        "乘法交换律",
+        "加法交换律",
+        "乘法分配律"
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g4_q188",
+    "point_id": "own_g4_047",
+    "kind": "arith_missing",
+    "stem": "67 + （ ） = 93",
+    "answer": 26,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 67,
+      "b": null,
+      "total": 93,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g4_q189",
+    "point_id": "own_g4_048",
+    "kind": "law",
+    "stem": "(33 + 45) + 28 = 33 + (45 + 28)，运用了（ ）。",
+    "options": [
+      "乘法交换律",
+      "加法结合律",
+      "加法交换律",
+      "乘法分配律",
+      "乘法结合律"
+    ],
+    "answer": "加法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_add",
+      "a": 33,
+      "b": 45,
+      "options": [
+        "乘法交换律",
+        "加法结合律",
+        "加法交换律",
+        "乘法分配律",
+        "乘法结合律"
+      ],
+      "correct": 1,
+      "c": 28
+    }
+  },
+  {
+    "id": "own_g4_q190",
+    "point_id": "own_g4_048",
+    "kind": "law",
+    "stem": "(579 + 31) + 32 = 579 + (31 + 32)，运用了（ ）。",
+    "options": [
+      "加法交换律",
+      "乘法交换律",
+      "乘法分配律",
+      "加法结合律",
+      "乘法结合律"
+    ],
+    "answer": "加法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_add",
+      "a": 579,
+      "b": 31,
+      "options": [
+        "加法交换律",
+        "乘法交换律",
+        "乘法分配律",
+        "加法结合律",
+        "乘法结合律"
+      ],
+      "correct": 3,
+      "c": 32
+    }
+  },
+  {
+    "id": "own_g4_q191",
+    "point_id": "own_g4_048",
+    "kind": "law",
+    "stem": "(38 + 16) + 79 = 38 + (16 + 79)，运用了（ ）。",
+    "options": [
+      "乘法交换律",
+      "乘法结合律",
+      "加法交换律",
+      "加法结合律",
+      "乘法分配律"
+    ],
+    "answer": "加法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_add",
+      "a": 38,
+      "b": 16,
+      "options": [
+        "乘法交换律",
+        "乘法结合律",
+        "加法交换律",
+        "加法结合律",
+        "乘法分配律"
+      ],
+      "correct": 3,
+      "c": 79
+    }
+  },
+  {
+    "id": "own_g4_q192",
+    "point_id": "own_g4_048",
+    "kind": "arith",
+    "stem": "(68 + 34) + 77 = （ ）",
+    "answer": 179,
+    "verify": {
+      "kind": "arith",
+      "expr": "(68+34)+77"
+    }
+  },
+  {
+    "id": "own_g4_q193",
+    "point_id": "own_g4_049",
+    "kind": "law",
+    "stem": "3 × 10 = 10 × 3，运用了（ ）。",
+    "options": [
+      "乘法结合律",
+      "乘法交换律",
+      "加法交换律",
+      "加法结合律",
+      "乘法分配律"
+    ],
+    "answer": "乘法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_mul",
+      "a": 3,
+      "b": 10,
+      "options": [
+        "乘法结合律",
+        "乘法交换律",
+        "加法交换律",
+        "加法结合律",
+        "乘法分配律"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g4_q194",
+    "point_id": "own_g4_049",
+    "kind": "law",
+    "stem": "41 × 7 = 7 × 41，运用了（ ）。",
+    "options": [
+      "加法结合律",
+      "乘法交换律",
+      "加法交换律",
+      "乘法分配律",
+      "乘法结合律"
+    ],
+    "answer": "乘法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_mul",
+      "a": 41,
+      "b": 7,
+      "options": [
+        "加法结合律",
+        "乘法交换律",
+        "加法交换律",
+        "乘法分配律",
+        "乘法结合律"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g4_q195",
+    "point_id": "own_g4_049",
+    "kind": "law",
+    "stem": "7 × 7 = 7 × 7，运用了（ ）。",
+    "options": [
+      "乘法分配律",
+      "乘法交换律",
+      "加法交换律",
+      "加法结合律",
+      "乘法结合律"
+    ],
+    "answer": "乘法交换律",
+    "verify": {
+      "kind": "law",
+      "pattern": "swap_mul",
+      "a": 7,
+      "b": 7,
+      "options": [
+        "乘法分配律",
+        "乘法交换律",
+        "加法交换律",
+        "加法结合律",
+        "乘法结合律"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g4_q196",
+    "point_id": "own_g4_049",
+    "kind": "arith_missing",
+    "stem": "8 × （ ） = 88",
+    "answer": 11,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 8,
+      "b": null,
+      "total": 88,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g4_q197",
+    "point_id": "own_g4_050",
+    "kind": "law",
+    "stem": "(9 × 2) × 33 = 9 × (2 × 33)，运用了（ ）。",
+    "options": [
+      "乘法结合律",
+      "加法交换律",
+      "乘法分配律",
+      "加法结合律",
+      "乘法交换律"
+    ],
+    "answer": "乘法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_mul",
+      "a": 9,
+      "b": 2,
+      "options": [
+        "乘法结合律",
+        "加法交换律",
+        "乘法分配律",
+        "加法结合律",
+        "乘法交换律"
+      ],
+      "correct": 0,
+      "c": 33
+    }
+  },
+  {
+    "id": "own_g4_q198",
+    "point_id": "own_g4_050",
+    "kind": "law",
+    "stem": "(9 × 75) × 4 = 9 × (75 × 4)，运用了（ ）。",
+    "options": [
+      "乘法交换律",
+      "加法结合律",
+      "乘法分配律",
+      "乘法结合律",
+      "加法交换律"
+    ],
+    "answer": "乘法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_mul",
+      "a": 9,
+      "b": 75,
+      "options": [
+        "乘法交换律",
+        "加法结合律",
+        "乘法分配律",
+        "乘法结合律",
+        "加法交换律"
+      ],
+      "correct": 3,
+      "c": 4
+    }
+  },
+  {
+    "id": "own_g4_q199",
+    "point_id": "own_g4_050",
+    "kind": "law",
+    "stem": "(16 × 4) × 6 = 16 × (4 × 6)，运用了（ ）。",
+    "options": [
+      "加法交换律",
+      "乘法结合律",
+      "加法结合律",
+      "乘法分配律",
+      "乘法交换律"
+    ],
+    "answer": "乘法结合律",
+    "verify": {
+      "kind": "law",
+      "pattern": "group_mul",
+      "a": 16,
+      "b": 4,
+      "options": [
+        "加法交换律",
+        "乘法结合律",
+        "加法结合律",
+        "乘法分配律",
+        "乘法交换律"
+      ],
+      "correct": 1,
+      "c": 6
+    }
+  },
+  {
+    "id": "own_g4_q200",
+    "point_id": "own_g4_050",
+    "kind": "arith",
+    "stem": "(8 × 2) × 54 = （ ）",
+    "answer": 864,
+    "verify": {
+      "kind": "arith",
+      "expr": "(8*2)*54"
+    }
+  },
+  {
+    "id": "own_g4_q201",
+    "point_id": "own_g4_051",
+    "kind": "law",
+    "stem": "(2 + 90) × 30 = 2 × 30 + 90 × 30，运用了（ ）。",
+    "options": [
+      "乘法交换律",
+      "乘法结合律",
+      "加法交换律",
+      "加法结合律",
+      "乘法分配律"
+    ],
+    "answer": "乘法分配律",
+    "verify": {
+      "kind": "law",
+      "pattern": "distrib",
+      "a": 2,
+      "b": 90,
+      "options": [
+        "乘法交换律",
+        "乘法结合律",
+        "加法交换律",
+        "加法结合律",
+        "乘法分配律"
+      ],
+      "correct": 4,
+      "c": 30
+    }
+  },
+  {
+    "id": "own_g4_q202",
+    "point_id": "own_g4_051",
+    "kind": "law",
+    "stem": "(60 + 6) × 7 = 60 × 7 + 6 × 7，运用了（ ）。",
+    "options": [
+      "加法结合律",
+      "乘法交换律",
+      "乘法结合律",
+      "乘法分配律",
+      "加法交换律"
+    ],
+    "answer": "乘法分配律",
+    "verify": {
+      "kind": "law",
+      "pattern": "distrib",
+      "a": 60,
+      "b": 6,
+      "options": [
+        "加法结合律",
+        "乘法交换律",
+        "乘法结合律",
+        "乘法分配律",
+        "加法交换律"
+      ],
+      "correct": 3,
+      "c": 7
+    }
+  },
+  {
+    "id": "own_g4_q203",
+    "point_id": "own_g4_051",
+    "kind": "law",
+    "stem": "(6 + 3) × 25 = 6 × 25 + 3 × 25，运用了（ ）。",
+    "options": [
+      "乘法交换律",
+      "加法交换律",
+      "乘法分配律",
+      "乘法结合律",
+      "加法结合律"
+    ],
+    "answer": "乘法分配律",
+    "verify": {
+      "kind": "law",
+      "pattern": "distrib",
+      "a": 6,
+      "b": 3,
+      "options": [
+        "乘法交换律",
+        "加法交换律",
+        "乘法分配律",
+        "乘法结合律",
+        "加法结合律"
+      ],
+      "correct": 2,
+      "c": 25
+    }
+  },
+  {
+    "id": "own_g4_q204",
+    "point_id": "own_g4_051",
+    "kind": "arith",
+    "stem": "(37 + 38) × 9 = （ ）",
+    "answer": 675,
+    "verify": {
+      "kind": "arith",
+      "expr": "(37+38)*9"
+    }
+  },
+  {
+    "id": "own_g4_q205",
+    "point_id": "own_g4_052",
+    "kind": "arith",
+    "stem": "(31 + 69) + 53 = （ ）",
+    "answer": 153,
+    "verify": {
+      "kind": "arith",
+      "expr": "(31+69)+53"
+    }
+  },
+  {
+    "id": "own_g4_q206",
+    "point_id": "own_g4_052",
+    "kind": "arith",
+    "stem": "25 × 4 × 7 = （ ）",
+    "answer": 700,
+    "verify": {
+      "kind": "arith",
+      "expr": "25*4*7"
+    }
+  },
+  {
+    "id": "own_g4_q207",
+    "point_id": "own_g4_052",
+    "kind": "arith",
+    "stem": "125 × 8 × 8 = （ ）",
+    "answer": 8000,
+    "verify": {
+      "kind": "arith",
+      "expr": "125*8*8"
+    }
+  },
+  {
+    "id": "own_g4_q208",
+    "point_id": "own_g4_052",
+    "kind": "arith",
+    "stem": "(8 + 2) × 24 = （ ）",
+    "answer": 240,
+    "verify": {
+      "kind": "arith",
+      "expr": "(8+2)*24"
+    }
+  },
+  {
+    "id": "own_g4_q209",
+    "point_id": "own_g4_053",
+    "kind": "decimal_count",
+    "stem": "0.9 里面有（ ）个 0.1。",
+    "answer": 9,
+    "verify": {
+      "kind": "decimal_count",
+      "value": "0.9",
+      "unit": "0.1"
+    }
+  },
+  {
+    "id": "own_g4_q210",
+    "point_id": "own_g4_053",
+    "kind": "decimal_count",
+    "stem": "0.25 里面有（ ）个 0.01。",
+    "answer": 25,
+    "verify": {
+      "kind": "decimal_count",
+      "value": "0.25",
+      "unit": "0.01"
+    }
+  },
+  {
+    "id": "own_g4_q211",
+    "point_id": "own_g4_053",
+    "kind": "decimal_count",
+    "stem": "0.015 里面有（ ）个 0.001。",
+    "answer": 15,
+    "verify": {
+      "kind": "decimal_count",
+      "value": "0.015",
+      "unit": "0.001"
+    }
+  },
+  {
+    "id": "own_g4_q212",
+    "point_id": "own_g4_053",
+    "kind": "decimal_unit",
+    "stem": "3.25 的计数单位是（ ）。",
+    "answer": "0.01",
+    "verify": {
+      "kind": "decimal_unit",
+      "value": "3.25"
+    }
+  },
+  {
+    "id": "own_g4_q213",
+    "point_id": "own_g4_054",
+    "kind": "decimal_read",
+    "stem": "100.5 读作（ ）。",
+    "answer": "一百点五",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "100.5"
+    }
+  },
+  {
+    "id": "own_g4_q214",
+    "point_id": "own_g4_054",
+    "kind": "decimal_read",
+    "stem": "12.04 读作（ ）。",
+    "answer": "十二点零四",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "12.04"
+    }
+  },
+  {
+    "id": "own_g4_q215",
+    "point_id": "own_g4_054",
+    "kind": "decimal_write",
+    "stem": "四点一五写作（ ）。",
+    "answer": "4.15",
+    "verify": {
+      "kind": "decimal_write",
+      "value": "4.15",
+      "reading": "四点一五"
+    }
+  },
+  {
+    "id": "own_g4_q216",
+    "point_id": "own_g4_054",
+    "kind": "decimal_write",
+    "stem": "零点九写作（ ）。",
+    "answer": "0.9",
+    "verify": {
+      "kind": "decimal_write",
+      "value": "0.9",
+      "reading": "零点九"
+    }
+  },
+  {
+    "id": "own_g4_q217",
+    "point_id": "own_g4_055",
+    "kind": "decimal_tail",
+    "stem": "在 0.5 的末尾添上一个 0，得到的小数是（ ）。",
+    "answer": "0.50",
+    "verify": {
+      "kind": "decimal_tail",
+      "value": "0.5",
+      "mode": "add",
+      "n": 1
+    }
+  },
+  {
+    "id": "own_g4_q218",
+    "point_id": "own_g4_055",
+    "kind": "decimal_tail",
+    "stem": "把 0.50 末尾的 一个 0 去掉，得到的小数是（ ）。",
+    "answer": "0.5",
+    "verify": {
+      "kind": "decimal_tail",
+      "value": "0.50",
+      "mode": "drop",
+      "n": 1
+    }
+  },
+  {
+    "id": "own_g4_q219",
+    "point_id": "own_g4_055",
+    "kind": "decimal_tail",
+    "stem": "把 2.40 末尾的 一个 0 去掉，得到的小数是（ ）。",
+    "answer": "2.4",
+    "verify": {
+      "kind": "decimal_tail",
+      "value": "2.40",
+      "mode": "drop",
+      "n": 1
+    }
+  },
+  {
+    "id": "own_g4_q220",
+    "point_id": "own_g4_055",
+    "kind": "choice",
+    "stem": "在小数的末尾添上 0 或去掉 0，小数的大小（ ）。",
+    "options": [
+      "无法确定",
+      "变小",
+      "不变",
+      "变大"
+    ],
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "无法确定",
+        "变小",
+        "不变",
+        "变大"
+      ],
+      "correct": 2,
+      "rule": "小数的末尾添上 0 或去掉 0，小数的大小不变。"
+    }
+  },
+  {
+    "id": "own_g4_q221",
+    "point_id": "own_g4_056",
+    "kind": "dec_compare",
+    "stem": "在○里填上＞、＜或＝：2.34 ○ 5.36",
+    "answer": "<",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "2.34",
+      "b": "5.36"
+    }
+  },
+  {
+    "id": "own_g4_q222",
+    "point_id": "own_g4_056",
+    "kind": "dec_compare",
+    "stem": "在○里填上＞、＜或＝：3.922 ○ 4.455",
+    "answer": "<",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "3.922",
+      "b": "4.455"
+    }
+  },
+  {
+    "id": "own_g4_q223",
+    "point_id": "own_g4_056",
+    "kind": "choice_dec_compare",
+    "stem": "在○里填上＞、＜或＝：4.01 ○ 4.85",
+    "options": [
+      "=",
+      ">",
+      "<"
+    ],
+    "answer": "<",
+    "verify": {
+      "kind": "choice_dec_compare",
+      "a": "4.01",
+      "b": "4.85",
+      "options": [
+        "=",
+        ">",
+        "<"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g4_q224",
+    "point_id": "own_g4_056",
+    "kind": "choice",
+    "stem": "下面各数中，最大的是（ ）。",
+    "options": [
+      "3.55",
+      "3.02",
+      "3.45",
+      "3.52"
+    ],
+    "answer": "3.55",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "3.55",
+        "3.02",
+        "3.45",
+        "3.52"
+      ],
+      "correct": 0,
+      "rule": "从大到小排列：3.55＞3.52＞3.45＞3.02，最大的是 3.55。"
+    }
+  },
+  {
+    "id": "own_g4_q225",
+    "point_id": "own_g4_057",
+    "kind": "decimal_shift",
+    "stem": "把 2.5 的小数点向右移动一位，得到（ ）。",
+    "answer": "25",
+    "verify": {
+      "kind": "decimal_shift",
+      "value": "2.5",
+      "move": 1,
+      "dir": "right"
+    }
+  },
+  {
+    "id": "own_g4_q226",
+    "point_id": "own_g4_057",
+    "kind": "decimal_shift",
+    "stem": "把 0.25 的小数点向右移动一位，得到（ ）。",
+    "answer": "2.5",
+    "verify": {
+      "kind": "decimal_shift",
+      "value": "0.25",
+      "move": 1,
+      "dir": "right"
+    }
+  },
+  {
+    "id": "own_g4_q227",
+    "point_id": "own_g4_057",
+    "kind": "decimal_shift",
+    "stem": "把 25 的小数点向左移动一位，得到（ ）。",
+    "answer": "2.5",
+    "verify": {
+      "kind": "decimal_shift",
+      "value": "25",
+      "move": 1,
+      "dir": "left"
+    }
+  },
+  {
+    "id": "own_g4_q228",
+    "point_id": "own_g4_057",
+    "kind": "decimal_shift",
+    "stem": "把 3.6 的小数点向右移动两位，得到（ ）。",
+    "answer": "360",
+    "verify": {
+      "kind": "decimal_shift",
+      "value": "3.6",
+      "move": 2,
+      "dir": "right"
+    }
+  },
+  {
+    "id": "own_g4_q229",
+    "point_id": "own_g4_058",
+    "kind": "unit_convert_dec",
+    "stem": "2.5 米 = （ ）厘米。",
+    "answer": "250",
+    "verify": {
+      "kind": "unit_convert_dec",
+      "value": "2.5",
+      "from": "米",
+      "to": "厘米",
+      "rates": {
+        "米": 100,
+        "分米": 10,
+        "厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g4_q230",
+    "point_id": "own_g4_058",
+    "kind": "unit_convert_dec",
+    "stem": "350 厘米 = （ ）米。",
+    "answer": "3.5",
+    "verify": {
+      "kind": "unit_convert_dec",
+      "value": "350",
+      "from": "厘米",
+      "to": "米",
+      "rates": {
+        "米": 100,
+        "分米": 10,
+        "厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g4_q231",
+    "point_id": "own_g4_058",
+    "kind": "unit_convert_dec",
+    "stem": "0.6 千克 = （ ）克。",
+    "answer": "600",
+    "verify": {
+      "kind": "unit_convert_dec",
+      "value": "0.6",
+      "from": "千克",
+      "to": "克",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g4_q232",
+    "point_id": "own_g4_058",
+    "kind": "unit_convert_dec",
+    "stem": "2.8 元 = （ ）角。",
+    "answer": "28",
+    "verify": {
+      "kind": "unit_convert_dec",
+      "value": "2.8",
+      "from": "元",
+      "to": "角",
+      "rates": {
+        "元": 100,
+        "角": 10,
+        "分": 1
+      }
+    }
+  },
+  {
+    "id": "own_g4_q233",
+    "point_id": "own_g4_059",
+    "kind": "shape_prop",
+    "stem": "三角形有（ ）条边。",
+    "answer": 3,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "三角形",
+      "prop": "边"
+    }
+  },
+  {
+    "id": "own_g4_q234",
+    "point_id": "own_g4_059",
+    "kind": "shape_prop",
+    "stem": "三角形有（ ）个角。",
+    "answer": 3,
+    "verify": {
+      "kind": "shape_prop",
+      "shape": "三角形",
+      "prop": "角"
+    }
+  },
+  {
+    "id": "own_g4_q235",
+    "point_id": "own_g4_059",
+    "kind": "choice",
+    "stem": "由三条线段围成的图形叫（ ）。",
+    "options": [
+      "五边形",
+      "四边形",
+      "三角形",
+      "圆形"
+    ],
+    "answer": "三角形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "五边形",
+        "四边形",
+        "三角形",
+        "圆形"
+      ],
+      "correct": 2,
+      "rule": "由三条线段围成的图形叫三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q236",
+    "point_id": "own_g4_059",
+    "kind": "choice",
+    "stem": "三角形有（ ）个顶点。",
+    "options": [
+      2,
+      4,
+      1,
+      3
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "correct": 3,
+      "rule": "三角形有 3 个顶点、3 条边、3 个角。"
+    }
+  },
+  {
+    "id": "own_g4_q237",
+    "point_id": "own_g4_060",
+    "kind": "choice",
+    "stem": "三角形具有（ ）性。",
+    "options": [
+      "不稳定",
+      "稳定",
+      "易变",
+      "对称"
+    ],
+    "answer": "稳定",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不稳定",
+        "稳定",
+        "易变",
+        "对称"
+      ],
+      "correct": 1,
+      "rule": "三角形具有稳定性，不容易变形。"
+    }
+  },
+  {
+    "id": "own_g4_q238",
+    "point_id": "own_g4_060",
+    "kind": "triangle_side",
+    "stem": "三条线段分别长 4 厘米、6 厘米、9 厘米，它们（ ）围成一个三角形。",
+    "answer": "能",
+    "verify": {
+      "kind": "triangle_side",
+      "sides": [
+        4,
+        6,
+        9
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q239",
+    "point_id": "own_g4_060",
+    "kind": "triangle_side",
+    "stem": "三条线段分别长 9 厘米、2 厘米、14 厘米，它们（ ）围成一个三角形。",
+    "answer": "不能",
+    "verify": {
+      "kind": "triangle_side",
+      "sides": [
+        9,
+        2,
+        14
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q240",
+    "point_id": "own_g4_060",
+    "kind": "triangle_third",
+    "stem": "一个三角形的两条边分别是 5 厘米和 8 厘米，第三条边最长是（ ）厘米（取整厘米数）。",
+    "answer": 12,
+    "verify": {
+      "kind": "triangle_third",
+      "a": 5,
+      "b": 8
+    }
+  },
+  {
+    "id": "own_g4_q241",
+    "point_id": "own_g4_061",
+    "kind": "choice",
+    "stem": "一个三角形有两个锐角，一个钝角，这个三角形是（ ）三角形。",
+    "options": [
+      "锐角",
+      "直角",
+      "钝角",
+      "等腰"
+    ],
+    "answer": "钝角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "锐角",
+        "直角",
+        "钝角",
+        "等腰"
+      ],
+      "correct": 2,
+      "rule": "有一个钝角的三角形是钝角三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q242",
+    "point_id": "own_g4_061",
+    "kind": "choice",
+    "stem": "一个三角形有一个直角，它是（ ）三角形。",
+    "options": [
+      "直角",
+      "钝角",
+      "等边",
+      "锐角"
+    ],
+    "answer": "直角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "直角",
+        "钝角",
+        "等边",
+        "锐角"
+      ],
+      "correct": 0,
+      "rule": "有一个直角的三角形是直角三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q243",
+    "point_id": "own_g4_061",
+    "kind": "choice",
+    "stem": "三个角都是锐角的三角形是（ ）三角形。",
+    "options": [
+      "钝角",
+      "直角",
+      "锐角",
+      "等腰"
+    ],
+    "answer": "锐角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "钝角",
+        "直角",
+        "锐角",
+        "等腰"
+      ],
+      "correct": 2,
+      "rule": "三个角都是锐角的三角形是锐角三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q244",
+    "point_id": "own_g4_061",
+    "kind": "choice",
+    "stem": "直角三角形中，最大的角是（ ）。",
+    "options": [
+      "钝角",
+      "直角",
+      "平角",
+      "锐角"
+    ],
+    "answer": "直角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "钝角",
+        "直角",
+        "平角",
+        "锐角"
+      ],
+      "correct": 1,
+      "rule": "直角三角形中最大的角是直角。"
+    }
+  },
+  {
+    "id": "own_g4_q245",
+    "point_id": "own_g4_062",
+    "kind": "choice",
+    "stem": "两条边相等的三角形是（ ）三角形。",
+    "options": [
+      "等边",
+      "钝角",
+      "等腰",
+      "直角"
+    ],
+    "answer": "等腰",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "等边",
+        "钝角",
+        "等腰",
+        "直角"
+      ],
+      "correct": 2,
+      "rule": "两条边相等的三角形是等腰三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q246",
+    "point_id": "own_g4_062",
+    "kind": "choice",
+    "stem": "三条边都相等的三角形是（ ）三角形。",
+    "options": [
+      "等腰",
+      "锐角",
+      "等边",
+      "直角"
+    ],
+    "answer": "等边",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "等腰",
+        "锐角",
+        "等边",
+        "直角"
+      ],
+      "correct": 2,
+      "rule": "三条边都相等的三角形是等边三角形。"
+    }
+  },
+  {
+    "id": "own_g4_q247",
+    "point_id": "own_g4_062",
+    "kind": "choice",
+    "stem": "等边三角形的三个角都是（ ）度。",
+    "options": [
+      90,
+      45,
+      180,
+      60
+    ],
+    "answer": 60,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        90,
+        45,
+        180,
+        60
+      ],
+      "correct": 3,
+      "rule": "等边三角形的三个角都是 60°。"
+    }
+  },
+  {
+    "id": "own_g4_q248",
+    "point_id": "own_g4_062",
+    "kind": "choice",
+    "stem": "等腰三角形中，相等的两条边叫（ ）。",
+    "options": [
+      "腰",
+      "边",
+      "底",
+      "高"
+    ],
+    "answer": "腰",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "腰",
+        "边",
+        "底",
+        "高"
+      ],
+      "correct": 0,
+      "rule": "等腰三角形中相等的两条边叫腰，第三条边叫底。"
+    }
+  },
+  {
+    "id": "own_g4_q249",
+    "point_id": "own_g4_063",
+    "kind": "triangle_angle",
+    "stem": "一个三角形的两个角分别是 71° 和 69°，第三个角是（ ）°。",
+    "answer": 40,
+    "verify": {
+      "kind": "triangle_angle",
+      "a": 71,
+      "b": 69
+    }
+  },
+  {
+    "id": "own_g4_q250",
+    "point_id": "own_g4_063",
+    "kind": "triangle_angle",
+    "stem": "一个三角形的两个角分别是 89° 和 53°，第三个角是（ ）°。",
+    "answer": 38,
+    "verify": {
+      "kind": "triangle_angle",
+      "a": 89,
+      "b": 53
+    }
+  },
+  {
+    "id": "own_g4_q251",
+    "point_id": "own_g4_063",
+    "kind": "choice",
+    "stem": "三角形的内角和是（ ）度。",
+    "options": [
+      270,
+      360,
+      90,
+      180
+    ],
+    "answer": 180,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        270,
+        360,
+        90,
+        180
+      ],
+      "correct": 3,
+      "rule": "三角形的内角和是 180°。"
+    }
+  },
+  {
+    "id": "own_g4_q252",
+    "point_id": "own_g4_063",
+    "kind": "triangle_angle",
+    "stem": "一个直角三角形的一个锐角是 40°，另一个锐角是（ ）°。",
+    "answer": 50,
+    "verify": {
+      "kind": "triangle_angle",
+      "a": 90,
+      "b": 40
+    }
+  },
+  {
+    "id": "own_g4_q253",
+    "point_id": "own_g4_064",
+    "kind": "arith",
+    "stem": "等边三角形的边长是 16 厘米，它的周长是多少厘米？",
+    "answer": 48,
+    "verify": {
+      "kind": "arith",
+      "expr": "16*3"
+    }
+  },
+  {
+    "id": "own_g4_q254",
+    "point_id": "own_g4_064",
+    "kind": "triangle_angle",
+    "stem": "一个三角形的两个角分别是 89° 和 55°，第三个角是（ ）°。",
+    "answer": 36,
+    "verify": {
+      "kind": "triangle_angle",
+      "a": 89,
+      "b": 55
+    }
+  },
+  {
+    "id": "own_g4_q255",
+    "point_id": "own_g4_064",
+    "kind": "triangle_third",
+    "stem": "一个三角形的两条边分别是 12 厘米和 8 厘米，第三条边最长是（ ）厘米（取整厘米数）。",
+    "answer": 19,
+    "verify": {
+      "kind": "triangle_third",
+      "a": 12,
+      "b": 8
+    }
+  },
+  {
+    "id": "own_g4_q256",
+    "point_id": "own_g4_064",
+    "kind": "arith",
+    "stem": "217 - 26 - 12 = （ ）",
+    "answer": 179,
+    "verify": {
+      "kind": "arith",
+      "expr": "217-26-12"
+    }
+  },
+  {
+    "id": "own_g4_q257",
+    "point_id": "own_g4_065",
+    "kind": "decimal_arith",
+    "stem": "4.76 + 9.39 = （ ）",
+    "answer": "14.15",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "4.76",
+      "b": "9.39",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q258",
+    "point_id": "own_g4_065",
+    "kind": "decimal_arith",
+    "stem": "7.66 + 6.64 = （ ）",
+    "answer": "14.3",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "7.66",
+      "b": "6.64",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q259",
+    "point_id": "own_g4_065",
+    "kind": "decimal_arith",
+    "stem": "一支钢笔 9.55 元，一本笔记本 4.13 元，买这两样东西一共要几元？",
+    "answer": "13.68",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "9.55",
+      "b": "4.13",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q260",
+    "point_id": "own_g4_065",
+    "kind": "decimal_arith",
+    "stem": "6.1 + 3.4 = （ ）",
+    "answer": "9.5",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "6.1",
+      "b": "3.4",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q261",
+    "point_id": "own_g4_066",
+    "kind": "decimal_arith",
+    "stem": "8.29 - 1.39 = （ ）",
+    "answer": "6.9",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "8.29",
+      "b": "1.39",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q262",
+    "point_id": "own_g4_066",
+    "kind": "decimal_arith",
+    "stem": "4.84 - 4.10 = （ ）",
+    "answer": "0.74",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "4.84",
+      "b": "4.10",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q263",
+    "point_id": "own_g4_066",
+    "kind": "decimal_arith",
+    "stem": "6.3 - 2.7 = （ ）",
+    "answer": "3.6",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "6.3",
+      "b": "2.7",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q264",
+    "point_id": "own_g4_066",
+    "kind": "decimal_arith",
+    "stem": "一根绳子长 11.49 米，用去 1.50 米，还剩几米？",
+    "answer": "9.99",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "11.49",
+      "b": "1.50",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q265",
+    "point_id": "own_g4_067",
+    "kind": "decimal_arith",
+    "stem": "4.63 + 5.49 - 4.09 = （ ）",
+    "answer": "6.03",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "4.63",
+      "b": "5.49",
+      "c": "4.09",
+      "ops": [
+        "+",
+        "-"
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q266",
+    "point_id": "own_g4_067",
+    "kind": "decimal_arith",
+    "stem": "8.40 - 4.25 + 0.45 = （ ）",
+    "answer": "4.6",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "8.40",
+      "b": "4.25",
+      "c": "0.45",
+      "ops": [
+        "-",
+        "+"
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q267",
+    "point_id": "own_g4_067",
+    "kind": "decimal_arith",
+    "stem": "9.88 + 6.72 = （ ）",
+    "answer": "16.6",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "9.88",
+      "b": "6.72",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q268",
+    "point_id": "own_g4_067",
+    "kind": "decimal_arith",
+    "stem": "14.63 - 7.84 = （ ）",
+    "answer": "6.79",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "14.63",
+      "b": "7.84",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q269",
+    "point_id": "own_g4_068",
+    "kind": "decimal_arith",
+    "stem": "小红买一本书花了 7.04 元，买一个文具盒花了 3.98 元，一共花了几元？",
+    "answer": "11.02",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "7.04",
+      "b": "3.98",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q270",
+    "point_id": "own_g4_068",
+    "kind": "decimal_arith",
+    "stem": "一桶油重 9.80 千克，用去 5.00 千克，还剩几千克？",
+    "answer": "4.8",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "9.80",
+      "b": "5.00",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g4_q271",
+    "point_id": "own_g4_068",
+    "kind": "decimal_arith",
+    "stem": "6.42 + 7.46 = （ ）",
+    "answer": "13.88",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "6.42",
+      "b": "7.46",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g4_q272",
+    "point_id": "own_g4_068",
+    "kind": "decimal_arith",
+    "stem": "8.12 + 11.88 + 3.01 = （ ）",
+    "answer": "23.01",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "8.12",
+      "b": "11.88",
+      "c": "3.01",
+      "ops": [
+        "+",
+        "+"
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q273",
+    "point_id": "own_g4_069",
+    "kind": "choice",
+    "stem": "下面的图形中，（ ）是轴对称图形。",
+    "options": [
+      "梯形",
+      "长方形",
+      "任意三角形",
+      "平行四边形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "梯形",
+        "长方形",
+        "任意三角形",
+        "平行四边形"
+      ],
+      "correct": 1,
+      "rule": "长方形沿一条直线对折后两边能完全重合，是轴对称图形；一般的平行四边形、梯形和三角形不是轴对称图形。"
+    }
+  },
+  {
+    "id": "own_g4_q274",
+    "point_id": "own_g4_069",
+    "kind": "choice",
+    "stem": "长方形有（ ）条对称轴。",
+    "options": [
+      3,
+      4,
+      2,
+      1
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "correct": 2,
+      "rule": "长方形有 2 条对称轴。"
+    }
+  },
+  {
+    "id": "own_g4_q275",
+    "point_id": "own_g4_069",
+    "kind": "choice",
+    "stem": "正方形有（ ）条对称轴。",
+    "options": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "correct": 0,
+      "rule": "正方形有 4 条对称轴。"
+    }
+  },
+  {
+    "id": "own_g4_q276",
+    "point_id": "own_g4_069",
+    "kind": "choice",
+    "stem": "等边三角形有（ ）条对称轴。",
+    "options": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "correct": 1,
+      "rule": "等边三角形有 3 条对称轴。"
+    }
+  },
+  {
+    "id": "own_g4_q277",
+    "point_id": "own_g4_070",
+    "kind": "choice",
+    "stem": "画轴对称图形的另一半时，要先找到（ ）。",
+    "options": [
+      "边",
+      "对称轴",
+      "对称点",
+      "顶点"
+    ],
+    "answer": "对称点",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "边",
+        "对称轴",
+        "对称点",
+        "顶点"
+      ],
+      "correct": 2,
+      "rule": "画轴对称图形的另一半时，先找到关键点的对称点，再连起来。"
+    }
+  },
+  {
+    "id": "own_g4_q278",
+    "point_id": "own_g4_070",
+    "kind": "choice",
+    "stem": "一个图形沿一条直线对折后，两边（ ）。",
+    "options": [
+      "形状不同",
+      "完全重合",
+      "位置不同",
+      "大小不同"
+    ],
+    "answer": "完全重合",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "形状不同",
+        "完全重合",
+        "位置不同",
+        "大小不同"
+      ],
+      "correct": 1,
+      "rule": "轴对称图形沿对称轴对折后，两边完全重合。"
+    }
+  },
+  {
+    "id": "own_g4_q279",
+    "point_id": "own_g4_070",
+    "kind": "choice",
+    "stem": "圆有（ ）条对称轴。",
+    "options": [
+      1,
+      4,
+      "无数",
+      2
+    ],
+    "answer": "无数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1,
+        4,
+        "无数",
+        2
+      ],
+      "correct": 2,
+      "rule": "圆有无数条对称轴。"
+    }
+  },
+  {
+    "id": "own_g4_q280",
+    "point_id": "own_g4_070",
+    "kind": "choice",
+    "stem": "等腰三角形有（ ）条对称轴。",
+    "options": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "correct": 3,
+      "rule": "等腰三角形有 1 条对称轴。"
+    }
+  },
+  {
+    "id": "own_g4_q281",
+    "point_id": "own_g4_071",
+    "kind": "choice",
+    "stem": "图形平移后，（ ）发生了改变。",
+    "options": [
+      "位置",
+      "大小",
+      "形状",
+      "方向"
+    ],
+    "answer": "位置",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "位置",
+        "大小",
+        "形状",
+        "方向"
+      ],
+      "correct": 0,
+      "rule": "图形平移后，形状、大小和方向都不变，只有位置发生了变化。"
+    }
+  },
+  {
+    "id": "own_g4_q282",
+    "point_id": "own_g4_071",
+    "kind": "choice",
+    "stem": "把一个图形向右平移 5 格，图形的（ ）发生了变化。",
+    "options": [
+      "大小",
+      "形状",
+      "方向",
+      "位置"
+    ],
+    "answer": "位置",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "大小",
+        "形状",
+        "方向",
+        "位置"
+      ],
+      "correct": 3,
+      "rule": "平移只改变图形的位置，不改变形状、大小和方向。"
+    }
+  },
+  {
+    "id": "own_g4_q283",
+    "point_id": "own_g4_071",
+    "kind": "choice",
+    "stem": "平移时，图形上的每一点都向（ ）方向移动了相同的距离。",
+    "options": [
+      "同一个",
+      "不同",
+      "相反",
+      "任意"
+    ],
+    "answer": "同一个",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "同一个",
+        "不同",
+        "相反",
+        "任意"
+      ],
+      "correct": 0,
+      "rule": "平移时，图形上的每一点都向同一个方向移动了相同的距离。"
+    }
+  },
+  {
+    "id": "own_g4_q284",
+    "point_id": "own_g4_071",
+    "kind": "arith",
+    "stem": "一个图形向右平移 6 格，再向左平移 2 格，相当于向右平移了（ ）格。",
+    "answer": 4,
+    "verify": {
+      "kind": "arith",
+      "expr": "6-2"
+    }
+  },
+  {
+    "id": "own_g4_q285",
+    "point_id": "own_g4_072",
+    "kind": "choice",
+    "stem": "平均数表示（ ）。",
+    "options": [
+      "一组数据的平均水平",
+      "一组数据中最小的数",
+      "一组数据中最大的数",
+      "一组数据的总和"
+    ],
+    "answer": "一组数据的平均水平",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一组数据的平均水平",
+        "一组数据中最小的数",
+        "一组数据中最大的数",
+        "一组数据的总和"
+      ],
+      "correct": 0,
+      "rule": "平均数表示一组数据的平均水平。"
+    }
+  },
+  {
+    "id": "own_g4_q286",
+    "point_id": "own_g4_072",
+    "kind": "choice",
+    "stem": "求平均数的方法是（ ）。",
+    "options": [
+      "总数 - 份数",
+      "总数 + 份数",
+      "总数 × 份数",
+      "总数 ÷ 份数"
+    ],
+    "answer": "总数 ÷ 份数",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "总数 - 份数",
+        "总数 + 份数",
+        "总数 × 份数",
+        "总数 ÷ 份数"
+      ],
+      "correct": 3,
+      "rule": "平均数 = 总数 ÷ 份数。"
+    }
+  },
+  {
+    "id": "own_g4_q287",
+    "point_id": "own_g4_072",
+    "kind": "choice",
+    "stem": "平均数（ ）是这组数据中最大的一个。",
+    "options": [
+      "一定不是",
+      "不一定",
+      "一定是",
+      "一定"
+    ],
+    "answer": "不一定",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "一定不是",
+        "不一定",
+        "一定是",
+        "一定"
+      ],
+      "correct": 1,
+      "rule": "平均数不一定是这组数据中最大的一个，它在最大数和最小数之间。"
+    }
+  },
+  {
+    "id": "own_g4_q288",
+    "point_id": "own_g4_072",
+    "kind": "choice",
+    "stem": "把几个不相等的数变得同样多，用的方法是（ ）。",
+    "options": [
+      "乘法",
+      "减法",
+      "移多补少",
+      "加法"
+    ],
+    "answer": "移多补少",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "乘法",
+        "减法",
+        "移多补少",
+        "加法"
+      ],
+      "correct": 2,
+      "rule": "移多补少是把几个不相等的数变得同样多的方法。"
+    }
+  },
+  {
+    "id": "own_g4_q289",
+    "point_id": "own_g4_073",
+    "kind": "average",
+    "stem": "小明 3 次跳绳分别跳了 6、9、15 下，平均每次跳（ ）下。",
+    "answer": 10,
+    "verify": {
+      "kind": "average",
+      "values": [
+        6,
+        9,
+        15
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q290",
+    "point_id": "own_g4_073",
+    "kind": "average",
+    "stem": "四（1）班 4 个小组分别做了 11、10、16、23 件好事，平均每个小组做（ ）件好事。",
+    "answer": 15,
+    "verify": {
+      "kind": "average",
+      "values": [
+        11,
+        10,
+        16,
+        23
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q291",
+    "point_id": "own_g4_073",
+    "kind": "average",
+    "stem": "5 名同学的体重分别是 91、102、104、83、95 千克，平均体重是（ ）千克。",
+    "answer": 95,
+    "verify": {
+      "kind": "average",
+      "values": [
+        91,
+        102,
+        104,
+        83,
+        95
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q292",
+    "point_id": "own_g4_073",
+    "kind": "average",
+    "stem": "商店 3 天卖出商品 59、50、44 件，平均每天卖出（ ）件。",
+    "answer": 51,
+    "verify": {
+      "kind": "average",
+      "values": [
+        59,
+        50,
+        44
+      ]
+    }
+  },
+  {
+    "id": "own_g4_q293",
+    "point_id": "own_g4_074",
+    "kind": "choice",
+    "stem": "复式条形统计图用（ ）来区分不同的项目。",
+    "options": [
+      "不同粗细的直条",
+      "不同颜色的直条",
+      "不同位置的直条",
+      "不同长度的直条"
+    ],
+    "answer": "不同颜色的直条",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不同粗细的直条",
+        "不同颜色的直条",
+        "不同位置的直条",
+        "不同长度的直条"
+      ],
+      "correct": 1,
+      "rule": "复式条形统计图用不同颜色的直条区分不同的项目。"
+    }
+  },
+  {
+    "id": "own_g4_q294",
+    "point_id": "own_g4_074",
+    "kind": "table",
+    "stem": "四年级男生、女生最喜欢的运动人数：跑步男生 12 人、女生 10 人；跳绳男生 8 人、女生 18 人。最喜欢跳绳的女生有（ ）人。",
+    "answer": 18,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "跑步男生": 12,
+        "跑步女生": 10,
+        "跳绳男生": 8,
+        "跳绳女生": 18
+      },
+      "ask": "跳绳女生"
+    }
+  },
+  {
+    "id": "own_g4_q295",
+    "point_id": "own_g4_074",
+    "kind": "table_diff",
+    "stem": "四年级男生、女生最喜欢的运动人数：跑步男生 12 人、女生 10 人；跳绳男生 8 人、女生 18 人。最喜欢跳绳的女生比男生多（ ）人。",
+    "answer": 10,
+    "verify": {
+      "kind": "table_diff",
+      "cells": {
+        "跑步男生": 12,
+        "跑步女生": 10,
+        "跳绳男生": 8,
+        "跳绳女生": 18
+      },
+      "a": "跳绳女生",
+      "b": "跳绳男生"
+    }
+  },
+  {
+    "id": "own_g4_q296",
+    "point_id": "own_g4_074",
+    "kind": "table_extreme",
+    "stem": "四年级男生、女生最喜欢的运动人数：跑步男生 12 人、女生 10 人；跳绳男生 8 人、女生 18 人。数量最多的是（ ）。",
+    "answer": "跳绳女生",
+    "verify": {
+      "kind": "table_extreme",
+      "cells": {
+        "跑步男生": 12,
+        "跑步女生": 10,
+        "跳绳男生": 8,
+        "跳绳女生": 18
+      },
+      "mode": "max"
+    }
+  },
+  {
+    "id": "own_g4_q297",
+    "point_id": "own_g4_075",
+    "kind": "table",
+    "stem": "某小学四年级和五年级两个班的植树情况：四年级一班 45 棵，二班 38 棵；五年级一班 52 棵，二班 47 棵。五年级一班植树（ ）棵。",
+    "answer": 52,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "四年级一班": 45,
+        "四年级二班": 38,
+        "五年级一班": 52,
+        "五年级二班": 47
+      },
+      "ask": "五年级一班"
+    }
+  },
+  {
+    "id": "own_g4_q298",
+    "point_id": "own_g4_075",
+    "kind": "table_extreme",
+    "stem": "某小学四年级和五年级两个班的植树情况：四年级一班 45 棵，二班 38 棵；五年级一班 52 棵，二班 47 棵。数量最多的是（ ）。",
+    "answer": "五年级一班",
+    "verify": {
+      "kind": "table_extreme",
+      "cells": {
+        "四年级一班": 45,
+        "四年级二班": 38,
+        "五年级一班": 52,
+        "五年级二班": 47
+      },
+      "mode": "max"
+    }
+  },
+  {
+    "id": "own_g4_q299",
+    "point_id": "own_g4_075",
+    "kind": "table_diff",
+    "stem": "某小学四年级和五年级两个班的植树情况：四年级一班 45 棵，二班 38 棵；五年级一班 52 棵，二班 47 棵。五年级一班比四年级一班多植树（ ）棵。",
+    "answer": 7,
+    "verify": {
+      "kind": "table_diff",
+      "cells": {
+        "四年级一班": 45,
+        "四年级二班": 38,
+        "五年级一班": 52,
+        "五年级二班": 47
+      },
+      "a": "五年级一班",
+      "b": "四年级一班"
+    }
+  },
+  {
+    "id": "own_g4_q300",
+    "point_id": "own_g4_075",
+    "kind": "arith",
+    "stem": "四年级一班植树 45 棵，二班植树 38 棵，四年级一共植树（ ）棵。",
+    "answer": 83,
+    "verify": {
+      "kind": "arith",
+      "expr": "45+38"
+    }
+  },
+  {
+    "id": "own_g4_q301",
+    "point_id": "own_g4_076",
+    "kind": "chick_rabbit",
+    "stem": "用列表法解：鸡兔同笼，共有 12 个头，38 只脚，鸡有（ ）只。",
+    "answer": 5,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 12,
+      "legs": 38,
+      "ask": "鸡"
+    }
+  },
+  {
+    "id": "own_g4_q302",
+    "point_id": "own_g4_076",
+    "kind": "chick_rabbit",
+    "stem": "用列表法解：鸡兔同笼，共有 8 个头，30 只脚，兔有（ ）只。",
+    "answer": 7,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 8,
+      "legs": 30,
+      "ask": "兔"
+    }
+  },
+  {
+    "id": "own_g4_q303",
+    "point_id": "own_g4_076",
+    "kind": "chick_rabbit",
+    "stem": "用列表法解：鸡兔同笼，共有 6 个头，16 只脚，鸡有（ ）只。",
+    "answer": 4,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 6,
+      "legs": 16,
+      "ask": "鸡"
+    }
+  },
+  {
+    "id": "own_g4_q304",
+    "point_id": "own_g4_076",
+    "kind": "chick_rabbit",
+    "stem": "用列表法解：鸡兔同笼，共有 11 个头，26 只脚，兔有（ ）只。",
+    "answer": 2,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 11,
+      "legs": 26,
+      "ask": "兔"
+    }
+  },
+  {
+    "id": "own_g4_q305",
+    "point_id": "own_g4_077",
+    "kind": "chick_rabbit",
+    "stem": "假设笼子里全是鸡：鸡兔同笼，共有 12 个头，36 只脚，兔有（ ）只。",
+    "answer": 6,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 12,
+      "legs": 36,
+      "ask": "兔"
+    }
+  },
+  {
+    "id": "own_g4_q306",
+    "point_id": "own_g4_077",
+    "kind": "chick_rabbit",
+    "stem": "假设笼子里全是兔：鸡兔同笼，共有 14 个头，46 只脚，鸡有（ ）只。",
+    "answer": 5,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 14,
+      "legs": 46,
+      "ask": "鸡"
+    }
+  },
+  {
+    "id": "own_g4_q307",
+    "point_id": "own_g4_077",
+    "kind": "chick_rabbit",
+    "stem": "假设笼子里全是鸡：鸡兔同笼，共有 6 个头，14 只脚，兔有（ ）只。",
+    "answer": 1,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 6,
+      "legs": 14,
+      "ask": "兔"
+    }
+  },
+  {
+    "id": "own_g4_q308",
+    "point_id": "own_g4_077",
+    "kind": "chick_rabbit",
+    "stem": "假设笼子里全是兔：鸡兔同笼，共有 20 个头，72 只脚，鸡有（ ）只。",
+    "answer": 4,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 20,
+      "legs": 72,
+      "ask": "鸡"
+    }
+  },
+  {
+    "id": "own_g4_q309",
+    "point_id": "own_g4_078",
+    "kind": "chick_rabbit",
+    "stem": "停车场里小汽车和摩托车一共有 12 辆，轮子一共有 30 个，小汽车有（ ）辆。",
+    "answer": 3,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 12,
+      "legs": 30,
+      "ask": "汽车"
+    }
+  },
+  {
+    "id": "own_g4_q310",
+    "point_id": "own_g4_078",
+    "kind": "chick_rabbit",
+    "stem": "停车场里小汽车和摩托车一共有 7 辆，轮子一共有 24 个，摩托车有（ ）辆。",
+    "answer": 2,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 7,
+      "legs": 24,
+      "ask": "摩托车"
+    }
+  },
+  {
+    "id": "own_g4_q311",
+    "point_id": "own_g4_078",
+    "kind": "chick_rabbit",
+    "stem": "鸡兔同笼，共有 8 个头，18 只脚，鸡有（ ）只。",
+    "answer": 7,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 8,
+      "legs": 18,
+      "ask": "鸡"
+    }
+  },
+  {
+    "id": "own_g4_q312",
+    "point_id": "own_g4_078",
+    "kind": "chick_rabbit",
+    "stem": "鸡兔同笼，共有 11 个头，40 只脚，兔有（ ）只。",
+    "answer": 9,
+    "verify": {
+      "kind": "chick_rabbit",
+      "heads": 11,
+      "legs": 40,
+      "ask": "兔"
+    }
+  }
+]

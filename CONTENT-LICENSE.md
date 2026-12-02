@@ -55,7 +55,7 @@
 | Tesseract.js、tesseract.js-core、tessdata_fast 中英文模型 | Apache-2.0；不纳入本项目 CC 内容许可 |
 | 宣传片片头/片尾照片式画面、音轨、栅格化字体；宣传 JPG 的对应素材 | AI 辅助生成或来源待核实，不纳入 CC BY-NC 授权；发布前补充来源或替换 |
 | 灯笼 SVG、品牌 SVG 与宣传 SVG | logo、favicon、灯笼均按品牌标识保留，不纳入内容授权；其他未核实素材不授予许可 |
-| 中小学知识图谱小学数学数据（`src/lib/lesson/taxonomy-primary-math.json`、`src/lib/lesson/taxonomy-questions.json`） | CC BY-NC 4.0，来源 xiaoyang111222/cn-math-taxonomy（v2026.11.27 数据包），仅取小学数学 294 点与 1,176 题并增加开窍单元映射；非商业使用，商业使用须另行取得原作者授权 |
+| 自有小学数学题库（`src/lib/lesson/own/`：一年级 65 个知识点、260 道题、90 个单元母题解答） | All Rights Reserved：未经授权禁止使用、复制、分发或商用；原创编写与程序生成，不含第三方数据 |
 
 第三方库、模型、字体与素材始终按其自己的条款使用。未经权利确认的部分不能依本声明主张取得使用权。
 

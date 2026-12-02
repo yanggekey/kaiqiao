@@ -1,8 +1,9 @@
-/** 知识图谱小学数学映射：知识点数量、单元映射有效、每点都有诊断题。 */
+/** 自有知识图谱（一年级）：知识点数量、单元映射有效、每点都有诊断题。 */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { TAXONOMY_TOPICS, modelSteps, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
 import { PEP_MATH, PEP_MATH_2012 } from "./curriculum.ts";
+import rawSolutions from "./own/own-model-solutions.json" with { type: "json" };
 
 function allUnitIds(): Set<string> {
   const ids = new Set<string>();
@@ -14,10 +15,16 @@ function allUnitIds(): Set<string> {
   return ids;
 }
 
-describe("知识图谱小学数学映射", () => {
-  it("共 294 个知识点，8 个未挂上单元", () => {
-    assert.equal(TAXONOMY_TOPICS.length, 294);
-    assert.equal(TAXONOMY_TOPICS.filter((t) => !t.kaiqiao_unit).length, 8);
+const byName = (name: string): TaxonomyTopic => {
+  const t = TAXONOMY_TOPICS.find((x) => x.name === name);
+  assert.ok(t, `应有知识点 ${name}`);
+  return t!;
+};
+
+describe("自有知识图谱（一年级）", () => {
+  it("共 65 个知识点，11 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    assert.equal(TAXONOMY_TOPICS.length, 65);
+    assert.equal(TAXONOMY_TOPICS.filter((t) => !t.kaiqiao_unit).length, 11);
   });
   it("有映射的单元都在课程目录里", () => {
     const ids = allUnitIds();
@@ -31,50 +38,53 @@ describe("知识图谱小学数学映射", () => {
       assert.ok(t.diagnostic_question.answer.trim().length > 0, t.id);
     }
   });
-  it("三年级单元能查到知识点", () => {
-    const sample = TAXONOMY_TOPICS.find((t) => t.kaiqiao_unit?.startsWith("pep24-3a-"));
-    assert.ok(sample, "应有三年级上册的映射");
+  it("一年级单元能查到知识点", () => {
+    const sample = TAXONOMY_TOPICS.find((t) => t.kaiqiao_unit?.startsWith("pep24-1a-"));
+    assert.ok(sample, "应有一年级上册的映射");
     assert.ok(topicsByUnit(sample.kaiqiao_unit!).length > 0);
+  });
+  it("二至六年级暂无数据：查不到知识点", () => {
+    for (const grade of [2, 3, 4, 5, 6]) {
+      assert.equal(TAXONOMY_TOPICS.filter((t) => t.grade === grade).length, 0);
+    }
   });
 });
 
 describe("诊断回溯 traceBack", () => {
   it("topicById 能按 id 取到知识点，不存在返回 undefined", () => {
-    assert.equal(topicById("cnm_p079")?.name, "认识几分之一");
+    assert.equal(topicById(byName("认识 1～5").id)?.name, "认识 1～5");
     assert.equal(topicById("不存在的知识点"), undefined);
   });
-  it("链条顺序近→远：认识几分之一的回溯先出直接先修点，再出更远的", () => {
-    // cnm_p079 的先修：cnm_p043、cnm_p278；再往前是 cnm_p038、cnm_p263、cnm_p264，最后是 cnm_p012。
-    assert.deepEqual(traceBack("cnm_p079").map((t) => t.id), ["cnm_p043", "cnm_p278", "cnm_p038", "cnm_p263", "cnm_p264", "cnm_p012"]);
+  it("链条顺序近→远：1～5 的加法的回溯先出直接先修点，再出更远的", () => {
+    // 1～5 的加法 → 1～5 的分成 → 认识 1～5 → 数一数。
+    assert.deepEqual(traceBack(byName("1～5 的加法").id).map((t) => t.name), ["1～5 的分成", "认识 1～5", "数一数"]);
   });
   it("多先修点：只回溯一层时，两个直接先修点都在", () => {
-    assert.deepEqual(traceBack("cnm_p079", 1).map((t) => t.id), ["cnm_p043", "cnm_p278"]);
+    assert.deepEqual(traceBack(byName("连加、连减").id, 1).map((t) => t.name), ["6～10 的加法", "6～10 的减法"]);
   });
   it("深度上限：maxDepth 越小链条越短，0 层返回空", () => {
-    assert.equal(traceBack("cnm_p079", 1).length, 2);
-    assert.equal(traceBack("cnm_p079", 2).length, 5);
-    assert.equal(traceBack("cnm_p079", 3).length, 6);
-    assert.deepEqual(traceBack("cnm_p079", 0), []);
-    assert.deepEqual(traceBack("cnm_p079"), traceBack("cnm_p079", 3));
+    const add = byName("1～5 的加法").id;
+    assert.equal(traceBack(add, 1).length, 1);
+    assert.equal(traceBack(add, 2).length, 2);
+    assert.equal(traceBack(add, 3).length, 3);
+    assert.deepEqual(traceBack(add, 0), []);
+    assert.deepEqual(traceBack(add), traceBack(add, 3));
   });
   it("无先修点返回空", () => {
-    assert.deepEqual(traceBack("cnm_p001"), []);
+    assert.deepEqual(traceBack(byName("数一数").id), []);
   });
   it("不存在的 id 返回空", () => {
     assert.deepEqual(traceBack("不存在的知识点"), []);
   });
   it("菱形去重：同一先修点只出现一次", () => {
-    // cnm_p043 既是 cnm_p079 的直接先修点，也是经 cnm_p278 到达的先修点。
-    const ids = traceBack("cnm_p079").map((t) => t.id);
-    assert.equal(ids.filter((id) => id === "cnm_p043").length, 1);
+    // 6～10 的加法既是连加、连减的直接先修点，也是经 6～10 的减法到达的先修点。
+    const ids = traceBack(byName("连加、连减").id).map((t) => t.name);
+    assert.equal(ids.filter((n) => n === "6～10 的加法").length, 1);
     assert.equal(new Set(ids).size, ids.length);
-    // cnm_p001 经 cnm_p009 的两条分支都能到达，只出现一次。
-    const ids9 = traceBack("cnm_p009").map((t) => t.id);
-    assert.equal(ids9.filter((id) => id === "cnm_p001").length, 1);
   });
   it("环安全：小图里 A→B→C→B 不死循环，A→B→A 不重复", () => {
     const mini = (id: string, prereqIds: string[]): TaxonomyTopic => ({
-      id, name: id, grade: 3, semester: "上", chapter: "", domain: "", type: "",
+      id, name: id, grade: 1, semester: "上", chapter: "", domain: "", type: "",
       description: "", mastery_criteria: [], diagnostic_question: { question: "?", answer: "!" },
       standards: [], kaiqiao_unit: null, match_quality: "", match_note: "",
       prerequisites: prereqIds.map((pid) => ({ id: pid, name: pid, strength: "hard" as const })),
@@ -93,7 +103,7 @@ describe("诊断回溯 traceBack", () => {
 
 describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
   const mini = (id: string, prereqIds: string[], name = id): TaxonomyTopic => ({
-    id, name, grade: 3, semester: "上", chapter: "", domain: "", type: "",
+    id, name, grade: 1, semester: "上", chapter: "", domain: "", type: "",
     description: "", mastery_criteria: ["掌握标准"], diagnostic_question: { question: `问 ${name}`, answer: `答 ${name}` },
     standards: [], kaiqiao_unit: null, match_quality: "", match_note: "",
     prerequisites: prereqIds.map((pid) => ({ id: pid, name: pid, strength: "hard" as const })),
@@ -116,11 +126,11 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     const tops = [mini("a", ["外面的点"]), mini("b", [])];
     assert.deepEqual(order(tops), ["a", "b"]);
   });
-  it("真实单元：pep24-3a-8（分数的初步认识）的排序遵守先修边", () => {
-    const tops = topicsByUnit("pep24-3a-8");
-    assert.equal(tops.length, 5);
+  it("真实单元：pep24-1a-2（1～5 的认识和加减法）的排序遵守先修边", () => {
+    const tops = topicsByUnit("pep24-1a-2");
+    assert.equal(tops.length, 7);
     const sorted = topoSortTopics(tops);
-    assert.deepEqual(sorted.map((t) => t.name), ["认识二分之一", "认识几分之一", "认识几分之几", "简单的分数大小比较", "同分母分数的加减法"]);
+    assert.deepEqual(sorted.map((t) => t.name), ["认识 1～5", "比大小", "第几", "1～5 的分成", "1～5 的加法", "1～5 的减法", "认识 0"]);
     for (const t of sorted) {
       const pos = sorted.findIndex((x) => x.id === t.id);
       for (const p of t.prerequisites.map((x) => x.id)) {
@@ -130,8 +140,8 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     }
   });
   it("母题选取：取排序后第一个有诊断题的点；没有诊断题时返回 undefined", () => {
-    const tops = topicsByUnit("pep24-3a-8");
-    assert.equal(modelTopic(tops)?.name, "认识二分之一");
+    const tops = topicsByUnit("pep24-1a-2");
+    assert.equal(modelTopic(tops)?.name, "认识 1～5");
     const noDiag = [mini("a", [])];
     noDiag[0].diagnostic_question = { question: "", answer: "" };
     assert.equal(modelTopic(noDiag), undefined);
@@ -142,23 +152,30 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     assert.deepEqual(splitAnswerSteps("先算 3×4＝12；再算 12＋5＝17。"), ["先算 3×4＝12", "再算 12＋5＝17"]);
     assert.deepEqual(splitAnswerSteps(""), [""]);
   });
-  it("母题步骤：优先用自写的 solution_steps，末步与诊断题答案一致", () => {
-    const tops = topicsByUnit("pep24-3a-8");
+  it("母题步骤：保全的自写步骤仅在末步与新诊断题答案逐字一致时挂接", () => {
+    // 认识图形（一）单元的母题是“认识长方体”：保全步骤末步“长方体”与新诊断题答案一致，已挂接。
+    const tops = topicsByUnit("pep24-1a-4");
     const topic = modelTopic(tops)!;
-    assert.deepEqual(modelSteps(topic), ["平均分成 2 份，每份是 2 份中的 1 份", "1/2"]);
+    assert.equal(topic.name, "认识长方体");
+    assert.deepEqual(modelSteps(topic), ["积木盒子有 6 个面，相对的面一样", "长方体"]);
     const bare = { ...topic, solution_steps: undefined };
-    assert.deepEqual(modelSteps(bare), ["1/2"]);
+    assert.deepEqual(modelSteps(bare), ["长方体"]);
   });
-  it("全部 90 个单元母题都有至少两步解答，末步即诊断题答案", () => {
-    const units = [...new Set(TAXONOMY_TOPICS.map((t) => t.kaiqiao_unit).filter(Boolean))];
-    assert.equal(units.length, 90);
-    for (const unit of units) {
-      const topic = modelTopic(topicsByUnit(unit!));
-      assert.ok(topic, `单元 ${unit} 没有母题`);
-      const steps = modelSteps(topic!);
-      assert.ok(steps.length >= 2, `母题 ${topic!.id} 只有 ${steps.length} 步`);
-      assert.equal(steps[steps.length - 1], topic!.diagnostic_question.answer);
-      assert.ok(steps.every((s) => s.trim().length > 0), `母题 ${topic!.id} 有空步骤`);
+  it("保全的 90 个单元母题解答原样在册，每条两步、无空步骤", () => {
+    const sols = (rawSolutions as { solutions: { unit: string; steps: string[] }[] }).solutions;
+    assert.equal(sols.length, 90);
+    for (const s of sols) {
+      assert.equal(s.steps.length, 2, `单元 ${s.unit} 应有 2 步`);
+      assert.ok(s.steps.every((x) => x.trim().length > 0), `单元 ${s.unit} 有空步骤`);
+    }
+  });
+  it("已挂接的母题步骤末步即诊断题答案", () => {
+    const attached = TAXONOMY_TOPICS.filter((t) => t.solution_steps && t.solution_steps.length > 0);
+    assert.ok(attached.length >= 1, "至少应有一个单元挂接上保全的母题步骤");
+    assert.ok(attached.some((t) => t.name === "认识长方体"));
+    for (const t of attached) {
+      const steps = modelSteps(t);
+      assert.equal(steps[steps.length - 1], t.diagnostic_question.answer, `母题 ${t.id} 末步应与诊断题答案一致`);
     }
   });
 });

@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
 import { TAXONOMY_TOPICS, topicsByUnit, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { hasTopicQuestions } from "@/lib/lesson/taxonomy-questions";
 import { recordActivity } from "@/lib/activity";
 import { safeLocalStorage } from "@/lib/safe-storage";
+import { useMath } from "@/store/math";
 import type { Grade } from "@/lib/math/types";
 import { TopicPractice } from "./topic-practice";
 
 type Group = { key: string; title: string; sub: string; topics: TaxonomyTopic[] };
 
-/** 图谱题库：按教材单元列出本年级的知识点，每个点 4 道固定题
+/** 图谱题库：按教材单元列出本年级的自有知识点，每个点 4 道固定题
  *  （基础 2、标准 1、挑战 1）。通过 screens.ts 按需加载，和课堂同属
- *  一个包，离线也能用。 */
+ *  一个包，离线也能用。自有题库目前只有一年级；其他年级显示暂无状态。 */
 export function TaxonomyBank({ grade }: { grade: Grade }) {
   const edition = editionsFor("math")[0];
   const [active, setActive] = useState<TaxonomyTopic | null>(null);
@@ -33,11 +35,13 @@ export function TaxonomyBank({ grade }: { grade: Grade }) {
   const practiceRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (active) practiceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [active]);
   return <div>
-    <p className="gentle-note">教材同步的固定题：每个知识点 4 道，答完给解析。{total} 个知识点，计入“这一周”和学情“最近 7 天”，不计入累计答题和闯关星星。</p>
+    {total === 0 ? <p className="gentle-note">本年级的自有题库正在编写中，敬请期待。</p> : <p className="gentle-note">教材同步的固定题：每个知识点 4 道，答完给解析。{total} 个知识点，计入“这一周”和学情“最近 7 天”，不计入累计答题和闯关星星。</p>}
     {groups.map((g) => <section key={g.key} className="taxonomy-unit" aria-label={g.title}>
       <h2>{g.title}<small> · {g.sub}</small></h2>
-      <div className="taxonomy-topics">{g.topics.map((t) => <button key={t.id} type="button" className="taxonomy-topic" onClick={() => setActive(t)}><span>{t.name}</span><small>练 4 题</small></button>)}</div>
+      <div className="taxonomy-topics">{g.topics.map((t) => hasTopicQuestions(t.id)
+        ? <button key={t.id} type="button" className="taxonomy-topic" onClick={() => setActive(t)}><span>{t.name}</span><small>练 4 题</small></button>
+        : <button key={t.id} type="button" className="taxonomy-topic" disabled><span>{t.name}</span><small>暂无题目</small></button>)}</div>
     </section>)}
-    {active ? <div ref={practiceRef}><TopicPractice topicId={active.id} topicName={active.name} onClose={() => setActive(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /></div> : null}
+    {active ? <div ref={practiceRef}><TopicPractice topicId={active.id} topicName={active.name} onClose={() => setActive(null)} onRecord={(ok, ms) => { recordActivity(safeLocalStorage(), ok); useMath.getState().recordLanternSubmission({ ms }); }} /></div> : null}
   </div>;
 }

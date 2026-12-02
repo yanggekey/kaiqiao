@@ -6,6 +6,7 @@ import { GRADE_LABEL } from "@/lib/math/chapters";
 import type { Grade } from "@/lib/math/types";
 import { recordActivity } from "@/lib/activity";
 import { safeLocalStorage } from "@/lib/safe-storage";
+import { useMath } from "@/store/math";
 
 const ROUND_SIZE = 10;
 
@@ -73,6 +74,7 @@ export function CalcDrill({ grade: initialGrade }: { grade: Grade }) {
     setResult({ ok, given: given.trim() });
     setFlow((f) => calcFlowAnswer(f, ok, Date.now() - startRef.current));
     recordActivity(safeLocalStorage(), ok);
+    useMath.getState().recordLanternSubmission({ ms: Date.now() - startRef.current });
   };
   const next = () => {
     setFlow((f) => calcFlowNext(f, questions.length));

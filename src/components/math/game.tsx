@@ -115,6 +115,8 @@ function Play() {
   const advance = useMath((s) => s.advance);
   const go = useMath((s) => s.go);
   const muted = useMath((s) => s.muted);
+  const lanternEvent = useMath((s) => s.lanternEvent);
+  const dismissLanternEvent = useMath((s) => s.dismissLanternEvent);
   const sprintRemain = useMath((s) => s.sprintRemain);
   const tickSprint = useMath((s) => s.tickSprint);
   const [draft, setDraft] = useState("");
@@ -184,8 +186,13 @@ function Play() {
   const remain = Math.ceil(sprintRemain);
 
   return (
-    <AskShell
-      mood={mood}
+    <>
+      {lanternEvent && session?.startedAt === lanternEvent.sessionStartedAt ? <div className="lantern-toast" role="status">
+        <span>{lanternEvent.celebrate ? "今天的小灯笼亮啦！你是认真想过才答的。" : "今天辛苦了，早点休息。"}</span>
+        <button type="button" onClick={dismissLanternEvent}>知道了</button>
+      </div> : null}
+      <AskShell
+        mood={mood}
       title={`${session.dueReview ? "今日到期复习 · " : ""}${session.retried ? "巩固加练 · " : ""}${session.kind === "unit" ? `${unitById(session.unitId ?? "")?.title ?? "单元练习"} · ${session.assessment ? "自测" : "练习"}` : playTitle(session.kind, session.chapterId, session.level, session.skill)}`}
       onBack={() => go("home")}
       progress={isSprint ? `${remain}s` : `${session.index + 1} / ${total}`}
@@ -212,7 +219,8 @@ function Play() {
       }
     >
       <QuestionInput question={q} value={draft} disabled={!!feedback} onChange={setDraft} onSubmit={onSubmit} />
-    </AskShell>
+      </AskShell>
+    </>
   );
 }
 
@@ -343,6 +351,7 @@ function SparkleIcon() { return <Star size={13} fill="currentColor" />; }
 function Result() {
   const session = useMath((s) => s.session);
   const lastStars = useMath((s) => s.lastStars);
+  const lanternEvent = useMath((s) => s.lanternEvent);
   const duel = useMath((s) => s.duel);
   const go = useMath((s) => s.go);
   const startLevel = useMath((s) => s.startLevel);
@@ -394,6 +403,9 @@ function Result() {
       <Mascot mood={!correct && total ? "think" : "happy"} />
       <h1>{headline}</h1>
       <p>{duelEnd ? `你答对 ${you} 题 · 窍窍（电脑）答对 ${npc} 题` : sprintEnd ? `本轮答对 ${correct} 题 · 最好成绩 ${sprintBest} 题` : correct === total && total > 0 ? "这一组，全都想明白了！" : "把不熟悉的题再想一遍，就会更稳。"}</p>
+      {lanternEvent?.type === "lit" && session?.startedAt === lanternEvent.sessionStartedAt ? <div className="lantern-result" role="status">
+        {lanternEvent.celebrate ? <><Mascot mood="happy" /><p>今天的小灯笼亮啦！你是认真想过才答的。</p></> : <p>今天辛苦了，早点休息，小灯笼已经点亮啦。</p>}
+      </div> : null}
       {session.kind === "campaign" ? <div className="result-stars" aria-label={`本轮获得 ${lastStars} 颗星`} >{[1, 2, 3].map((n) => <Star key={n} size={34} className={cn(n <= lastStars && "is-earned")} />)}</div> : null}
       <div className="result-metrics"><Metric label="答对 / 已答" value={`${correct} / ${total}`} /><Metric label="本轮正确率" value={accuracy === null ? '—' : `${accuracy}%`} /><Metric label="最高连对" value={`${session.maxCombo} 题`} /></div>
       {session.kind === "unit" ? <p className="unit-result-note">这次记录已写入学情。看看家长建议，再挑一个需要巩固的知识点。</p> : null}

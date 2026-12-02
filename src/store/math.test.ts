@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { beforeEach, describe, it } from "node:test";
+import { afterEach, beforeEach, describe, it } from "node:test";
 import { useMath } from "./math.ts";
 import { CHAPTERS } from "../lib/math/chapters.ts";
 import { makeQuestion } from "../lib/math/generate.ts";
@@ -207,5 +207,80 @@ describe("首答与巩固分列", () => {
     const stats = Object.values(state().skillStats);
     assert.equal(stats.reduce((n, s) => n + (s.firstSeen ?? 0), 0), 0);
     assert.equal(stats.reduce((n, s) => n + (s.retrySeen ?? 0), 0), 1);
+  });
+});
+
+describe("小灯笼打卡（store 集成）", () => {
+  // 答题用时取自 performance.now：测试里把时钟钉住，每次慢答前进 3 秒，
+  // 快答则不前进（ms 只有 200 毫秒下限），正好覆盖秒答防刷。
+  let fakeNow = 1_000_000;
+  const realNow = globalThis.performance.now.bind(globalThis.performance);
+  beforeEach(() => { fakeNow = 1_000_000; (globalThis.performance as { now: () => number }).now = () => fakeNow; });
+  afterEach(() => { (globalThis.performance as { now: () => number }).now = realNow; });
+  const answerSlow = (ok = true) => { fakeNow += 3000; answer(ok); };
+
+  it("每日练习 10 道慢答点亮当日灯笼", () => {
+    state().startDaily();
+    for (let i = 0; i < 10; i += 1) { answerSlow(); state().advance(); }
+    assert.equal(state().lantern.today.lit, true);
+    assert.equal(state().lantern.total, 1);
+    assert.equal(state().lantern.streak, 1);
+    assert.equal(state().lanternEvent?.type, "lit");
+    assert.equal(state().lanternEvent?.sessionStartedAt, state().session?.startedAt);
+  });
+  it("10 道快答只算 3 道，不点亮；再慢答 7 道才亮", () => {
+    state().startDaily();
+    for (let i = 0; i < 10; i += 1) { answer(); state().advance(); }
+    assert.equal(state().lantern.today.counted, 3);
+    assert.equal(state().lantern.today.lit, false);
+    state().startDaily();
+    for (let i = 0; i < 7; i += 1) { answerSlow(); state().advance(); }
+    assert.equal(state().lantern.today.counted, 10);
+    assert.equal(state().lantern.today.lit, true);
+  });
+  it("错题本 3 道原题改对就点亮", () => {
+    useMath.setState({
+      wrong: [
+        { prompt: "1 + 1 = ?", answer: "2", explain: "想一想", given: "3", chapterId: "warmup", at: 1 },
+        { prompt: "2 + 2 = ?", answer: "4", explain: "想一想", given: "5", chapterId: "warmup", at: 2 },
+        { prompt: "3 + 3 = ?", answer: "6", explain: "想一想", given: "7", chapterId: "warmup", at: 3 },
+      ],
+    });
+    state().startReview();
+    assert.ok(state().session!.questions.slice(0, 3).every((q) => q.fromWrong));
+    for (let i = 0; i < 3; i += 1) { answerSlow(); state().advance(); }
+    assert.equal(state().lantern.today.wrongFixed, 3);
+    assert.equal(state().lantern.today.lit, true);
+    assert.equal(state().wrong.length, 0);
+  });
+  it("对决和 90 秒挑战不计入小灯笼", () => {
+    state().startDuel();
+    for (let i = 0; i < 10; i += 1) { answerSlow(); state().advance(); }
+    assert.equal(state().lantern.today.counted, 0);
+    assert.equal(state().lantern.today.lit, false);
+    state().startSprint();
+    for (let i = 0; i < 5; i += 1) { answerSlow(); state().advance(); }
+    assert.equal(state().lantern.today.counted, 0);
+  });
+  it("家长休息日最多 2 天，无效选择不写入", () => {
+    state().setRestDays([2]);
+    assert.deepEqual(state().lantern.restDays, [2]);
+    state().setRestDays([1, 2, 3]);
+    assert.deepEqual(state().lantern.restDays, [2]);
+    state().setRestDays([0, 6]);
+    assert.deepEqual(state().lantern.restDays, [0, 6]);
+  });
+  it("灯笼进存档：hydrate 后保留，旧存档没有时为空", () => {
+    state().startDaily();
+    for (let i = 0; i < 10; i += 1) { answerSlow(); state().advance(); }
+    state().hydrate();
+    assert.equal(state().lantern.today.lit, true);
+    assert.equal(state().lantern.total, 1);
+    const raw = JSON.parse(storage.get(SAVE_KEY)!);
+    delete raw.lantern;
+    storage.set(SAVE_KEY, JSON.stringify(raw));
+    state().hydrate();
+    assert.equal(state().lantern.total, 0);
+    assert.equal(state().lantern.today.lit, false);
   });
 });

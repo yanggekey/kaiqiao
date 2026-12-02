@@ -1,0 +1,872 @@
+[
+  {
+    "id": "own_g3_001",
+    "name": "认识钟面（时针、分针、秒针）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "时、分、秒",
+    "description": "认识钟面：钟面上有 12 个大格、60 个小格；时针走 1 大格是 1 时，分针走 1 小格是 1 分，秒针走 1 小格是 1 秒。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_002",
+    "name": "认识几时几分",
+    "grade": 3,
+    "volume": "上",
+    "unit": "时、分、秒",
+    "description": "会读钟面上的时间：时针走过几就是几时，分针指着几就是几分，1 时等于 60 分。",
+    "prerequisites": [
+      "own_g3_001"
+    ]
+  },
+  {
+    "id": "own_g3_003",
+    "name": "认识几时几分几秒",
+    "grade": 3,
+    "volume": "上",
+    "unit": "时、分、秒",
+    "description": "会读带秒的钟面时间：秒针走 1 小格是 1 秒，走 1 圈是 60 秒，1 分等于 60 秒。",
+    "prerequisites": [
+      "own_g3_002"
+    ]
+  },
+  {
+    "id": "own_g3_004",
+    "name": "时、分、秒的换算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "时、分、秒",
+    "description": "知道 1 时等于 60 分、1 分等于 60 秒，会在时、分、秒之间换算。",
+    "prerequisites": [
+      "own_g3_002"
+    ]
+  },
+  {
+    "id": "own_g3_005",
+    "name": "经过时间的计算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "时、分、秒",
+    "description": "会算经过的时间：用结束时刻减去开始时刻，结果用几时几分或几分表示。",
+    "prerequisites": [
+      "own_g3_002",
+      "own_g3_004"
+    ]
+  },
+  {
+    "id": "own_g3_006",
+    "name": "两位数加两位数（口算）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（一）",
+    "description": "口算两位数加两位数：把第二个加数拆成整十数和一位数，先加整十数再加一位数。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_007",
+    "name": "两位数减两位数（口算）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（一）",
+    "description": "口算两位数减两位数：把减数拆成整十数和一位数，先减整十数再减一位数。",
+    "prerequisites": [
+      "own_g3_006"
+    ]
+  },
+  {
+    "id": "own_g3_008",
+    "name": "几百几十加减几百几十",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（一）",
+    "description": "口算几百几十加减几百几十：先把它们看成几个十，再按整十数加减的方法算。",
+    "prerequisites": [
+      "own_g3_006",
+      "own_g3_007"
+    ]
+  },
+  {
+    "id": "own_g3_009",
+    "name": "估算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（一）",
+    "description": "会用估算估计和与差的大致范围：把数看成与它接近的整百数或整十数再算。",
+    "prerequisites": [
+      "own_g3_008"
+    ]
+  },
+  {
+    "id": "own_g3_010",
+    "name": "万以内加减法的应用",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（一）",
+    "description": "用万以内的加减法和估算解决实际问题，先估计再精算，判断答案是否合理。",
+    "prerequisites": [
+      "own_g3_008",
+      "own_g3_009"
+    ]
+  },
+  {
+    "id": "own_g3_011",
+    "name": "认识毫米",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "认识毫米：尺子上 1 厘米中间有 10 个小格，每小格的长度是 1 毫米，1 厘米等于 10 毫米。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_012",
+    "name": "认识分米",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "认识分米：10 厘米是 1 分米，1 米等于 10 分米，会用分米量物体的长度。",
+    "prerequisites": [
+      "own_g3_011"
+    ]
+  },
+  {
+    "id": "own_g3_013",
+    "name": "千米的认识",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "认识千米：计量比较长的路程用千米作单位，1 千米等于 1000 米。",
+    "prerequisites": [
+      "own_g3_012"
+    ]
+  },
+  {
+    "id": "own_g3_014",
+    "name": "长度单位的换算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "会在千米、米、分米、厘米、毫米之间换算：相邻两个长度单位之间的进率是 10，米和千米之间是 1000。",
+    "prerequisites": [
+      "own_g3_011",
+      "own_g3_012",
+      "own_g3_013"
+    ]
+  },
+  {
+    "id": "own_g3_015",
+    "name": "认识吨",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "认识吨：计量比较重的物体用吨作单位，1 吨等于 1000 千克。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_016",
+    "name": "质量单位的换算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "测量",
+    "description": "会在吨、千克、克之间换算：1 吨等于 1000 千克，1 千克等于 1000 克。",
+    "prerequisites": [
+      "own_g3_015"
+    ]
+  },
+  {
+    "id": "own_g3_017",
+    "name": "三位数加三位数（不进位和一次进位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（二）",
+    "description": "笔算三位数加三位数：相同数位对齐，从个位加起，哪一位满十就向上一位进一。",
+    "prerequisites": [
+      "own_g3_008"
+    ]
+  },
+  {
+    "id": "own_g3_018",
+    "name": "三位数加三位数（连续进位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（二）",
+    "description": "笔算连续进位的三位数加法：个位、十位都满十时，每一位都要向上一位进一。",
+    "prerequisites": [
+      "own_g3_017"
+    ]
+  },
+  {
+    "id": "own_g3_019",
+    "name": "三位数减三位数（不退位和一次退位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（二）",
+    "description": "笔算三位数减三位数：相同数位对齐，从个位减起，哪一位不够减就从上一位退一当十。",
+    "prerequisites": [
+      "own_g3_008"
+    ]
+  },
+  {
+    "id": "own_g3_020",
+    "name": "三位数减三位数（连续退位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（二）",
+    "description": "笔算连续退位的三位数减法：个位、十位都不够减时，每一位都要从上一位退一。",
+    "prerequisites": [
+      "own_g3_019"
+    ]
+  },
+  {
+    "id": "own_g3_021",
+    "name": "加减法的验算",
+    "grade": 3,
+    "volume": "上",
+    "unit": "万以内的加法和减法（二）",
+    "description": "会用加法验算减法、用减法验算加法，检查计算结果是否正确。",
+    "prerequisites": [
+      "own_g3_017",
+      "own_g3_020"
+    ]
+  },
+  {
+    "id": "own_g3_022",
+    "name": "认识倍",
+    "grade": 3,
+    "volume": "上",
+    "unit": "倍的认识",
+    "description": "认识倍：把一个数量看成 1 份，另一个数量有这样的几份，就是它的几倍。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_023",
+    "name": "求一个数是另一个数的几倍",
+    "grade": 3,
+    "volume": "上",
+    "unit": "倍的认识",
+    "description": "求一个数是另一个数的几倍，用除法算：大数除以小数。",
+    "prerequisites": [
+      "own_g3_022"
+    ]
+  },
+  {
+    "id": "own_g3_024",
+    "name": "求一个数的几倍是多少",
+    "grade": 3,
+    "volume": "上",
+    "unit": "倍的认识",
+    "description": "求一个数的几倍是多少，用乘法算：这个数乘倍数。",
+    "prerequisites": [
+      "own_g3_022"
+    ]
+  },
+  {
+    "id": "own_g3_025",
+    "name": "倍的应用",
+    "grade": 3,
+    "volume": "上",
+    "unit": "倍的认识",
+    "description": "用倍的知识解决实际问题：先找准 1 份是多少，再算几份是多少或求倍数。",
+    "prerequisites": [
+      "own_g3_023",
+      "own_g3_024"
+    ]
+  },
+  {
+    "id": "own_g3_026",
+    "name": "整十、整百数乘一位数（口算）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "口算整十、整百数乘一位数：先按表内乘法算，再在得数后面添上相应个数的 0。",
+    "prerequisites": [
+      "own_g3_024"
+    ]
+  },
+  {
+    "id": "own_g3_027",
+    "name": "两位数乘一位数（不进位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "笔算两位数乘一位数（不进位）：用一位数分别去乘两位数的个位和十位，再把得数加起来。",
+    "prerequisites": [
+      "own_g3_026"
+    ]
+  },
+  {
+    "id": "own_g3_028",
+    "name": "两位数乘一位数（进位）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "笔算两位数乘一位数（进位）：个位乘得的数满十要向十位进，十位相乘后再加上进上来的数。",
+    "prerequisites": [
+      "own_g3_027"
+    ]
+  },
+  {
+    "id": "own_g3_029",
+    "name": "三位数乘一位数",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "笔算三位数乘一位数：从个位起，用一位数依次去乘三位数的每一位，哪一位满十就向前一位进。",
+    "prerequisites": [
+      "own_g3_028"
+    ]
+  },
+  {
+    "id": "own_g3_030",
+    "name": "因数中间或末尾有 0 的乘法",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "因数中间有 0 时，0 也要参与乘法计算；因数末尾有 0 时，先算 0 前面的数，再添 0。",
+    "prerequisites": [
+      "own_g3_029"
+    ]
+  },
+  {
+    "id": "own_g3_031",
+    "name": "乘法的估算与应用",
+    "grade": 3,
+    "volume": "上",
+    "unit": "多位数乘一位数",
+    "description": "会用估算判断乘法得数的大致范围，并用乘法解决够不够、买几件等实际问题。",
+    "prerequisites": [
+      "own_g3_026",
+      "own_g3_030"
+    ]
+  },
+  {
+    "id": "own_g3_032",
+    "name": "认识四边形",
+    "grade": 3,
+    "volume": "上",
+    "unit": "长方形和正方形",
+    "description": "认识四边形：由四条线段围成的封闭图形，有四个角；长方形、正方形、平行四边形都是四边形。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_033",
+    "name": "认识长方形",
+    "grade": 3,
+    "volume": "上",
+    "unit": "长方形和正方形",
+    "description": "认识长方形：对边相等，四个角都是直角；长边叫长，短边叫宽。",
+    "prerequisites": [
+      "own_g3_032"
+    ]
+  },
+  {
+    "id": "own_g3_034",
+    "name": "认识正方形",
+    "grade": 3,
+    "volume": "上",
+    "unit": "长方形和正方形",
+    "description": "认识正方形：四条边都相等，四个角都是直角；正方形是特殊的长方形。",
+    "prerequisites": [
+      "own_g3_032",
+      "own_g3_033"
+    ]
+  },
+  {
+    "id": "own_g3_035",
+    "name": "长方形的周长",
+    "grade": 3,
+    "volume": "上",
+    "unit": "长方形和正方形",
+    "description": "长方形的周长等于（长＋宽）×2，先把长和宽加起来，再乘 2。",
+    "prerequisites": [
+      "own_g3_033"
+    ]
+  },
+  {
+    "id": "own_g3_036",
+    "name": "正方形的周长",
+    "grade": 3,
+    "volume": "上",
+    "unit": "长方形和正方形",
+    "description": "正方形的周长等于边长×4，四条边一样长，把一条边的长度乘 4。",
+    "prerequisites": [
+      "own_g3_034",
+      "own_g3_035"
+    ]
+  },
+  {
+    "id": "own_g3_037",
+    "name": "认识几分之一",
+    "grade": 3,
+    "volume": "上",
+    "unit": "分数的初步认识",
+    "description": "认识几分之一：把一个物体平均分成几份，每份就是它的几分之一，如 1/2、1/3、1/4。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_038",
+    "name": "认识几分之几",
+    "grade": 3,
+    "volume": "上",
+    "unit": "分数的初步认识",
+    "description": "认识几分之几：把一个物体平均分成几份，取其中的几份就是几分之几，如 2/3、3/4；分子是几就表示取了几份。",
+    "prerequisites": [
+      "own_g3_037"
+    ]
+  },
+  {
+    "id": "own_g3_039",
+    "name": "分数的大小比较",
+    "grade": 3,
+    "volume": "上",
+    "unit": "分数的初步认识",
+    "description": "比较分数的大小：分母相同比分子，分子大分数就大；分子相同比分母，分母小分数反而大。",
+    "prerequisites": [
+      "own_g3_037",
+      "own_g3_038"
+    ]
+  },
+  {
+    "id": "own_g3_040",
+    "name": "同分母分数的加减法",
+    "grade": 3,
+    "volume": "上",
+    "unit": "分数的初步认识",
+    "description": "同分母分数相加减：分母不变，分子相加减；1 可以看成和分母相同的分数。",
+    "prerequisites": [
+      "own_g3_038"
+    ]
+  },
+  {
+    "id": "own_g3_041",
+    "name": "分数的应用（1 减几分之几）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "分数的初步认识",
+    "description": "用分数解决实际问题：把整体看成 1，1 减几分之几就是剩下的几分之几。",
+    "prerequisites": [
+      "own_g3_040"
+    ]
+  },
+  {
+    "id": "own_g3_042",
+    "name": "集合的含义（重叠部分）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "数学广角——集合",
+    "description": "认识集合：既属于这一组又属于那一组的物体，放在两组重叠的部分，只算一次。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_043",
+    "name": "集合的应用（求总数）",
+    "grade": 3,
+    "volume": "上",
+    "unit": "数学广角——集合",
+    "description": "求两组一共的人数：两组人数相加，再减去重叠部分的人数。",
+    "prerequisites": [
+      "own_g3_042"
+    ]
+  },
+  {
+    "id": "own_g3_044",
+    "name": "认识东、南、西、北",
+    "grade": 3,
+    "volume": "下",
+    "unit": "位置与方向（一）",
+    "description": "认识东、南、西、北四个方向：东和西相对，南和北相对；早晨太阳升起的方向是东。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_045",
+    "name": "认识东北、东南、西北、西南",
+    "grade": 3,
+    "volume": "下",
+    "unit": "位置与方向（一）",
+    "description": "认识东北、东南、西北、西南四个方向：东北和西南相对，东南和西北相对。",
+    "prerequisites": [
+      "own_g3_044"
+    ]
+  },
+  {
+    "id": "own_g3_046",
+    "name": "看路线图",
+    "grade": 3,
+    "volume": "下",
+    "unit": "位置与方向（一）",
+    "description": "会看简单的路线图：先确定方向，再说出先向哪走、再向哪走、走到哪里。",
+    "prerequisites": [
+      "own_g3_044",
+      "own_g3_045"
+    ]
+  },
+  {
+    "id": "own_g3_047",
+    "name": "描述位置与方向",
+    "grade": 3,
+    "volume": "下",
+    "unit": "位置与方向（一）",
+    "description": "会用方向描述物体的位置：说清楚参照物和方向，如小明家在学校的东面。",
+    "prerequisites": [
+      "own_g3_046"
+    ]
+  },
+  {
+    "id": "own_g3_048",
+    "name": "口算除法（整十、整百数除以一位数）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "口算整十、整百数除以一位数：先按表内除法算，再在商的后面添上相应个数的 0。",
+    "prerequisites": [
+      "own_g3_028"
+    ]
+  },
+  {
+    "id": "own_g3_049",
+    "name": "两位数除以一位数",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "笔算两位数除以一位数：从十位除起，十位有余数就和个位合起来再除。",
+    "prerequisites": [
+      "own_g3_048"
+    ]
+  },
+  {
+    "id": "own_g3_050",
+    "name": "三位数除以一位数",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "笔算三位数除以一位数：从百位除起，哪一位不够除就和下一位合起来再除。",
+    "prerequisites": [
+      "own_g3_049"
+    ]
+  },
+  {
+    "id": "own_g3_051",
+    "name": "商中间或末尾有 0 的除法",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "商中间或末尾有 0 的除法：哪一位不够商 1 就在那一位商 0 占位。",
+    "prerequisites": [
+      "own_g3_050"
+    ]
+  },
+  {
+    "id": "own_g3_052",
+    "name": "除法的验算",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "会用商乘除数验算除法：没有余数时商乘除数等于被除数。",
+    "prerequisites": [
+      "own_g3_048",
+      "own_g3_051"
+    ]
+  },
+  {
+    "id": "own_g3_053",
+    "name": "除法的应用",
+    "grade": 3,
+    "volume": "下",
+    "unit": "除数是一位数的除法",
+    "description": "用除法解决平均分、包含除等实际问题，判断商够不够、要不要进一。",
+    "prerequisites": [
+      "own_g3_052"
+    ]
+  },
+  {
+    "id": "own_g3_054",
+    "name": "认识复式统计表",
+    "grade": 3,
+    "volume": "下",
+    "unit": "复式统计表",
+    "description": "认识复式统计表：一张表里同时记录两个或两个以上项目的数据，表头分成项目、类别等几部分。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g3_055",
+    "name": "复式统计表的填写",
+    "grade": 3,
+    "volume": "下",
+    "unit": "复式统计表",
+    "description": "会把两张单式统计表合成一张复式统计表，按行和列把数据填到对应的格子里。",
+    "prerequisites": [
+      "own_g3_054"
+    ]
+  },
+  {
+    "id": "own_g3_056",
+    "name": "从复式统计表中获取信息",
+    "grade": 3,
+    "volume": "下",
+    "unit": "复式统计表",
+    "description": "会从复式统计表里找出某一行或某一列的数，并比较、计算，得出结论。",
+    "prerequisites": [
+      "own_g3_055"
+    ]
+  },
+  {
+    "id": "own_g3_057",
+    "name": "两位数乘整十数（口算）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "两位数乘两位数",
+    "description": "口算两位数乘整十数：先按两位数乘一位数算，再在得数后面添一个 0。",
+    "prerequisites": [
+      "own_g3_026"
+    ]
+  },
+  {
+    "id": "own_g3_058",
+    "name": "两位数乘两位数（不进位）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "两位数乘两位数",
+    "description": "笔算两位数乘两位数（不进位）：先用第二个因数的个位去乘，再用十位去乘，最后把两次的得数加起来。",
+    "prerequisites": [
+      "own_g3_057"
+    ]
+  },
+  {
+    "id": "own_g3_059",
+    "name": "两位数乘两位数（进位）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "两位数乘两位数",
+    "description": "笔算两位数乘两位数（进位）：每一步乘得的数满十要向前一位进，进上来的数不要忘记加。",
+    "prerequisites": [
+      "own_g3_058"
+    ]
+  },
+  {
+    "id": "own_g3_060",
+    "name": "乘法的验算",
+    "grade": 3,
+    "volume": "下",
+    "unit": "两位数乘两位数",
+    "description": "会用交换两个因数的位置再算一遍的方法验算乘法，两次得数应该相同。",
+    "prerequisites": [
+      "own_g3_058",
+      "own_g3_059"
+    ]
+  },
+  {
+    "id": "own_g3_061",
+    "name": "连乘与乘法的应用",
+    "grade": 3,
+    "volume": "下",
+    "unit": "两位数乘两位数",
+    "description": "会用连乘解决实际问题：先算出中间量，再用乘法算出总数。",
+    "prerequisites": [
+      "own_g3_059",
+      "own_g3_060"
+    ]
+  },
+  {
+    "id": "own_g3_062",
+    "name": "认识面积",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "认识面积：物体表面或封闭图形的大小就是它的面积；比较面积可以用重叠、数格子等方法。",
+    "prerequisites": [
+      "own_g3_035"
+    ]
+  },
+  {
+    "id": "own_g3_063",
+    "name": "面积单位（平方厘米、平方分米、平方米）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "认识面积单位：边长 1 厘米的正方形面积是 1 平方厘米，边长 1 分米是 1 平方分米，边长 1 米是 1 平方米。",
+    "prerequisites": [
+      "own_g3_062"
+    ]
+  },
+  {
+    "id": "own_g3_064",
+    "name": "面积单位的换算",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "会在平方米、平方分米、平方厘米之间换算：1 平方米等于 100 平方分米，1 平方分米等于 100 平方厘米。",
+    "prerequisites": [
+      "own_g3_063"
+    ]
+  },
+  {
+    "id": "own_g3_065",
+    "name": "长方形的面积",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "长方形的面积等于长乘宽，数一数长边有几个单位长度、宽边有几个单位长度，相乘就是面积。",
+    "prerequisites": [
+      "own_g3_035",
+      "own_g3_063"
+    ]
+  },
+  {
+    "id": "own_g3_066",
+    "name": "正方形的面积",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "正方形的面积等于边长乘边长，四条边一样长，用一条边的长度乘它自己。",
+    "prerequisites": [
+      "own_g3_036",
+      "own_g3_065"
+    ]
+  },
+  {
+    "id": "own_g3_067",
+    "name": "面积的应用",
+    "grade": 3,
+    "volume": "下",
+    "unit": "面积",
+    "description": "用面积知识解决铺地砖、做窗帘、粉刷墙面等实际问题，注意单位要统一。",
+    "prerequisites": [
+      "own_g3_065",
+      "own_g3_066"
+    ]
+  },
+  {
+    "id": "own_g3_068",
+    "name": "认识年、月、日",
+    "grade": 3,
+    "volume": "下",
+    "unit": "年、月、日",
+    "description": "认识年、月、日：一年有 12 个月，大月 31 天，小月 30 天，2 月有 28 天或 29 天。",
+    "prerequisites": [
+      "own_g3_005"
+    ]
+  },
+  {
+    "id": "own_g3_069",
+    "name": "平年和闰年",
+    "grade": 3,
+    "volume": "下",
+    "unit": "年、月、日",
+    "description": "认识平年和闰年：公历年份除以 4，没有余数的一般是闰年，闰年 2 月有 29 天，全年 366 天。",
+    "prerequisites": [
+      "own_g3_068"
+    ]
+  },
+  {
+    "id": "own_g3_070",
+    "name": "24 时计时法",
+    "grade": 3,
+    "volume": "下",
+    "unit": "年、月、日",
+    "description": "认识 24 时计时法：下午 1 时是 13 时，晚上 8 时是 20 时；12 时计时法和 24 时计时法可以互相转换。",
+    "prerequisites": [
+      "own_g3_002",
+      "own_g3_068"
+    ]
+  },
+  {
+    "id": "own_g3_071",
+    "name": "经过时间的计算（日）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "年、月、日",
+    "description": "会算跨天经过的时间：先算到 24 时，再加上第二天的时间；也会算经过了多少天。",
+    "prerequisites": [
+      "own_g3_005",
+      "own_g3_070"
+    ]
+  },
+  {
+    "id": "own_g3_072",
+    "name": "年、月、日 的应用",
+    "grade": 3,
+    "volume": "下",
+    "unit": "年、月、日",
+    "description": "用年、月、日的知识解决生日、节假日、经过天数等实际问题。",
+    "prerequisites": [
+      "own_g3_069",
+      "own_g3_071"
+    ]
+  },
+  {
+    "id": "own_g3_073",
+    "name": "认识小数",
+    "grade": 3,
+    "volume": "下",
+    "unit": "小数的初步认识",
+    "description": "认识小数：小数由整数部分、小数点和小数部分组成，如 0.5、3.5；小数和分数有联系，十分之几就是零点几。",
+    "prerequisites": [
+      "own_g3_038"
+    ]
+  },
+  {
+    "id": "own_g3_074",
+    "name": "小数的读法与写法",
+    "grade": 3,
+    "volume": "下",
+    "unit": "小数的初步认识",
+    "description": "会读、会写一位小数：整数部分按整数的读法读，小数部分按数字依次读出。",
+    "prerequisites": [
+      "own_g3_073"
+    ]
+  },
+  {
+    "id": "own_g3_075",
+    "name": "小数的大小比较",
+    "grade": 3,
+    "volume": "下",
+    "unit": "小数的初步认识",
+    "description": "比较一位小数的大小：先比整数部分，整数部分相同再比小数部分。",
+    "prerequisites": [
+      "own_g3_074"
+    ]
+  },
+  {
+    "id": "own_g3_076",
+    "name": "一位小数的加减法",
+    "grade": 3,
+    "volume": "下",
+    "unit": "小数的初步认识",
+    "description": "会算一位小数的加减法：小数点对齐，也就是相同数位对齐，再按整数加减法的方法算。",
+    "prerequisites": [
+      "own_g3_074"
+    ]
+  },
+  {
+    "id": "own_g3_077",
+    "name": "小数的应用",
+    "grade": 3,
+    "volume": "下",
+    "unit": "小数的初步认识",
+    "description": "用小数解决购物、测量等实际问题：先把单位换成元或米，再列式计算。",
+    "prerequisites": [
+      "own_g3_076"
+    ]
+  },
+  {
+    "id": "own_g3_078",
+    "name": "简单的排列",
+    "grade": 3,
+    "volume": "下",
+    "unit": "数学广角——搭配（二）",
+    "description": "简单的排列：用几个不同的数字组成两位数，十位和个位不能重复，有顺序要求。",
+    "prerequisites": [
+      "own_g3_057"
+    ]
+  },
+  {
+    "id": "own_g3_079",
+    "name": "简单的组合（搭配）",
+    "grade": 3,
+    "volume": "下",
+    "unit": "数学广角——搭配（二）",
+    "description": "简单的组合：几件上衣和几条裤子的搭配数用乘法算；每两支球队踢一场用连加或乘法算。",
+    "prerequisites": [
+      "own_g3_078"
+    ]
+  }
+]

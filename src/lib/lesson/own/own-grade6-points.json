@@ -1,0 +1,731 @@
+[
+  {
+    "id": "own_g6_001",
+    "name": "分数乘整数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "分数乘整数，用分数的分子和整数相乘的积作分子，分母不变，能约分的先约分。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g6_002",
+    "name": "分数乘分数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "分数乘分数，用分子相乘的积作分子，分母相乘的积作分母，能约分的先约分。",
+    "prerequisites": [
+      "own_g6_001"
+    ]
+  },
+  {
+    "id": "own_g6_003",
+    "name": "分数乘法中的约分",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "分数乘法计算时，先把能约分的数约分再相乘，结果要化成最简分数。",
+    "prerequisites": [
+      "own_g6_002"
+    ]
+  },
+  {
+    "id": "own_g6_004",
+    "name": "分数乘法混合运算",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "分数混合运算按整数混合运算的顺序算，先乘除后加减，有括号先算括号里面的。",
+    "prerequisites": [
+      "own_g6_003"
+    ]
+  },
+  {
+    "id": "own_g6_005",
+    "name": "分数乘法应用题（一）",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "求一个数的几分之几是多少，用这个数乘几分之几，单位“1”已知时直接用乘法。",
+    "prerequisites": [
+      "own_g6_002"
+    ]
+  },
+  {
+    "id": "own_g6_006",
+    "name": "分数乘法应用题（二）",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数乘法",
+    "description": "连续求一个数的几分之几是多少，分步找单位“1”，每一步都用乘法算。",
+    "prerequisites": [
+      "own_g6_005"
+    ]
+  },
+  {
+    "id": "own_g6_007",
+    "name": "描述物体的位置",
+    "grade": 6,
+    "volume": "上",
+    "unit": "位置与方向（二）",
+    "description": "用方向、角度和距离描述物体的位置，如东偏北 30°方向 400 米处。",
+    "prerequisites": [
+      "own_g6_001"
+    ]
+  },
+  {
+    "id": "own_g6_008",
+    "name": "根据方向和距离确定位置",
+    "grade": 6,
+    "volume": "上",
+    "unit": "位置与方向（二）",
+    "description": "知道观测点、方向、角度和距离，就能在图上确定物体的位置；两个物体的位置是相对的。",
+    "prerequisites": [
+      "own_g6_007"
+    ]
+  },
+  {
+    "id": "own_g6_009",
+    "name": "位置与方向的综合应用",
+    "grade": 6,
+    "volume": "上",
+    "unit": "位置与方向（二）",
+    "description": "根据路线图描述行走路线，说清每一段的方向、角度和距离。",
+    "prerequisites": [
+      "own_g6_008"
+    ]
+  },
+  {
+    "id": "own_g6_010",
+    "name": "倒数的认识",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "乘积是 1 的两个数互为倒数，求一个数的倒数就是把它的分子和分母交换位置。",
+    "prerequisites": [
+      "own_g6_002"
+    ]
+  },
+  {
+    "id": "own_g6_011",
+    "name": "分数除以整数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "分数除以整数（0 除外），等于分数乘这个整数的倒数。",
+    "prerequisites": [
+      "own_g6_010"
+    ]
+  },
+  {
+    "id": "own_g6_012",
+    "name": "一个数除以分数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "一个数除以分数，等于这个数乘分数的倒数，这是分数除法的通用法则。",
+    "prerequisites": [
+      "own_g6_011"
+    ]
+  },
+  {
+    "id": "own_g6_013",
+    "name": "分数除法混合运算",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "分数四则混合运算按整数的运算顺序算，先乘除后加减，有括号先算括号里面的。",
+    "prerequisites": [
+      "own_g6_012"
+    ]
+  },
+  {
+    "id": "own_g6_014",
+    "name": "分数除法应用题（一）",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "已知一个数的几分之几是多少，求这个数，用除法算；也可以设未知数列方程。",
+    "prerequisites": [
+      "own_g6_012"
+    ]
+  },
+  {
+    "id": "own_g6_015",
+    "name": "分数除法应用题（二）",
+    "grade": 6,
+    "volume": "上",
+    "unit": "分数除法",
+    "description": "已知两个数的和与其中一个数是另一个数的几分之几，求这两个数，用除法或方程解。",
+    "prerequisites": [
+      "own_g6_014"
+    ]
+  },
+  {
+    "id": "own_g6_016",
+    "name": "比的意义",
+    "grade": 6,
+    "volume": "上",
+    "unit": "比",
+    "description": "两个数的比表示两个数相除，比的前项除以后项所得的商叫作比值。",
+    "prerequisites": [
+      "own_g6_014"
+    ]
+  },
+  {
+    "id": "own_g6_017",
+    "name": "比的基本性质与化简比",
+    "grade": 6,
+    "volume": "上",
+    "unit": "比",
+    "description": "比的前项和后项同时乘或除以相同的数（0 除外），比值不变；化简比要化成最简整数比。",
+    "prerequisites": [
+      "own_g6_016"
+    ]
+  },
+  {
+    "id": "own_g6_018",
+    "name": "求比值",
+    "grade": 6,
+    "volume": "上",
+    "unit": "比",
+    "description": "求比值就是用比的前项除以后项，比值可以是分数、小数或整数。",
+    "prerequisites": [
+      "own_g6_017"
+    ]
+  },
+  {
+    "id": "own_g6_019",
+    "name": "按比分配",
+    "grade": 6,
+    "volume": "上",
+    "unit": "比",
+    "description": "把一个数量按一定的比分配给几部分，先求总份数，再按份数算出每部分是多少。",
+    "prerequisites": [
+      "own_g6_018"
+    ]
+  },
+  {
+    "id": "own_g6_020",
+    "name": "比的应用",
+    "grade": 6,
+    "volume": "上",
+    "unit": "比",
+    "description": "综合运用比的意义、化简比和按比分配解决实际问题，如已知比和一部分求另一部分。",
+    "prerequisites": [
+      "own_g6_019"
+    ]
+  },
+  {
+    "id": "own_g6_021",
+    "name": "圆的认识",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "圆是平面上的一种曲线图形，圆心决定圆的位置，半径决定圆的大小；同一圆里直径是半径的 2 倍。",
+    "prerequisites": [
+      "own_g6_001"
+    ]
+  },
+  {
+    "id": "own_g6_022",
+    "name": "圆的周长",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "圆的周长总是直径的 3 倍多一些，这个比值叫作圆周率，一般取 3.14；周长等于圆周率乘直径。",
+    "prerequisites": [
+      "own_g6_021"
+    ]
+  },
+  {
+    "id": "own_g6_023",
+    "name": "圆的面积",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "圆的面积等于圆周率乘半径的平方，把圆剪拼成长方形可以推导出面积公式。",
+    "prerequisites": [
+      "own_g6_022"
+    ]
+  },
+  {
+    "id": "own_g6_024",
+    "name": "圆环的面积",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "圆环的面积等于外圆面积减内圆面积，也就是圆周率乘外圆半径平方减内圆半径平方。",
+    "prerequisites": [
+      "own_g6_023"
+    ]
+  },
+  {
+    "id": "own_g6_025",
+    "name": "圆的组合图形面积",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "求组合图形中阴影部分的面积，用总面积减去空白部分的面积，或把图形割补后再算。",
+    "prerequisites": [
+      "own_g6_024"
+    ]
+  },
+  {
+    "id": "own_g6_026",
+    "name": "圆的实际应用",
+    "grade": 6,
+    "volume": "上",
+    "unit": "圆",
+    "description": "运用圆的周长和面积公式解决生活中的实际问题，如车轮滚动、圆形花坛的占地面积。",
+    "prerequisites": [
+      "own_g6_023"
+    ]
+  },
+  {
+    "id": "own_g6_027",
+    "name": "百分数的意义与读写",
+    "grade": 6,
+    "volume": "上",
+    "unit": "百分数（一）",
+    "description": "百分数表示一个数是另一个数的百分之几，读作百分之几，写作百分号加数；百分数不能带单位。",
+    "prerequisites": [
+      "own_g6_002"
+    ]
+  },
+  {
+    "id": "own_g6_028",
+    "name": "百分数与分数、小数的互化",
+    "grade": 6,
+    "volume": "上",
+    "unit": "百分数（一）",
+    "description": "小数化百分数，小数点向右移两位再添上百分号；分数化百分数，先化成小数再化成百分数。",
+    "prerequisites": [
+      "own_g6_027"
+    ]
+  },
+  {
+    "id": "own_g6_029",
+    "name": "求百分率",
+    "grade": 6,
+    "volume": "上",
+    "unit": "百分数（一）",
+    "description": "求百分率就是求一个数是另一个数的百分之几，如发芽率、合格率、出勤率都用除法算。",
+    "prerequisites": [
+      "own_g6_028"
+    ]
+  },
+  {
+    "id": "own_g6_030",
+    "name": "求一个数的百分之几是多少",
+    "grade": 6,
+    "volume": "上",
+    "unit": "百分数（一）",
+    "description": "求一个数的百分之几是多少，用这个数乘百分之几，单位“1”已知时直接用乘法。",
+    "prerequisites": [
+      "own_g6_029"
+    ]
+  },
+  {
+    "id": "own_g6_031",
+    "name": "求比一个数多（或少）百分之几的数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "百分数（一）",
+    "description": "求比一个数多百分之几的数，用这个数乘一加百分之几；少百分之几时乘一减百分之几。",
+    "prerequisites": [
+      "own_g6_030"
+    ]
+  },
+  {
+    "id": "own_g6_032",
+    "name": "认识扇形统计图",
+    "grade": 6,
+    "volume": "上",
+    "unit": "扇形统计图",
+    "description": "扇形统计图用整个圆表示总数，用大小不同的扇形表示各部分占总数的百分比。",
+    "prerequisites": [
+      "own_g6_027"
+    ]
+  },
+  {
+    "id": "own_g6_033",
+    "name": "根据扇形统计图计算数量",
+    "grade": 6,
+    "volume": "上",
+    "unit": "扇形统计图",
+    "description": "从扇形统计图读出各部分的百分比，再用总数乘百分比算出各部分的数量。",
+    "prerequisites": [
+      "own_g6_032"
+    ]
+  },
+  {
+    "id": "own_g6_034",
+    "name": "扇形统计图的综合应用",
+    "grade": 6,
+    "volume": "上",
+    "unit": "扇形统计图",
+    "description": "综合运用扇形统计图：比较各部分大小、算出各部分数量、判断哪一部分最多或最少。",
+    "prerequisites": [
+      "own_g6_033"
+    ]
+  },
+  {
+    "id": "own_g6_035",
+    "name": "连续奇数之和与平方数",
+    "grade": 6,
+    "volume": "上",
+    "unit": "数学广角——数与形",
+    "description": "从 1 开始的连续奇数之和等于加数个数的平方，如 1＋3＋5＝9＝3 的平方。",
+    "prerequisites": [
+      "own_g6_005"
+    ]
+  },
+  {
+    "id": "own_g6_036",
+    "name": "数与形的规律（一）",
+    "grade": 6,
+    "volume": "上",
+    "unit": "数学广角——数与形",
+    "description": "图形的个数按规律增加时，先找出第 1、2、3 个图形的个数，再写出第 n 个图形的个数。",
+    "prerequisites": [
+      "own_g6_035"
+    ]
+  },
+  {
+    "id": "own_g6_037",
+    "name": "数与形的综合应用",
+    "grade": 6,
+    "volume": "上",
+    "unit": "数学广角——数与形",
+    "description": "借助图形理解数的规律，用数的规律解释图形的变化，把数与形结合起来解决问题。",
+    "prerequisites": [
+      "own_g6_036"
+    ]
+  },
+  {
+    "id": "own_g6_038",
+    "name": "负数的认识与读写",
+    "grade": 6,
+    "volume": "下",
+    "unit": "负数",
+    "description": "比 0 小的数叫作负数，在正数前面添上负号就是负数，0 既不是正数也不是负数。",
+    "prerequisites": [
+      "own_g6_001"
+    ]
+  },
+  {
+    "id": "own_g6_039",
+    "name": "在数轴上表示正数、0 和负数",
+    "grade": 6,
+    "volume": "下",
+    "unit": "负数",
+    "description": "数轴上 0 的右边是正数，左边是负数；负数越靠近 0 越大，越远离 0 越小。",
+    "prerequisites": [
+      "own_g6_038"
+    ]
+  },
+  {
+    "id": "own_g6_040",
+    "name": "比较负数的大小",
+    "grade": 6,
+    "volume": "下",
+    "unit": "负数",
+    "description": "正数都比负数大，0 比所有负数大；两个负数比较，负号后面的数越大，这个负数越小。",
+    "prerequisites": [
+      "own_g6_039"
+    ]
+  },
+  {
+    "id": "own_g6_041",
+    "name": "负数的实际应用",
+    "grade": 6,
+    "volume": "下",
+    "unit": "负数",
+    "description": "负数在生活里表示与正数相反的量，如零下温度、海平面以下的高度、支出和亏损。",
+    "prerequisites": [
+      "own_g6_040"
+    ]
+  },
+  {
+    "id": "own_g6_042",
+    "name": "折扣",
+    "grade": 6,
+    "volume": "下",
+    "unit": "百分数（二）",
+    "description": "商店打几折，就是按原价的百分之几十出售；现价等于原价乘折扣，折扣越低越便宜。",
+    "prerequisites": [
+      "own_g6_030"
+    ]
+  },
+  {
+    "id": "own_g6_043",
+    "name": "成数",
+    "grade": 6,
+    "volume": "下",
+    "unit": "百分数（二）",
+    "description": "成数表示一个数是另一个数的十分之几，一成是十分之一，也就是 10%，增产几成就是增加百分之几十。",
+    "prerequisites": [
+      "own_g6_042"
+    ]
+  },
+  {
+    "id": "own_g6_044",
+    "name": "税率",
+    "grade": 6,
+    "volume": "下",
+    "unit": "百分数（二）",
+    "description": "应纳税额与各种收入的比率叫作税率；应纳税额等于收入乘税率。",
+    "prerequisites": [
+      "own_g6_043"
+    ]
+  },
+  {
+    "id": "own_g6_045",
+    "name": "利率",
+    "grade": 6,
+    "volume": "下",
+    "unit": "百分数（二）",
+    "description": "利息等于本金乘利率乘存期；到期取回的钱是本金加利息，本金是存入银行的钱。",
+    "prerequisites": [
+      "own_g6_044"
+    ]
+  },
+  {
+    "id": "own_g6_046",
+    "name": "生活与百分数",
+    "grade": 6,
+    "volume": "下",
+    "unit": "百分数（二）",
+    "description": "购物时比较不同商场的优惠方案：先算出每种方案实际要花的钱，再比一比哪种更划算。",
+    "prerequisites": [
+      "own_g6_045"
+    ]
+  },
+  {
+    "id": "own_g6_047",
+    "name": "圆柱的认识",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "圆柱由两个相等的圆形底面和一个曲面侧面组成，两个底面之间的距离是圆柱的高。",
+    "prerequisites": [
+      "own_g6_021"
+    ]
+  },
+  {
+    "id": "own_g6_048",
+    "name": "圆柱的表面积",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "圆柱的表面积等于两个底面的面积加侧面的面积，侧面积等于底面周长乘高。",
+    "prerequisites": [
+      "own_g6_047"
+    ]
+  },
+  {
+    "id": "own_g6_049",
+    "name": "圆柱的体积",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "圆柱的体积等于底面积乘高，底面是圆，所以体积等于圆周率乘半径平方再乘高。",
+    "prerequisites": [
+      "own_g6_048"
+    ]
+  },
+  {
+    "id": "own_g6_050",
+    "name": "圆锥的认识",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "圆锥由一个圆形底面和一个曲面侧面组成，从顶点到底面圆心的距离是圆锥的高。",
+    "prerequisites": [
+      "own_g6_047"
+    ]
+  },
+  {
+    "id": "own_g6_051",
+    "name": "圆锥的体积",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "圆锥的体积等于和它等底等高的圆柱体积的三分之一，也就是底面积乘高再除以 3。",
+    "prerequisites": [
+      "own_g6_050"
+    ]
+  },
+  {
+    "id": "own_g6_052",
+    "name": "圆柱与圆锥的关系",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "等底等高的圆柱体积是圆锥体积的 3 倍；体积相等、底面积相等时，圆锥的高是圆柱的 3 倍。",
+    "prerequisites": [
+      "own_g6_049",
+      "own_g6_051"
+    ]
+  },
+  {
+    "id": "own_g6_053",
+    "name": "圆柱与圆锥的综合应用",
+    "grade": 6,
+    "volume": "下",
+    "unit": "圆柱与圆锥",
+    "description": "综合运用圆柱和圆锥的表面积、体积公式解决实际问题，如水桶的容积、沙堆的体积。",
+    "prerequisites": [
+      "own_g6_052"
+    ]
+  },
+  {
+    "id": "own_g6_054",
+    "name": "比例的意义",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "表示两个比相等的式子叫作比例；比值相等的两个比可以组成比例。",
+    "prerequisites": [
+      "own_g6_016"
+    ]
+  },
+  {
+    "id": "own_g6_055",
+    "name": "比例的基本性质",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "在比例里，两个外项的积等于两个内项的积，可以用这个性质判断两个比能否组成比例。",
+    "prerequisites": [
+      "own_g6_054"
+    ]
+  },
+  {
+    "id": "own_g6_056",
+    "name": "解比例",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "求比例中的未知项叫作解比例，根据比例的基本性质把比例变成方程再求解。",
+    "prerequisites": [
+      "own_g6_055"
+    ]
+  },
+  {
+    "id": "own_g6_057",
+    "name": "正比例",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "两种相关联的量，一种量变化，另一种量也随着变化，而且比值一定，这两种量成正比例关系。",
+    "prerequisites": [
+      "own_g6_056"
+    ]
+  },
+  {
+    "id": "own_g6_058",
+    "name": "反比例",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "两种相关联的量，一种量变化，另一种量也随着变化，而且乘积一定，这两种量成反比例关系。",
+    "prerequisites": [
+      "own_g6_057"
+    ]
+  },
+  {
+    "id": "own_g6_059",
+    "name": "比例的应用",
+    "grade": 6,
+    "volume": "下",
+    "unit": "比例",
+    "description": "比例尺是图上距离与实际距离的比；根据比例尺可以求图上距离或实际距离，也可以画平面图。",
+    "prerequisites": [
+      "own_g6_056"
+    ]
+  },
+  {
+    "id": "own_g6_060",
+    "name": "鸽巢问题（一）",
+    "grade": 6,
+    "volume": "下",
+    "unit": "数学广角——鸽巢问题",
+    "description": "把物体放进抽屉里，总有一个抽屉里至少放进商加 1 个物体，先平均分再看余数。",
+    "prerequisites": [
+      "own_g6_001"
+    ]
+  },
+  {
+    "id": "own_g6_061",
+    "name": "鸽巢问题（二）",
+    "grade": 6,
+    "volume": "下",
+    "unit": "数学广角——鸽巢问题",
+    "description": "要保证拿到指定个数同种颜色的物体，最不利的情况是每种都拿到比指定个数少 1 个，再多拿 1 个。",
+    "prerequisites": [
+      "own_g6_060"
+    ]
+  },
+  {
+    "id": "own_g6_062",
+    "name": "鸽巢问题的综合应用",
+    "grade": 6,
+    "volume": "下",
+    "unit": "数学广角——鸽巢问题",
+    "description": "综合运用鸽巢原理解决实际问题：先找准物体总数和抽屉数，再用平均分加余数的方法判断。",
+    "prerequisites": [
+      "own_g6_061"
+    ]
+  },
+  {
+    "id": "own_g6_063",
+    "name": "数与代数复习",
+    "grade": 6,
+    "volume": "下",
+    "unit": "整理和复习",
+    "description": "复习数的认识与运算：分数乘除法、比、百分数和比例，理清各部分知识之间的联系。",
+    "prerequisites": [
+      "own_g6_015",
+      "own_g6_031"
+    ]
+  },
+  {
+    "id": "own_g6_064",
+    "name": "图形与几何复习",
+    "grade": 6,
+    "volume": "下",
+    "unit": "整理和复习",
+    "description": "复习图形与几何：圆的周长和面积、圆柱与圆锥的表面积和体积、位置与方向。",
+    "prerequisites": [
+      "own_g6_026",
+      "own_g6_053"
+    ]
+  },
+  {
+    "id": "own_g6_065",
+    "name": "统计与概率复习",
+    "grade": 6,
+    "volume": "下",
+    "unit": "整理和复习",
+    "description": "复习统计：读懂扇形统计图，算出各部分的数量，比较各部分之间的大小关系。",
+    "prerequisites": [
+      "own_g6_034"
+    ]
+  },
+  {
+    "id": "own_g6_066",
+    "name": "综合复习与应用",
+    "grade": 6,
+    "volume": "下",
+    "unit": "整理和复习",
+    "description": "综合运用小学六年学过的知识解决实际问题：先找准数量关系，再选择合适的计算方法。",
+    "prerequisites": [
+      "own_g6_063",
+      "own_g6_064",
+      "own_g6_065"
+    ]
+  }
+]

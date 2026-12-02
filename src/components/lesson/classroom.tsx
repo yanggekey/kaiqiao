@@ -5,6 +5,7 @@ import { ArrowLeft, BarChart3, BookOpen, Lightbulb, FlaskConical, Hand, MessageC
 import { DEMOS, defaultParams, displayParam, lessonScript, normalizeParams, type DemoId, type Params, type Subject } from "@/lib/lesson/demos";
 import { EDITIONS, SUBJECT_LABEL, editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
 import { modelSteps, modelTopic, topicsByUnit, topoSortTopics, traceBack, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { hasTopicQuestions } from "@/lib/lesson/taxonomy-questions";
 import { gradeStyle } from "@/lib/lesson/grade-style";
 import { initialPlayer, reducePlayer, sceneAt, type PlayerAction, type PlayerState } from "@/lib/lesson/timeline";
 import { TUTOR_ACTIONS, initialTutor, tutorRespond, type TutorIntent } from "@/lib/lesson/tutor";
@@ -140,6 +141,13 @@ function ClassLogCard({ log, onClear }: { log: ClassLog; onClear: () => void }) 
 
 type LessonProps = { demo: DemoId; grade: Grade; unitTitle: string; unitId?: string; onBack: () => void; preset?: Params };
 
+/** 练一练入口：有题才可点；没题的知识点只显示置灰的“暂无题目”，
+ *  不给可点但一按就进空面板的按钮（2–6 年级暂无自有题库时同样如此）。 */
+function PracticeButton({ topic, onPractice }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void }) {
+  if (!hasTopicQuestions(topic.id)) return <button type="button" className="topic-practice-btn" disabled>暂无题目</button>;
+  return <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>;
+}
+
 /** 诊断题交互自测：展开答案后自己判断对错（不做文本自动比对）；答错沿先修边回溯，列出要先补的知识点。 */
 function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void }) {
   const [showAnswer, setShowAnswer] = useState(false);
@@ -158,18 +166,18 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
       <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(true)}>答对了</button>
       <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(false)}>没答对</button>
     </div> : null}
-    <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>
+    <PracticeButton topic={topic} onPractice={onPractice} />
     {result === "ok" ? <p className="diag-check-ok" role="status">答对了，真棒！继续练一练巩固一下吧。</p> : null}
     {result === "no" ? <div className="diag-traceback" role="status">
       <strong>先补前面的知识点</strong>
       {chain.length === 0 ? <>
         <p>这个知识点没有前置知识点，直接练一练巩固。</p>
-        <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>
+        <PracticeButton topic={topic} onPractice={onPractice} />
       </> : <ol>{chain.map((t, i) => <li key={t.id}>
         <strong>{t.name}</strong>{i === chain.length - 1 ? <span className="diag-traceback-first">最先补</span> : null}
         <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
         <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
-        <button type="button" className="topic-practice-btn" onClick={() => onPractice(t)}>练一练 · 4 题</button>
+        <PracticeButton topic={t} onPractice={onPractice} />
       </li>)}</ol>}
     </div> : null}
   </>;
@@ -214,7 +222,7 @@ export function UnitHandout({ topics, onPractice }: { topics: TaxonomyTopic[]; o
         <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
         <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
         <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
-        <button type="button" className="topic-practice-btn" onClick={() => onPractice(t)}>练一练 · 4 题</button>
+        <PracticeButton topic={t} onPractice={onPractice} />
       </li>;
     })}</ol>
   </div>;

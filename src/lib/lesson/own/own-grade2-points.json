@@ -1,0 +1,847 @@
+[
+  {
+    "id": "own_g2_001",
+    "name": "认识厘米",
+    "grade": 2,
+    "volume": "上",
+    "unit": "长度单位",
+    "description": "认识长度单位厘米，知道小指甲盖的宽度大约是 1 厘米，会用直尺量出物体的长度大约是几厘米。",
+    "prerequisites": []
+  },
+  {
+    "id": "own_g2_002",
+    "name": "认识米",
+    "grade": 2,
+    "volume": "上",
+    "unit": "长度单位",
+    "description": "认识长度单位米，知道 1 米大约有多长，米是比厘米大的长度单位。",
+    "prerequisites": [
+      "own_g2_001"
+    ]
+  },
+  {
+    "id": "own_g2_003",
+    "name": "米和厘米的换算",
+    "grade": 2,
+    "volume": "上",
+    "unit": "长度单位",
+    "description": "知道 1 米等于 100 厘米，会在米和厘米之间换算。",
+    "prerequisites": [
+      "own_g2_002"
+    ]
+  },
+  {
+    "id": "own_g2_004",
+    "name": "量长度",
+    "grade": 2,
+    "volume": "上",
+    "unit": "长度单位",
+    "description": "会用直尺量线段和物体的长度，量的时候做到从 0 刻度量起。",
+    "prerequisites": [
+      "own_g2_001"
+    ]
+  },
+  {
+    "id": "own_g2_005",
+    "name": "认识线段",
+    "grade": 2,
+    "volume": "上",
+    "unit": "长度单位",
+    "description": "认识线段，知道线段是直的、有两个端点，可以量出长度。",
+    "prerequisites": [
+      "own_g2_004"
+    ]
+  },
+  {
+    "id": "own_g2_006",
+    "name": "两位数加两位数（不进位）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算两位数加两位数（不进位），相同数位对齐，从个位加起。",
+    "prerequisites": [
+      "own_g2_005"
+    ]
+  },
+  {
+    "id": "own_g2_007",
+    "name": "两位数加两位数（进位）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算两位数加两位数（进位），个位满十向十位进一。",
+    "prerequisites": [
+      "own_g2_006"
+    ]
+  },
+  {
+    "id": "own_g2_008",
+    "name": "两位数减两位数（不退位）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算两位数减两位数（不退位），相同数位对齐，从个位减起。",
+    "prerequisites": [
+      "own_g2_006"
+    ]
+  },
+  {
+    "id": "own_g2_009",
+    "name": "两位数减两位数（退位）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算两位数减两位数（退位），个位不够减时从十位退一当十。",
+    "prerequisites": [
+      "own_g2_008",
+      "own_g2_007"
+    ]
+  },
+  {
+    "id": "own_g2_010",
+    "name": "连加",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算三个两位数连加，按从左往右的顺序一步一步算。",
+    "prerequisites": [
+      "own_g2_007"
+    ]
+  },
+  {
+    "id": "own_g2_011",
+    "name": "连减",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算三个数连减，按从左往右的顺序一步一步算。",
+    "prerequisites": [
+      "own_g2_009"
+    ]
+  },
+  {
+    "id": "own_g2_012",
+    "name": "加减混合",
+    "grade": 2,
+    "volume": "上",
+    "unit": "100 以内的加法和减法（二）",
+    "description": "会算加减混合算式，按从左往右的顺序算。",
+    "prerequisites": [
+      "own_g2_010",
+      "own_g2_011"
+    ]
+  },
+  {
+    "id": "own_g2_013",
+    "name": "认识角",
+    "grade": 2,
+    "volume": "上",
+    "unit": "角的初步认识",
+    "description": "认识角，知道角有一个顶点和两条边，会从实物和图形中找出角。",
+    "prerequisites": [
+      "own_g2_012"
+    ]
+  },
+  {
+    "id": "own_g2_014",
+    "name": "认识直角",
+    "grade": 2,
+    "volume": "上",
+    "unit": "角的初步认识",
+    "description": "认识直角，知道直角是 90 度，会用三角尺判断一个角是不是直角。",
+    "prerequisites": [
+      "own_g2_013"
+    ]
+  },
+  {
+    "id": "own_g2_015",
+    "name": "认识锐角",
+    "grade": 2,
+    "volume": "上",
+    "unit": "角的初步认识",
+    "description": "认识锐角，知道锐角比直角小，会判断一个角是不是锐角。",
+    "prerequisites": [
+      "own_g2_014"
+    ]
+  },
+  {
+    "id": "own_g2_016",
+    "name": "认识钝角",
+    "grade": 2,
+    "volume": "上",
+    "unit": "角的初步认识",
+    "description": "认识钝角，知道钝角比直角大，会判断一个角是不是钝角。",
+    "prerequisites": [
+      "own_g2_014"
+    ]
+  },
+  {
+    "id": "own_g2_017",
+    "name": "乘法的含义",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "理解乘法的含义是求几个相同加数的和的简便运算，会把加法算式改写成乘法算式。",
+    "prerequisites": [
+      "own_g2_012"
+    ]
+  },
+  {
+    "id": "own_g2_018",
+    "name": "2 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会背 2 的乘法口诀，会用口诀算 2 的乘法。",
+    "prerequisites": [
+      "own_g2_017"
+    ]
+  },
+  {
+    "id": "own_g2_019",
+    "name": "3 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会背 3 的乘法口诀，会用口诀算 3 的乘法。",
+    "prerequisites": [
+      "own_g2_018"
+    ]
+  },
+  {
+    "id": "own_g2_020",
+    "name": "4 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会背 4 的乘法口诀，会用口诀算 4 的乘法。",
+    "prerequisites": [
+      "own_g2_019"
+    ]
+  },
+  {
+    "id": "own_g2_021",
+    "name": "5 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会背 5 的乘法口诀，会用口诀算 5 的乘法。",
+    "prerequisites": [
+      "own_g2_020"
+    ]
+  },
+  {
+    "id": "own_g2_022",
+    "name": "6 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会背 6 的乘法口诀，会用口诀算 6 的乘法。",
+    "prerequisites": [
+      "own_g2_021"
+    ]
+  },
+  {
+    "id": "own_g2_023",
+    "name": "乘加、乘减",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（一）",
+    "description": "会算乘加、乘减算式，先算乘法，再算加法或减法。",
+    "prerequisites": [
+      "own_g2_022"
+    ]
+  },
+  {
+    "id": "own_g2_024",
+    "name": "从不同方向观察物体",
+    "grade": 2,
+    "volume": "上",
+    "unit": "观察物体（一）",
+    "description": "知道从不同方向观察同一个物体，看到的形状可能不一样。",
+    "prerequisites": [
+      "own_g2_023"
+    ]
+  },
+  {
+    "id": "own_g2_025",
+    "name": "从前面、上面、左面观察",
+    "grade": 2,
+    "volume": "上",
+    "unit": "观察物体（一）",
+    "description": "会从前面、上面、左面观察物体，说出看到的形状。",
+    "prerequisites": [
+      "own_g2_024"
+    ]
+  },
+  {
+    "id": "own_g2_026",
+    "name": "观察立体图形",
+    "grade": 2,
+    "volume": "上",
+    "unit": "观察物体（一）",
+    "description": "会观察长方体、正方体、圆柱和球，说出从不同方向看到的形状。",
+    "prerequisites": [
+      "own_g2_025"
+    ]
+  },
+  {
+    "id": "own_g2_027",
+    "name": "7 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（二）",
+    "description": "会背 7 的乘法口诀，会用口诀算 7 的乘法。",
+    "prerequisites": [
+      "own_g2_022"
+    ]
+  },
+  {
+    "id": "own_g2_028",
+    "name": "8 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（二）",
+    "description": "会背 8 的乘法口诀，会用口诀算 8 的乘法。",
+    "prerequisites": [
+      "own_g2_027"
+    ]
+  },
+  {
+    "id": "own_g2_029",
+    "name": "9 的乘法口诀",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（二）",
+    "description": "会背 9 的乘法口诀，会用口诀算 9 的乘法。",
+    "prerequisites": [
+      "own_g2_028"
+    ]
+  },
+  {
+    "id": "own_g2_030",
+    "name": "乘法口诀表",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（二）",
+    "description": "会背诵 1～9 的乘法口诀表，知道口诀之间的规律。",
+    "prerequisites": [
+      "own_g2_029"
+    ]
+  },
+  {
+    "id": "own_g2_031",
+    "name": "用乘法解决问题（倍数）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "表内乘法（二）",
+    "description": "会用乘法解决求一个数的几倍是多少的实际问题。",
+    "prerequisites": [
+      "own_g2_030",
+      "own_g2_023"
+    ]
+  },
+  {
+    "id": "own_g2_032",
+    "name": "认识钟面（几时几分）",
+    "grade": 2,
+    "volume": "上",
+    "unit": "认识时间",
+    "description": "认识钟面，知道分针走 1 小格是 1 分，走 1 大格是 5 分。",
+    "prerequisites": [
+      "own_g2_031"
+    ]
+  },
+  {
+    "id": "own_g2_033",
+    "name": "读时间与写时间",
+    "grade": 2,
+    "volume": "上",
+    "unit": "认识时间",
+    "description": "会读、会写几时几分，知道分针指着几就是几乘 5 分。",
+    "prerequisites": [
+      "own_g2_032"
+    ]
+  },
+  {
+    "id": "own_g2_034",
+    "name": "经过的时间",
+    "grade": 2,
+    "volume": "上",
+    "unit": "认识时间",
+    "description": "会算经过的时间，用结束时刻减去开始时刻。",
+    "prerequisites": [
+      "own_g2_033"
+    ]
+  },
+  {
+    "id": "own_g2_035",
+    "name": "1 时 = 60 分",
+    "grade": 2,
+    "volume": "上",
+    "unit": "认识时间",
+    "description": "知道 1 时等于 60 分，会换算时和分。",
+    "prerequisites": [
+      "own_g2_033"
+    ]
+  },
+  {
+    "id": "own_g2_036",
+    "name": "简单排列",
+    "grade": 2,
+    "volume": "上",
+    "unit": "数学广角——搭配（一）",
+    "description": "用 3 个不同数字组成两位数，按顺序做到不重复、不遗漏。",
+    "prerequisites": [
+      "own_g2_035"
+    ]
+  },
+  {
+    "id": "own_g2_037",
+    "name": "简单组合",
+    "grade": 2,
+    "volume": "上",
+    "unit": "数学广角——搭配（一）",
+    "description": "知道组合与顺序无关，会数出两两组合的种数。",
+    "prerequisites": [
+      "own_g2_036"
+    ]
+  },
+  {
+    "id": "own_g2_038",
+    "name": "搭配的应用",
+    "grade": 2,
+    "volume": "上",
+    "unit": "数学广角——搭配（一）",
+    "description": "会用排列与组合解决搭配穿衣、握手等实际问题。",
+    "prerequisites": [
+      "own_g2_036",
+      "own_g2_037"
+    ]
+  },
+  {
+    "id": "own_g2_039",
+    "name": "收集数据的方法",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数据收集整理",
+    "description": "会用画“正”字等方法收集数据，知道调查要做到不重复、不遗漏。",
+    "prerequisites": [
+      "own_g2_038"
+    ]
+  },
+  {
+    "id": "own_g2_040",
+    "name": "统计表",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数据收集整理",
+    "description": "会把收集到的数据填进统计表，会看统计表回答问题。",
+    "prerequisites": [
+      "own_g2_039"
+    ]
+  },
+  {
+    "id": "own_g2_041",
+    "name": "数据分析与应用",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数据收集整理",
+    "description": "会根据统计表中的数据分析问题，并提出合理建议。",
+    "prerequisites": [
+      "own_g2_040"
+    ]
+  },
+  {
+    "id": "own_g2_042",
+    "name": "平均分",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（一）",
+    "description": "理解平均分的含义是每份分得同样多，会用分一分的方法平均分。",
+    "prerequisites": [
+      "own_g2_041"
+    ]
+  },
+  {
+    "id": "own_g2_043",
+    "name": "除法的含义",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（一）",
+    "description": "理解除法的含义是把一些东西平均分成几份或按每几个一份来分，会读、会写除法算式。",
+    "prerequisites": [
+      "own_g2_042"
+    ]
+  },
+  {
+    "id": "own_g2_044",
+    "name": "2～4 的乘法口诀求商",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（一）",
+    "description": "会用 2～4 的乘法口诀求商，想乘法口诀算除法。",
+    "prerequisites": [
+      "own_g2_043",
+      "own_g2_018"
+    ]
+  },
+  {
+    "id": "own_g2_045",
+    "name": "5、6 的乘法口诀求商",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（一）",
+    "description": "会用 5、6 的乘法口诀求商。",
+    "prerequisites": [
+      "own_g2_044"
+    ]
+  },
+  {
+    "id": "own_g2_046",
+    "name": "用除法解决问题",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（一）",
+    "description": "会用除法解决平均分和包含除的实际问题。",
+    "prerequisites": [
+      "own_g2_045"
+    ]
+  },
+  {
+    "id": "own_g2_047",
+    "name": "认识轴对称图形",
+    "grade": 2,
+    "volume": "下",
+    "unit": "图形的运动（一）",
+    "description": "认识轴对称图形，知道对折后两边能完全重合的图形是轴对称图形。",
+    "prerequisites": [
+      "own_g2_046"
+    ]
+  },
+  {
+    "id": "own_g2_048",
+    "name": "平移",
+    "grade": 2,
+    "volume": "下",
+    "unit": "图形的运动（一）",
+    "description": "认识平移，知道平移是物体沿着直线运动，形状和大小都不变。",
+    "prerequisites": [
+      "own_g2_047"
+    ]
+  },
+  {
+    "id": "own_g2_049",
+    "name": "旋转",
+    "grade": 2,
+    "volume": "下",
+    "unit": "图形的运动（一）",
+    "description": "认识旋转，知道旋转是物体绕着一个点或一条轴转动，形状和大小都不变。",
+    "prerequisites": [
+      "own_g2_047"
+    ]
+  },
+  {
+    "id": "own_g2_050",
+    "name": "图形运动的综合",
+    "grade": 2,
+    "volume": "下",
+    "unit": "图形的运动（一）",
+    "description": "会区分平移和旋转现象，会判断一个图形经过平移或旋转后是什么样子。",
+    "prerequisites": [
+      "own_g2_048",
+      "own_g2_049"
+    ]
+  },
+  {
+    "id": "own_g2_051",
+    "name": "7～9 的乘法口诀求商",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（二）",
+    "description": "会用 7～9 的乘法口诀求商。",
+    "prerequisites": [
+      "own_g2_046",
+      "own_g2_027"
+    ]
+  },
+  {
+    "id": "own_g2_052",
+    "name": "用除法解决问题（平均分与包含除）",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（二）",
+    "description": "会区分平均分和包含除，用除法解决两类实际问题。",
+    "prerequisites": [
+      "own_g2_051"
+    ]
+  },
+  {
+    "id": "own_g2_053",
+    "name": "用除法解决问题（倍数关系）",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（二）",
+    "description": "会用除法解决求一个数是另一个数的几倍的实际问题。",
+    "prerequisites": [
+      "own_g2_052",
+      "own_g2_031"
+    ]
+  },
+  {
+    "id": "own_g2_054",
+    "name": "乘法与除法的关系",
+    "grade": 2,
+    "volume": "下",
+    "unit": "表内除法（二）",
+    "description": "知道乘法和除法是互逆运算，会用乘法口诀求商，也会用乘法验算除法。",
+    "prerequisites": [
+      "own_g2_051",
+      "own_g2_030"
+    ]
+  },
+  {
+    "id": "own_g2_055",
+    "name": "同级运算",
+    "grade": 2,
+    "volume": "下",
+    "unit": "混合运算",
+    "description": "会算只有加减或只有乘除的同级运算，按从左往右的顺序算。",
+    "prerequisites": [
+      "own_g2_054"
+    ]
+  },
+  {
+    "id": "own_g2_056",
+    "name": "两级运算",
+    "grade": 2,
+    "volume": "下",
+    "unit": "混合运算",
+    "description": "会算乘加、乘减、除加、除减等两级运算，先算乘除，后算加减。",
+    "prerequisites": [
+      "own_g2_055",
+      "own_g2_023"
+    ]
+  },
+  {
+    "id": "own_g2_057",
+    "name": "带小括号的混合运算",
+    "grade": 2,
+    "volume": "下",
+    "unit": "混合运算",
+    "description": "认识小括号，知道有小括号的算式要先算括号里面的。",
+    "prerequisites": [
+      "own_g2_056"
+    ]
+  },
+  {
+    "id": "own_g2_058",
+    "name": "混合运算的应用",
+    "grade": 2,
+    "volume": "下",
+    "unit": "混合运算",
+    "description": "会用两步计算解决简单的实际问题，列综合算式时注意运算顺序。",
+    "prerequisites": [
+      "own_g2_057"
+    ]
+  },
+  {
+    "id": "own_g2_059",
+    "name": "余数的含义",
+    "grade": 2,
+    "volume": "下",
+    "unit": "有余数的除法",
+    "description": "理解余数的含义，知道平均分后剩下的不够再分一份的数就是余数。",
+    "prerequisites": [
+      "own_g2_054"
+    ]
+  },
+  {
+    "id": "own_g2_060",
+    "name": "有余数的除法算式",
+    "grade": 2,
+    "volume": "下",
+    "unit": "有余数的除法",
+    "description": "会读、会写有余数的除法算式，知道商和余数各表示什么意思。",
+    "prerequisites": [
+      "own_g2_059"
+    ]
+  },
+  {
+    "id": "own_g2_061",
+    "name": "余数与除数的关系",
+    "grade": 2,
+    "volume": "下",
+    "unit": "有余数的除法",
+    "description": "知道余数一定要比除数小，试商时要注意余数小于除数。",
+    "prerequisites": [
+      "own_g2_060"
+    ]
+  },
+  {
+    "id": "own_g2_062",
+    "name": "试商",
+    "grade": 2,
+    "volume": "下",
+    "unit": "有余数的除法",
+    "description": "会用乘法口诀试商，算出有余数除法的商和余数。",
+    "prerequisites": [
+      "own_g2_061"
+    ]
+  },
+  {
+    "id": "own_g2_063",
+    "name": "解决问题（进一法、去尾法）",
+    "grade": 2,
+    "volume": "下",
+    "unit": "有余数的除法",
+    "description": "会根据实际情况决定商要加 1（进一法）还是舍去余数（去尾法）。",
+    "prerequisites": [
+      "own_g2_062"
+    ]
+  },
+  {
+    "id": "own_g2_064",
+    "name": "1000 以内数的认识",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会数 1000 以内的数，知道 10 个一百是 1000。",
+    "prerequisites": [
+      "own_g2_063"
+    ]
+  },
+  {
+    "id": "own_g2_065",
+    "name": "1000 以内数的读写",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会读、会写 1000 以内的数，知道数位顺序表里的千位、百位、十位、个位。",
+    "prerequisites": [
+      "own_g2_064"
+    ]
+  },
+  {
+    "id": "own_g2_066",
+    "name": "万以内数的认识",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会数万以内的数，知道一万里面有 10 个一千。",
+    "prerequisites": [
+      "own_g2_065"
+    ]
+  },
+  {
+    "id": "own_g2_067",
+    "name": "万以内数的读写",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会读、会写万以内的数，读数时中间的 0 要读出来，末尾的 0 不读。",
+    "prerequisites": [
+      "own_g2_066"
+    ]
+  },
+  {
+    "id": "own_g2_068",
+    "name": "万以内数的大小比较",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会比较万以内数的大小，先比位数，位数相同比最高位。",
+    "prerequisites": [
+      "own_g2_067"
+    ]
+  },
+  {
+    "id": "own_g2_069",
+    "name": "近似数",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "理解近似数的含义，会把一个数看成与它接近的整百、整千数。",
+    "prerequisites": [
+      "own_g2_068"
+    ]
+  },
+  {
+    "id": "own_g2_070",
+    "name": "整百、整千数加减法",
+    "grade": 2,
+    "volume": "下",
+    "unit": "万以内数的认识",
+    "description": "会算整百、整千数的加减法，几百加几百、几千加几千。",
+    "prerequisites": [
+      "own_g2_068"
+    ]
+  },
+  {
+    "id": "own_g2_071",
+    "name": "认识克",
+    "grade": 2,
+    "volume": "下",
+    "unit": "克和千克",
+    "description": "认识质量单位克，知道 1 枚 2 分硬币大约重 1 克。",
+    "prerequisites": [
+      "own_g2_070"
+    ]
+  },
+  {
+    "id": "own_g2_072",
+    "name": "认识千克",
+    "grade": 2,
+    "volume": "下",
+    "unit": "克和千克",
+    "description": "认识质量单位千克，知道 2 袋 500 克的盐大约重 1 千克。",
+    "prerequisites": [
+      "own_g2_071"
+    ]
+  },
+  {
+    "id": "own_g2_073",
+    "name": "克和千克的换算与应用",
+    "grade": 2,
+    "volume": "下",
+    "unit": "克和千克",
+    "description": "知道 1 千克等于 1000 克，会在克和千克之间换算，会解决质量的实际问题。",
+    "prerequisites": [
+      "own_g2_072"
+    ]
+  },
+  {
+    "id": "own_g2_074",
+    "name": "简单推理（一）",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数学广角——推理",
+    "description": "会根据已知条件推理，排除不可能的情况，找到答案。",
+    "prerequisites": [
+      "own_g2_073"
+    ]
+  },
+  {
+    "id": "own_g2_075",
+    "name": "简单推理（二）",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数学广角——推理",
+    "description": "会用列表、连线的方法推理三个人或三种物品的对应关系。",
+    "prerequisites": [
+      "own_g2_074"
+    ]
+  },
+  {
+    "id": "own_g2_076",
+    "name": "推理的应用",
+    "grade": 2,
+    "volume": "下",
+    "unit": "数学广角——推理",
+    "description": "会用推理解决简单的实际问题，并把推理过程说清楚。",
+    "prerequisites": [
+      "own_g2_074",
+      "own_g2_075"
+    ]
+  }
+]

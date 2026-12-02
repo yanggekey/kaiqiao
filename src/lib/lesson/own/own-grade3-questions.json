@@ -1,0 +1,5192 @@
+[
+  {
+    "id": "own_g3_q001",
+    "point_id": "own_g3_001",
+    "kind": "choice",
+    "stem": "钟面上有（ ）个大格。",
+    "options": [
+      10,
+      12,
+      11,
+      13
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10,
+        12,
+        11,
+        13
+      ],
+      "correct": 1,
+      "rule": "钟面上有 12 个大格。"
+    }
+  },
+  {
+    "id": "own_g3_q002",
+    "point_id": "own_g3_001",
+    "kind": "choice",
+    "stem": "钟面上有（ ）个小格。",
+    "options": [
+      50,
+      55,
+      65,
+      60
+    ],
+    "answer": 60,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        50,
+        55,
+        65,
+        60
+      ],
+      "correct": 3,
+      "rule": "钟面上有 60 个小格。"
+    }
+  },
+  {
+    "id": "own_g3_q003",
+    "point_id": "own_g3_001",
+    "kind": "choice",
+    "stem": "分针走 1 小格是（ ）分。",
+    "options": [
+      5,
+      60,
+      1,
+      12
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        5,
+        60,
+        1,
+        12
+      ],
+      "correct": 2,
+      "rule": "分针走 1 小格是 1 分。"
+    }
+  },
+  {
+    "id": "own_g3_q004",
+    "point_id": "own_g3_001",
+    "kind": "choice",
+    "stem": "秒针走 1 圈是（ ）秒。",
+    "options": [
+      60,
+      12,
+      30,
+      100
+    ],
+    "answer": 60,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        60,
+        12,
+        30,
+        100
+      ],
+      "correct": 0,
+      "rule": "秒针走 1 圈是 60 秒，也就是 1 分。"
+    }
+  },
+  {
+    "id": "own_g3_q005",
+    "point_id": "own_g3_002",
+    "kind": "clock",
+    "stem": "钟面上时针指着 8，分针指着 12，是（ ）时。",
+    "answer": "8时",
+    "verify": {
+      "kind": "clock",
+      "hour": 8,
+      "minute": 0
+    }
+  },
+  {
+    "id": "own_g3_q006",
+    "point_id": "own_g3_002",
+    "kind": "clock",
+    "stem": "钟面上时针走过 10，分针指着 6，是（ ）时。",
+    "answer": "10时半",
+    "verify": {
+      "kind": "clock",
+      "hour": 10,
+      "minute": 30
+    }
+  },
+  {
+    "id": "own_g3_q007",
+    "point_id": "own_g3_002",
+    "kind": "clock",
+    "stem": "钟面上时针走过 12，分针指着 1，是（ ）时（ ）分。",
+    "answer": "12时5分",
+    "verify": {
+      "kind": "clock",
+      "hour": 12,
+      "minute": 5
+    }
+  },
+  {
+    "id": "own_g3_q008",
+    "point_id": "own_g3_002",
+    "kind": "choice_clock",
+    "stem": "钟面上时针走过 2，分针指着 10，是（ ）时（ ）分。",
+    "options": [
+      "2时50分",
+      "2时",
+      "2时45分",
+      "2时55分"
+    ],
+    "answer": "2时50分",
+    "verify": {
+      "kind": "choice_clock",
+      "hour": 2,
+      "minute": 50,
+      "options": [
+        "2时50分",
+        "2时",
+        "2时45分",
+        "2时55分"
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g3_q009",
+    "point_id": "own_g3_003",
+    "kind": "clock_hms",
+    "stem": "钟面上时针走过 11，分针指着 1，秒针指着 2，现在是（ ）。",
+    "answer": "11时5分10秒",
+    "verify": {
+      "kind": "clock_hms",
+      "hour": 11,
+      "minute": 5,
+      "second": 10
+    }
+  },
+  {
+    "id": "own_g3_q010",
+    "point_id": "own_g3_003",
+    "kind": "clock_hms",
+    "stem": "钟面上时针走过 5，分针指着 11，秒针指着 9，现在是（ ）。",
+    "answer": "5时55分45秒",
+    "verify": {
+      "kind": "clock_hms",
+      "hour": 5,
+      "minute": 55,
+      "second": 45
+    }
+  },
+  {
+    "id": "own_g3_q011",
+    "point_id": "own_g3_003",
+    "kind": "choice",
+    "stem": "秒针走 1 小格是（ ）秒。",
+    "options": [
+      1,
+      12,
+      60,
+      5
+    ],
+    "answer": 1,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1,
+        12,
+        60,
+        5
+      ],
+      "correct": 0,
+      "rule": "秒针走 1 小格是 1 秒。"
+    }
+  },
+  {
+    "id": "own_g3_q012",
+    "point_id": "own_g3_003",
+    "kind": "choice",
+    "stem": "分针走 1 小格是（ ）秒。",
+    "options": [
+      1,
+      60,
+      5,
+      12
+    ],
+    "answer": 60,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1,
+        60,
+        5,
+        12
+      ],
+      "correct": 1,
+      "rule": "分针走 1 小格是 1 分，1 分等于 60 秒。"
+    }
+  },
+  {
+    "id": "own_g3_q013",
+    "point_id": "own_g3_004",
+    "kind": "time_convert",
+    "stem": "7 分 = （ ）秒。",
+    "answer": 420,
+    "verify": {
+      "kind": "time_convert",
+      "value": 7,
+      "from": "分",
+      "to": "秒"
+    }
+  },
+  {
+    "id": "own_g3_q014",
+    "point_id": "own_g3_004",
+    "kind": "time_convert",
+    "stem": "240 秒 = （ ）分。",
+    "answer": 4,
+    "verify": {
+      "kind": "time_convert",
+      "value": 240,
+      "from": "秒",
+      "to": "分"
+    }
+  },
+  {
+    "id": "own_g3_q015",
+    "point_id": "own_g3_004",
+    "kind": "time_convert",
+    "stem": "7 时 = （ ）分。",
+    "answer": 420,
+    "verify": {
+      "kind": "time_convert",
+      "value": 7,
+      "from": "时",
+      "to": "分"
+    }
+  },
+  {
+    "id": "own_g3_q016",
+    "point_id": "own_g3_004",
+    "kind": "time_convert",
+    "stem": "180 分 = （ ）时。",
+    "answer": 3,
+    "verify": {
+      "kind": "time_convert",
+      "value": 180,
+      "from": "分",
+      "to": "时"
+    }
+  },
+  {
+    "id": "own_g3_q017",
+    "point_id": "own_g3_005",
+    "kind": "elapsed",
+    "stem": "从 8 时 14 分到 8 时 57 分，经过了（ ）分。",
+    "answer": 43,
+    "verify": {
+      "kind": "elapsed",
+      "start": 494,
+      "end": 537
+    }
+  },
+  {
+    "id": "own_g3_q018",
+    "point_id": "own_g3_005",
+    "kind": "elapsed",
+    "stem": "从 10 时 36 分到 11 时，经过了（ ）分。",
+    "answer": 24,
+    "verify": {
+      "kind": "elapsed",
+      "start": 636,
+      "end": 660
+    }
+  },
+  {
+    "id": "own_g3_q019",
+    "point_id": "own_g3_005",
+    "kind": "elapsed",
+    "stem": "从 13 时 40 分到 14 时 18 分，经过了（ ）分。",
+    "answer": 38,
+    "verify": {
+      "kind": "elapsed",
+      "start": 820,
+      "end": 858
+    }
+  },
+  {
+    "id": "own_g3_q020",
+    "point_id": "own_g3_005",
+    "kind": "elapsed",
+    "stem": "从 3 月 5 日到 3 月 15 日，经过了（ ）天。",
+    "answer": 10,
+    "verify": {
+      "kind": "elapsed",
+      "start": 5,
+      "end": 15
+    }
+  },
+  {
+    "id": "own_g3_q021",
+    "point_id": "own_g3_006",
+    "kind": "arith",
+    "stem": "32 + 45 = （ ）",
+    "answer": 77,
+    "verify": {
+      "kind": "arith",
+      "expr": "32+45"
+    }
+  },
+  {
+    "id": "own_g3_q022",
+    "point_id": "own_g3_006",
+    "kind": "arith",
+    "stem": "78 + 20 = （ ）",
+    "answer": 98,
+    "verify": {
+      "kind": "arith",
+      "expr": "78+20"
+    }
+  },
+  {
+    "id": "own_g3_q023",
+    "point_id": "own_g3_006",
+    "kind": "arith",
+    "stem": "一班做了 31 个灯笼，二班做了 13 个，两个班一共做了几个灯笼？",
+    "answer": 44,
+    "verify": {
+      "kind": "arith",
+      "expr": "31+13"
+    }
+  },
+  {
+    "id": "own_g3_q024",
+    "point_id": "own_g3_006",
+    "kind": "arith_missing",
+    "stem": "78 + （ ） = 97",
+    "answer": 19,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 78,
+      "b": null,
+      "total": 97,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q025",
+    "point_id": "own_g3_007",
+    "kind": "arith",
+    "stem": "71 - 11 = （ ）",
+    "answer": 60,
+    "verify": {
+      "kind": "arith",
+      "expr": "71-11"
+    }
+  },
+  {
+    "id": "own_g3_q026",
+    "point_id": "own_g3_007",
+    "kind": "arith",
+    "stem": "57 - 30 = （ ）",
+    "answer": 27,
+    "verify": {
+      "kind": "arith",
+      "expr": "57-30"
+    }
+  },
+  {
+    "id": "own_g3_q027",
+    "point_id": "own_g3_007",
+    "kind": "arith",
+    "stem": "一本书有 65 页，已经看了 37 页，还剩几页？",
+    "answer": 28,
+    "verify": {
+      "kind": "arith",
+      "expr": "65-37"
+    }
+  },
+  {
+    "id": "own_g3_q028",
+    "point_id": "own_g3_007",
+    "kind": "arith_missing",
+    "stem": "72 - （ ） = 32",
+    "answer": 40,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 72,
+      "b": null,
+      "total": 32,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q029",
+    "point_id": "own_g3_008",
+    "kind": "arith",
+    "stem": "250 + 530 = （ ）",
+    "answer": 780,
+    "verify": {
+      "kind": "arith",
+      "expr": "250+530"
+    }
+  },
+  {
+    "id": "own_g3_q030",
+    "point_id": "own_g3_008",
+    "kind": "arith",
+    "stem": "680 - 120 = （ ）",
+    "answer": 560,
+    "verify": {
+      "kind": "arith",
+      "expr": "680-120"
+    }
+  },
+  {
+    "id": "own_g3_q031",
+    "point_id": "own_g3_008",
+    "kind": "arith",
+    "stem": "一班做了 250 个灯笼，二班做了 420 个，两个班一共做了几个灯笼？",
+    "answer": 670,
+    "verify": {
+      "kind": "arith",
+      "expr": "250+420"
+    }
+  },
+  {
+    "id": "own_g3_q032",
+    "point_id": "own_g3_008",
+    "kind": "arith",
+    "stem": "停车场原来有 460 辆车，开走 450 辆，还剩几辆车？",
+    "answer": 10,
+    "verify": {
+      "kind": "arith",
+      "expr": "460-450"
+    }
+  },
+  {
+    "id": "own_g3_q033",
+    "point_id": "own_g3_009",
+    "kind": "choice",
+    "stem": "498 + 302 的结果大约是（ ）。",
+    "options": [
+      600,
+      800,
+      700,
+      900
+    ],
+    "answer": 800,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        600,
+        800,
+        700,
+        900
+      ],
+      "correct": 1,
+      "rule": "把 498 看成 500，302 看成 300，500+300=800。"
+    }
+  },
+  {
+    "id": "own_g3_q034",
+    "point_id": "own_g3_009",
+    "kind": "choice",
+    "stem": "701 - 298 的结果大约是（ ）。",
+    "options": [
+      600,
+      500,
+      300,
+      400
+    ],
+    "answer": 400,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        600,
+        500,
+        300,
+        400
+      ],
+      "correct": 3,
+      "rule": "把 701 看成 700，298 看成 300，700-300=400。"
+    }
+  },
+  {
+    "id": "own_g3_q035",
+    "point_id": "own_g3_009",
+    "kind": "choice",
+    "stem": "398 + 202 的结果大约是（ ）。",
+    "options": [
+      600,
+      500,
+      400,
+      700
+    ],
+    "answer": 600,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        600,
+        500,
+        400,
+        700
+      ],
+      "correct": 0,
+      "rule": "把 398 看成 400，202 看成 200，400+200=600。"
+    }
+  },
+  {
+    "id": "own_g3_q036",
+    "point_id": "own_g3_009",
+    "kind": "choice",
+    "stem": "812 - 405 的结果大约是（ ）。",
+    "options": [
+      500,
+      300,
+      800,
+      400
+    ],
+    "answer": 400,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        500,
+        300,
+        800,
+        400
+      ],
+      "correct": 3,
+      "rule": "把 812 看成 800，405 看成 400，800-400=400。"
+    }
+  },
+  {
+    "id": "own_g3_q037",
+    "point_id": "own_g3_010",
+    "kind": "arith",
+    "stem": "一班做了 505 个灯笼，二班做了 118 个，两个班一共做了几个灯笼？",
+    "answer": 623,
+    "verify": {
+      "kind": "arith",
+      "expr": "505+118"
+    }
+  },
+  {
+    "id": "own_g3_q038",
+    "point_id": "own_g3_010",
+    "kind": "arith",
+    "stem": "一本书有 664 页，已经看了 132 页，还剩几页？",
+    "answer": 532,
+    "verify": {
+      "kind": "arith",
+      "expr": "664-132"
+    }
+  },
+  {
+    "id": "own_g3_q039",
+    "point_id": "own_g3_010",
+    "kind": "arith",
+    "stem": "果园里上午摘了 349 箱苹果，下午摘了 316 箱，今天一共摘了几箱苹果？",
+    "answer": 665,
+    "verify": {
+      "kind": "arith",
+      "expr": "349+316"
+    }
+  },
+  {
+    "id": "own_g3_q040",
+    "point_id": "own_g3_010",
+    "kind": "arith",
+    "stem": "407 + 102 = （ ）",
+    "answer": 509,
+    "verify": {
+      "kind": "arith",
+      "expr": "407+102"
+    }
+  },
+  {
+    "id": "own_g3_q041",
+    "point_id": "own_g3_011",
+    "kind": "choice",
+    "stem": "1 厘米等于（ ）毫米。",
+    "options": [
+      1000,
+      1,
+      100,
+      10
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1000,
+        1,
+        100,
+        10
+      ],
+      "correct": 3,
+      "rule": "1 厘米等于 10 毫米。"
+    }
+  },
+  {
+    "id": "own_g3_q042",
+    "point_id": "own_g3_011",
+    "kind": "choice",
+    "stem": "尺子上 1 厘米中间有（ ）个小格。",
+    "options": [
+      100,
+      10,
+      12,
+      5
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        100,
+        10,
+        12,
+        5
+      ],
+      "correct": 1,
+      "rule": "1 厘米中间有 10 个小格，每小格是 1 毫米。"
+    }
+  },
+  {
+    "id": "own_g3_q043",
+    "point_id": "own_g3_011",
+    "kind": "choice",
+    "stem": "量比较短的物体一般用（ ）作单位。",
+    "options": [
+      "毫米",
+      "米",
+      "吨",
+      "千米"
+    ],
+    "answer": "毫米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "毫米",
+        "米",
+        "吨",
+        "千米"
+      ],
+      "correct": 0,
+      "rule": "量比较短的物体用毫米作单位。"
+    }
+  },
+  {
+    "id": "own_g3_q044",
+    "point_id": "own_g3_011",
+    "kind": "unit_convert",
+    "stem": "2 厘米 = （ ）毫米。",
+    "answer": 20,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 2,
+      "from": "厘米",
+      "to": "毫米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q045",
+    "point_id": "own_g3_012",
+    "kind": "choice",
+    "stem": "1 分米等于（ ）厘米。",
+    "options": [
+      100,
+      1,
+      1000,
+      10
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        100,
+        1,
+        1000,
+        10
+      ],
+      "correct": 3,
+      "rule": "1 分米等于 10 厘米。"
+    }
+  },
+  {
+    "id": "own_g3_q046",
+    "point_id": "own_g3_012",
+    "kind": "choice",
+    "stem": "1 米等于（ ）分米。",
+    "options": [
+      10,
+      1000,
+      100,
+      1
+    ],
+    "answer": 10,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10,
+        1000,
+        100,
+        1
+      ],
+      "correct": 0,
+      "rule": "1 米等于 10 分米。"
+    }
+  },
+  {
+    "id": "own_g3_q047",
+    "point_id": "own_g3_012",
+    "kind": "unit_convert",
+    "stem": "5 米 = （ ）分米。",
+    "answer": 50,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 5,
+      "from": "米",
+      "to": "分米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q048",
+    "point_id": "own_g3_012",
+    "kind": "unit_convert",
+    "stem": "8 分米 = （ ）厘米。",
+    "answer": 80,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 8,
+      "from": "分米",
+      "to": "厘米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q049",
+    "point_id": "own_g3_013",
+    "kind": "choice",
+    "stem": "1 千米等于（ ）米。",
+    "options": [
+      10,
+      100,
+      10000,
+      1000
+    ],
+    "answer": 1000,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10,
+        100,
+        10000,
+        1000
+      ],
+      "correct": 3,
+      "rule": "1 千米等于 1000 米。"
+    }
+  },
+  {
+    "id": "own_g3_q050",
+    "point_id": "own_g3_013",
+    "kind": "choice",
+    "stem": "计量比较长的路程一般用（ ）作单位。",
+    "options": [
+      "米",
+      "厘米",
+      "千米",
+      "毫米"
+    ],
+    "answer": "千米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "米",
+        "厘米",
+        "千米",
+        "毫米"
+      ],
+      "correct": 2,
+      "rule": "计量比较长的路程用千米作单位。"
+    }
+  },
+  {
+    "id": "own_g3_q051",
+    "point_id": "own_g3_013",
+    "kind": "unit_convert",
+    "stem": "8 千米 = （ ）米。",
+    "answer": 8000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 8,
+      "from": "千米",
+      "to": "米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q052",
+    "point_id": "own_g3_013",
+    "kind": "unit_convert",
+    "stem": "3000 米 = （ ）千米。",
+    "answer": 3,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 3000,
+      "from": "米",
+      "to": "千米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q053",
+    "point_id": "own_g3_014",
+    "kind": "unit_convert",
+    "stem": "4 米 = （ ）厘米。",
+    "answer": 400,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4,
+      "from": "米",
+      "to": "厘米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q054",
+    "point_id": "own_g3_014",
+    "kind": "unit_convert",
+    "stem": "70 厘米 = （ ）分米。",
+    "answer": 7,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 70,
+      "from": "厘米",
+      "to": "分米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q055",
+    "point_id": "own_g3_014",
+    "kind": "unit_convert",
+    "stem": "2 分米 = （ ）毫米。",
+    "answer": 200,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 2,
+      "from": "分米",
+      "to": "毫米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q056",
+    "point_id": "own_g3_014",
+    "kind": "unit_convert",
+    "stem": "500 厘米 = （ ）米。",
+    "answer": 5,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 500,
+      "from": "厘米",
+      "to": "米",
+      "rates": {
+        "千米": 1000000,
+        "米": 1000,
+        "分米": 100,
+        "厘米": 10,
+        "毫米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q057",
+    "point_id": "own_g3_015",
+    "kind": "choice",
+    "stem": "1 吨等于（ ）千克。",
+    "options": [
+      100,
+      1000,
+      10,
+      10000
+    ],
+    "answer": 1000,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        100,
+        1000,
+        10,
+        10000
+      ],
+      "correct": 1,
+      "rule": "1 吨等于 1000 千克。"
+    }
+  },
+  {
+    "id": "own_g3_q058",
+    "point_id": "own_g3_015",
+    "kind": "choice",
+    "stem": "计量比较重的物体一般用（ ）作单位。",
+    "options": [
+      "千克",
+      "吨",
+      "米",
+      "克"
+    ],
+    "answer": "吨",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "千克",
+        "吨",
+        "米",
+        "克"
+      ],
+      "correct": 1,
+      "rule": "计量比较重的物体用吨作单位。"
+    }
+  },
+  {
+    "id": "own_g3_q059",
+    "point_id": "own_g3_015",
+    "kind": "choice",
+    "stem": "一头大象约重（ ）。",
+    "options": [
+      "4 吨",
+      "4 克",
+      "4 千克",
+      "4 米"
+    ],
+    "answer": "4 吨",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "4 吨",
+        "4 克",
+        "4 千克",
+        "4 米"
+      ],
+      "correct": 0,
+      "rule": "一头大象约重 4 吨。"
+    }
+  },
+  {
+    "id": "own_g3_q060",
+    "point_id": "own_g3_015",
+    "kind": "unit_convert",
+    "stem": "4 吨 = （ ）千克。",
+    "answer": 4000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4,
+      "from": "吨",
+      "to": "千克",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q061",
+    "point_id": "own_g3_016",
+    "kind": "unit_convert",
+    "stem": "4 千克 = （ ）克。",
+    "answer": 4000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4,
+      "from": "千克",
+      "to": "克",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q062",
+    "point_id": "own_g3_016",
+    "kind": "unit_convert",
+    "stem": "5000 克 = （ ）千克。",
+    "answer": 5,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 5000,
+      "from": "克",
+      "to": "千克",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q063",
+    "point_id": "own_g3_016",
+    "kind": "unit_convert",
+    "stem": "7 吨 = （ ）千克。",
+    "answer": 7000,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 7,
+      "from": "吨",
+      "to": "千克",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q064",
+    "point_id": "own_g3_016",
+    "kind": "unit_convert",
+    "stem": "4000 千克 = （ ）吨。",
+    "answer": 4,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 4000,
+      "from": "千克",
+      "to": "吨",
+      "rates": {
+        "吨": 1000000,
+        "千克": 1000,
+        "克": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q065",
+    "point_id": "own_g3_017",
+    "kind": "arith",
+    "stem": "312 + 510 = （ ）",
+    "answer": 822,
+    "verify": {
+      "kind": "arith",
+      "expr": "312+510"
+    }
+  },
+  {
+    "id": "own_g3_q066",
+    "point_id": "own_g3_017",
+    "kind": "arith",
+    "stem": "503 + 151 = （ ）",
+    "answer": 654,
+    "verify": {
+      "kind": "arith",
+      "expr": "503+151"
+    }
+  },
+  {
+    "id": "own_g3_q067",
+    "point_id": "own_g3_017",
+    "kind": "arith",
+    "stem": "书架上原来有 551 本书，又放上 258 本，现在一共有几本书？",
+    "answer": 809,
+    "verify": {
+      "kind": "arith",
+      "expr": "551+258"
+    }
+  },
+  {
+    "id": "own_g3_q068",
+    "point_id": "own_g3_017",
+    "kind": "arith_missing",
+    "stem": "225 + （ ） = 501",
+    "answer": 276,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "+",
+      "a": 225,
+      "b": null,
+      "total": 501,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q069",
+    "point_id": "own_g3_018",
+    "kind": "arith",
+    "stem": "467 + 146 = （ ）",
+    "answer": 613,
+    "verify": {
+      "kind": "arith",
+      "expr": "467+146"
+    }
+  },
+  {
+    "id": "own_g3_q070",
+    "point_id": "own_g3_018",
+    "kind": "arith",
+    "stem": "227 + 663 = （ ）",
+    "answer": 890,
+    "verify": {
+      "kind": "arith",
+      "expr": "227+663"
+    }
+  },
+  {
+    "id": "own_g3_q071",
+    "point_id": "own_g3_018",
+    "kind": "arith",
+    "stem": "一班做了 234 个灯笼，二班做了 540 个，两个班一共做了几个灯笼？",
+    "answer": 774,
+    "verify": {
+      "kind": "arith",
+      "expr": "234+540"
+    }
+  },
+  {
+    "id": "own_g3_q072",
+    "point_id": "own_g3_018",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：685 ○ 610",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 685,
+      "b": 610
+    }
+  },
+  {
+    "id": "own_g3_q073",
+    "point_id": "own_g3_019",
+    "kind": "arith",
+    "stem": "995 - 284 = （ ）",
+    "answer": 711,
+    "verify": {
+      "kind": "arith",
+      "expr": "995-284"
+    }
+  },
+  {
+    "id": "own_g3_q074",
+    "point_id": "own_g3_019",
+    "kind": "arith",
+    "stem": "252 - 127 = （ ）",
+    "answer": 125,
+    "verify": {
+      "kind": "arith",
+      "expr": "252-127"
+    }
+  },
+  {
+    "id": "own_g3_q075",
+    "point_id": "own_g3_019",
+    "kind": "arith",
+    "stem": "一本书有 851 页，已经看了 435 页，还剩几页？",
+    "answer": 416,
+    "verify": {
+      "kind": "arith",
+      "expr": "851-435"
+    }
+  },
+  {
+    "id": "own_g3_q076",
+    "point_id": "own_g3_019",
+    "kind": "arith_missing",
+    "stem": "698 - （ ） = 509",
+    "answer": 189,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "-",
+      "a": 698,
+      "b": null,
+      "total": 509,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q077",
+    "point_id": "own_g3_020",
+    "kind": "arith",
+    "stem": "747 - 477 = （ ）",
+    "answer": 270,
+    "verify": {
+      "kind": "arith",
+      "expr": "747-477"
+    }
+  },
+  {
+    "id": "own_g3_q078",
+    "point_id": "own_g3_020",
+    "kind": "arith",
+    "stem": "728 - 435 = （ ）",
+    "answer": 293,
+    "verify": {
+      "kind": "arith",
+      "expr": "728-435"
+    }
+  },
+  {
+    "id": "own_g3_q079",
+    "point_id": "own_g3_020",
+    "kind": "arith",
+    "stem": "小红有 776 张彩纸，用了 195 张，还剩几张彩纸？",
+    "answer": 581,
+    "verify": {
+      "kind": "arith",
+      "expr": "776-195"
+    }
+  },
+  {
+    "id": "own_g3_q080",
+    "point_id": "own_g3_020",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：869 ○ 123",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 869,
+      "b": 123
+    }
+  },
+  {
+    "id": "own_g3_q081",
+    "point_id": "own_g3_021",
+    "kind": "choice",
+    "stem": "验算 345 + 278 = 623 是否正确，可以用（ ）来验算。",
+    "options": [
+      "345 + 278",
+      "345 - 278",
+      "623 + 278",
+      "623 - 278"
+    ],
+    "answer": "623 - 278",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "345 + 278",
+        "345 - 278",
+        "623 + 278",
+        "623 - 278"
+      ],
+      "correct": 3,
+      "rule": "加法的验算可以用和减一个加数，看是不是等于另一个加数。"
+    }
+  },
+  {
+    "id": "own_g3_q082",
+    "point_id": "own_g3_021",
+    "kind": "choice",
+    "stem": "验算 623 - 278 = 345 是否正确，可以用（ ）来验算。",
+    "options": [
+      "345 - 278",
+      "623 - 345",
+      "345 + 278",
+      "623 + 278"
+    ],
+    "answer": "345 + 278",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "345 - 278",
+        "623 - 345",
+        "345 + 278",
+        "623 + 278"
+      ],
+      "correct": 2,
+      "rule": "减法的验算可以用差加减数，看是不是等于被减数。"
+    }
+  },
+  {
+    "id": "own_g3_q083",
+    "point_id": "own_g3_021",
+    "kind": "arith",
+    "stem": "574 + 187 = （ ）",
+    "answer": 761,
+    "verify": {
+      "kind": "arith",
+      "expr": "574+187"
+    }
+  },
+  {
+    "id": "own_g3_q084",
+    "point_id": "own_g3_021",
+    "kind": "arith",
+    "stem": "475 - 217 = （ ）",
+    "answer": 258,
+    "verify": {
+      "kind": "arith",
+      "expr": "475-217"
+    }
+  },
+  {
+    "id": "own_g3_q085",
+    "point_id": "own_g3_022",
+    "kind": "choice",
+    "stem": "小明有 3 个苹果，小红的苹果数是小明的 4 倍，小红有（ ）个苹果。",
+    "options": [
+      7,
+      12,
+      15,
+      9
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        7,
+        12,
+        15,
+        9
+      ],
+      "correct": 1,
+      "rule": "3 的 4 倍是 3×4=12。"
+    }
+  },
+  {
+    "id": "own_g3_q086",
+    "point_id": "own_g3_022",
+    "kind": "choice",
+    "stem": "把 6 个苹果看成 1 份，12 个苹果是（ ）份。",
+    "options": [
+      6,
+      4,
+      3,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        6,
+        4,
+        3,
+        2
+      ],
+      "correct": 3,
+      "rule": "12 里面有 2 个 6，所以是 2 份。"
+    }
+  },
+  {
+    "id": "own_g3_q087",
+    "point_id": "own_g3_022",
+    "kind": "choice",
+    "stem": "8 是 4 的（ ）倍。",
+    "options": [
+      4,
+      3,
+      8,
+      2
+    ],
+    "answer": 2,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        3,
+        8,
+        2
+      ],
+      "correct": 3,
+      "rule": "8÷4=2，所以 8 是 4 的 2 倍。"
+    }
+  },
+  {
+    "id": "own_g3_q088",
+    "point_id": "own_g3_022",
+    "kind": "choice",
+    "stem": "15 是 3 的（ ）倍。",
+    "options": [
+      15,
+      5,
+      4,
+      3
+    ],
+    "answer": 5,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        15,
+        5,
+        4,
+        3
+      ],
+      "correct": 1,
+      "rule": "15÷3=5，所以 15 是 3 的 5 倍。"
+    }
+  },
+  {
+    "id": "own_g3_q089",
+    "point_id": "own_g3_023",
+    "kind": "div",
+    "stem": "25 ÷ 5 = （ ）",
+    "answer": 5,
+    "verify": {
+      "kind": "div",
+      "dividend": 25,
+      "divisor": 5
+    }
+  },
+  {
+    "id": "own_g3_q090",
+    "point_id": "own_g3_023",
+    "kind": "div",
+    "stem": "54 ÷ 9 = （ ）",
+    "answer": 6,
+    "verify": {
+      "kind": "div",
+      "dividend": 54,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q091",
+    "point_id": "own_g3_023",
+    "kind": "div",
+    "stem": "把 40 个苹果平均分给 5 个小朋友，每个小朋友分几个苹果？",
+    "answer": 8,
+    "verify": {
+      "kind": "div",
+      "dividend": 40,
+      "divisor": 5
+    }
+  },
+  {
+    "id": "own_g3_q092",
+    "point_id": "own_g3_023",
+    "kind": "arith_missing",
+    "stem": "16 ÷ （ ） = 4",
+    "answer": 4,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "/",
+      "a": 16,
+      "b": null,
+      "total": 4,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q093",
+    "point_id": "own_g3_024",
+    "kind": "arith",
+    "stem": "9 × 8 = （ ）",
+    "answer": 72,
+    "verify": {
+      "kind": "arith",
+      "expr": "9*8"
+    }
+  },
+  {
+    "id": "own_g3_q094",
+    "point_id": "own_g3_024",
+    "kind": "arith",
+    "stem": "4 × 8 = （ ）",
+    "answer": 32,
+    "verify": {
+      "kind": "arith",
+      "expr": "4*8"
+    }
+  },
+  {
+    "id": "own_g3_q095",
+    "point_id": "own_g3_024",
+    "kind": "arith",
+    "stem": "一辆卡车一次运 2 袋大米，运 8 次一共运几袋大米？",
+    "answer": 16,
+    "verify": {
+      "kind": "arith",
+      "expr": "2*8"
+    }
+  },
+  {
+    "id": "own_g3_q096",
+    "point_id": "own_g3_024",
+    "kind": "arith_missing",
+    "stem": "5 × （ ） = 25",
+    "answer": 5,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 5,
+      "b": null,
+      "total": 25,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q097",
+    "point_id": "own_g3_025",
+    "kind": "arith",
+    "stem": "每盒有 6 支铅笔，买了 8 盒，一共有几支铅笔？",
+    "answer": 48,
+    "verify": {
+      "kind": "arith",
+      "expr": "6*8"
+    }
+  },
+  {
+    "id": "own_g3_q098",
+    "point_id": "own_g3_025",
+    "kind": "div",
+    "stem": "一根绳子长 30 米，每 6 米剪一段，可以剪几段？",
+    "answer": 5,
+    "verify": {
+      "kind": "div",
+      "dividend": 30,
+      "divisor": 6
+    }
+  },
+  {
+    "id": "own_g3_q099",
+    "point_id": "own_g3_025",
+    "kind": "arith",
+    "stem": "每排坐 7 个小朋友，一共有 5 排，一共坐了几个小朋友？",
+    "answer": 35,
+    "verify": {
+      "kind": "arith",
+      "expr": "7*5"
+    }
+  },
+  {
+    "id": "own_g3_q100",
+    "point_id": "own_g3_025",
+    "kind": "div",
+    "stem": "有 18 支铅笔，每 3 支装一盒，可以装几盒？",
+    "answer": 6,
+    "verify": {
+      "kind": "div",
+      "dividend": 18,
+      "divisor": 3
+    }
+  },
+  {
+    "id": "own_g3_q101",
+    "point_id": "own_g3_026",
+    "kind": "arith",
+    "stem": "30 × 2 = （ ）",
+    "answer": 60,
+    "verify": {
+      "kind": "arith",
+      "expr": "30*2"
+    }
+  },
+  {
+    "id": "own_g3_q102",
+    "point_id": "own_g3_026",
+    "kind": "arith",
+    "stem": "500 × 2 = （ ）",
+    "answer": 1000,
+    "verify": {
+      "kind": "arith",
+      "expr": "500*2"
+    }
+  },
+  {
+    "id": "own_g3_q103",
+    "point_id": "own_g3_026",
+    "kind": "arith",
+    "stem": "50 × 4 = （ ）",
+    "answer": 200,
+    "verify": {
+      "kind": "arith",
+      "expr": "50*4"
+    }
+  },
+  {
+    "id": "own_g3_q104",
+    "point_id": "own_g3_026",
+    "kind": "arith",
+    "stem": "每千克苹果 10 元，买 6 千克要几元？",
+    "answer": 60,
+    "verify": {
+      "kind": "arith",
+      "expr": "10*6"
+    }
+  },
+  {
+    "id": "own_g3_q105",
+    "point_id": "own_g3_027",
+    "kind": "arith",
+    "stem": "34 × 2 = （ ）",
+    "answer": 68,
+    "verify": {
+      "kind": "arith",
+      "expr": "34*2"
+    }
+  },
+  {
+    "id": "own_g3_q106",
+    "point_id": "own_g3_027",
+    "kind": "arith",
+    "stem": "28 × 2 = （ ）",
+    "answer": 56,
+    "verify": {
+      "kind": "arith",
+      "expr": "28*2"
+    }
+  },
+  {
+    "id": "own_g3_q107",
+    "point_id": "own_g3_027",
+    "kind": "arith",
+    "stem": "每排坐 48 个小朋友，一共有 2 排，一共坐了几个小朋友？",
+    "answer": 96,
+    "verify": {
+      "kind": "arith",
+      "expr": "48*2"
+    }
+  },
+  {
+    "id": "own_g3_q108",
+    "point_id": "own_g3_027",
+    "kind": "arith_missing",
+    "stem": "23 × （ ） = 207",
+    "answer": 9,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 23,
+      "b": null,
+      "total": 207,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q109",
+    "point_id": "own_g3_028",
+    "kind": "arith",
+    "stem": "77 × 8 = （ ）",
+    "answer": 616,
+    "verify": {
+      "kind": "arith",
+      "expr": "77*8"
+    }
+  },
+  {
+    "id": "own_g3_q110",
+    "point_id": "own_g3_028",
+    "kind": "arith",
+    "stem": "83 × 9 = （ ）",
+    "answer": 747,
+    "verify": {
+      "kind": "arith",
+      "expr": "83*9"
+    }
+  },
+  {
+    "id": "own_g3_q111",
+    "point_id": "own_g3_028",
+    "kind": "arith",
+    "stem": "每排坐 61 个小朋友，一共有 5 排，一共坐了几个小朋友？",
+    "answer": 305,
+    "verify": {
+      "kind": "arith",
+      "expr": "61*5"
+    }
+  },
+  {
+    "id": "own_g3_q112",
+    "point_id": "own_g3_028",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：672 ○ 390",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 672,
+      "b": 390
+    }
+  },
+  {
+    "id": "own_g3_q113",
+    "point_id": "own_g3_029",
+    "kind": "arith",
+    "stem": "729 × 9 = （ ）",
+    "answer": 6561,
+    "verify": {
+      "kind": "arith",
+      "expr": "729*9"
+    }
+  },
+  {
+    "id": "own_g3_q114",
+    "point_id": "own_g3_029",
+    "kind": "arith",
+    "stem": "928 × 8 = （ ）",
+    "answer": 7424,
+    "verify": {
+      "kind": "arith",
+      "expr": "928*8"
+    }
+  },
+  {
+    "id": "own_g3_q115",
+    "point_id": "own_g3_029",
+    "kind": "arith",
+    "stem": "每千克苹果 377 元，买 8 千克要几元？",
+    "answer": 3016,
+    "verify": {
+      "kind": "arith",
+      "expr": "377*8"
+    }
+  },
+  {
+    "id": "own_g3_q116",
+    "point_id": "own_g3_029",
+    "kind": "arith_missing",
+    "stem": "743 × （ ） = 2229",
+    "answer": 3,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "*",
+      "a": 743,
+      "b": null,
+      "total": 2229,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q117",
+    "point_id": "own_g3_030",
+    "kind": "arith",
+    "stem": "201 × 2 = （ ）",
+    "answer": 402,
+    "verify": {
+      "kind": "arith",
+      "expr": "201*2"
+    }
+  },
+  {
+    "id": "own_g3_q118",
+    "point_id": "own_g3_030",
+    "kind": "arith",
+    "stem": "100 × 6 = （ ）",
+    "answer": 600,
+    "verify": {
+      "kind": "arith",
+      "expr": "100*6"
+    }
+  },
+  {
+    "id": "own_g3_q119",
+    "point_id": "own_g3_030",
+    "kind": "arith",
+    "stem": "101 × 6 = （ ）",
+    "answer": 606,
+    "verify": {
+      "kind": "arith",
+      "expr": "101*6"
+    }
+  },
+  {
+    "id": "own_g3_q120",
+    "point_id": "own_g3_030",
+    "kind": "arith",
+    "stem": "每千克苹果 101 元，买 5 千克要几元？",
+    "answer": 505,
+    "verify": {
+      "kind": "arith",
+      "expr": "101*5"
+    }
+  },
+  {
+    "id": "own_g3_q121",
+    "point_id": "own_g3_031",
+    "kind": "choice",
+    "stem": "298 × 6 的结果大约是（ ）。",
+    "options": [
+      1800,
+      1200,
+      2400,
+      2000
+    ],
+    "answer": 1800,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        1800,
+        1200,
+        2400,
+        2000
+      ],
+      "correct": 0,
+      "rule": "把 298 看成 300，300×6=1800。"
+    }
+  },
+  {
+    "id": "own_g3_q122",
+    "point_id": "own_g3_031",
+    "kind": "choice",
+    "stem": "52 × 7 的结果大约是（ ）。",
+    "options": [
+      400,
+      300,
+      500,
+      350
+    ],
+    "answer": 350,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        400,
+        300,
+        500,
+        350
+      ],
+      "correct": 3,
+      "rule": "把 52 看成 50，50×7=350。"
+    }
+  },
+  {
+    "id": "own_g3_q123",
+    "point_id": "own_g3_031",
+    "kind": "arith",
+    "stem": "每排坐 86 个小朋友，一共有 5 排，一共坐了几个小朋友？",
+    "answer": 430,
+    "verify": {
+      "kind": "arith",
+      "expr": "86*5"
+    }
+  },
+  {
+    "id": "own_g3_q124",
+    "point_id": "own_g3_031",
+    "kind": "arith",
+    "stem": "一个文具盒 514 元，买 4 个文具盒要几元？",
+    "answer": 2056,
+    "verify": {
+      "kind": "arith",
+      "expr": "514*4"
+    }
+  },
+  {
+    "id": "own_g3_q125",
+    "point_id": "own_g3_032",
+    "kind": "choice",
+    "stem": "由四条线段围成的封闭图形是（ ）。",
+    "options": [
+      "三角形",
+      "四边形",
+      "五边形",
+      "圆"
+    ],
+    "answer": "四边形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三角形",
+        "四边形",
+        "五边形",
+        "圆"
+      ],
+      "correct": 1,
+      "rule": "四边形是由四条线段围成的封闭图形。"
+    }
+  },
+  {
+    "id": "own_g3_q126",
+    "point_id": "own_g3_032",
+    "kind": "choice",
+    "stem": "下面（ ）是四边形。",
+    "options": [
+      "圆",
+      "五角星",
+      "三角形",
+      "长方形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "五角星",
+        "三角形",
+        "长方形"
+      ],
+      "correct": 3,
+      "rule": "长方形有四条边，是四边形。"
+    }
+  },
+  {
+    "id": "own_g3_q127",
+    "point_id": "own_g3_032",
+    "kind": "choice",
+    "stem": "四边形有（ ）个角。",
+    "options": [
+      4,
+      6,
+      5,
+      3
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        6,
+        5,
+        3
+      ],
+      "correct": 0,
+      "rule": "四边形有四条边、四个角。"
+    }
+  },
+  {
+    "id": "own_g3_q128",
+    "point_id": "own_g3_032",
+    "kind": "choice_count",
+    "stem": "数一数：四边形、三角形、四边形、圆、四边形，四边形有（ ）个。",
+    "options": [
+      4,
+      2,
+      5,
+      3
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "四边形",
+        "三角形",
+        "四边形",
+        "圆",
+        "四边形"
+      ],
+      "target": "四边形",
+      "options": [
+        4,
+        2,
+        5,
+        3
+      ],
+      "correct": 3
+    }
+  },
+  {
+    "id": "own_g3_q129",
+    "point_id": "own_g3_033",
+    "kind": "choice",
+    "stem": "长方形的对边（ ）。",
+    "options": [
+      "都一样长",
+      "没有关系",
+      "不相等",
+      "相等"
+    ],
+    "answer": "相等",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "都一样长",
+        "没有关系",
+        "不相等",
+        "相等"
+      ],
+      "correct": 3,
+      "rule": "长方形的对边相等。"
+    }
+  },
+  {
+    "id": "own_g3_q130",
+    "point_id": "own_g3_033",
+    "kind": "choice",
+    "stem": "长方形的四个角都是（ ）。",
+    "options": [
+      "钝角",
+      "直角",
+      "平角",
+      "锐角"
+    ],
+    "answer": "直角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "钝角",
+        "直角",
+        "平角",
+        "锐角"
+      ],
+      "correct": 1,
+      "rule": "长方形的四个角都是直角。"
+    }
+  },
+  {
+    "id": "own_g3_q131",
+    "point_id": "own_g3_033",
+    "kind": "choice",
+    "stem": "长方形中较长的边叫（ ）。",
+    "options": [
+      "长",
+      "宽",
+      "高",
+      "边长"
+    ],
+    "answer": "长",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长",
+        "宽",
+        "高",
+        "边长"
+      ],
+      "correct": 0,
+      "rule": "长方形中较长的边叫长，较短的边叫宽。"
+    }
+  },
+  {
+    "id": "own_g3_q132",
+    "point_id": "own_g3_033",
+    "kind": "choice_count",
+    "stem": "数一数：长方形、正方形、长方形、三角形、长方形，长方形有（ ）个。",
+    "options": [
+      4,
+      2,
+      3,
+      5
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "长方形",
+        "正方形",
+        "长方形",
+        "三角形",
+        "长方形"
+      ],
+      "target": "长方形",
+      "options": [
+        4,
+        2,
+        3,
+        5
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g3_q133",
+    "point_id": "own_g3_034",
+    "kind": "choice",
+    "stem": "正方形的四条边（ ）。",
+    "options": [
+      "不相等",
+      "都相等",
+      "对边相等",
+      "两条相等"
+    ],
+    "answer": "都相等",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不相等",
+        "都相等",
+        "对边相等",
+        "两条相等"
+      ],
+      "correct": 1,
+      "rule": "正方形的四条边都相等。"
+    }
+  },
+  {
+    "id": "own_g3_q134",
+    "point_id": "own_g3_034",
+    "kind": "choice",
+    "stem": "正方形的四个角都是（ ）。",
+    "options": [
+      "锐角",
+      "钝角",
+      "直角",
+      "平角"
+    ],
+    "answer": "直角",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "锐角",
+        "钝角",
+        "直角",
+        "平角"
+      ],
+      "correct": 2,
+      "rule": "正方形的四个角都是直角。"
+    }
+  },
+  {
+    "id": "own_g3_q135",
+    "point_id": "own_g3_034",
+    "kind": "choice",
+    "stem": "正方形是特殊的（ ）。",
+    "options": [
+      "圆",
+      "长方形",
+      "三角形",
+      "平行四边形"
+    ],
+    "answer": "长方形",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "圆",
+        "长方形",
+        "三角形",
+        "平行四边形"
+      ],
+      "correct": 1,
+      "rule": "正方形是特殊的长方形。"
+    }
+  },
+  {
+    "id": "own_g3_q136",
+    "point_id": "own_g3_034",
+    "kind": "choice_count",
+    "stem": "数一数：正方形、长方形、正方形、三角形、正方形，正方形有（ ）个。",
+    "options": [
+      2,
+      5,
+      3,
+      4
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "正方形",
+        "长方形",
+        "正方形",
+        "三角形",
+        "正方形"
+      ],
+      "target": "正方形",
+      "options": [
+        2,
+        5,
+        3,
+        4
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g3_q137",
+    "point_id": "own_g3_035",
+    "kind": "arith",
+    "stem": "一块长方形黑板的长是 10 米，宽是 13 米，周长是多少米？",
+    "answer": 46,
+    "verify": {
+      "kind": "arith",
+      "expr": "(10+13)*2"
+    }
+  },
+  {
+    "id": "own_g3_q138",
+    "point_id": "own_g3_035",
+    "kind": "arith",
+    "stem": "一块长方形黑板的长是 24 米，宽是 17 米，周长是多少米？",
+    "answer": 82,
+    "verify": {
+      "kind": "arith",
+      "expr": "(24+17)*2"
+    }
+  },
+  {
+    "id": "own_g3_q139",
+    "point_id": "own_g3_035",
+    "kind": "arith",
+    "stem": "20 + 4 = （ ）",
+    "answer": 24,
+    "verify": {
+      "kind": "arith",
+      "expr": "20+4"
+    }
+  },
+  {
+    "id": "own_g3_q140",
+    "point_id": "own_g3_035",
+    "kind": "choice",
+    "stem": "长方形的周长等于（ ）。",
+    "options": [
+      "长×宽",
+      "长＋宽",
+      "长×2＋宽",
+      "（长＋宽）×2"
+    ],
+    "answer": "（长＋宽）×2",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "长×宽",
+        "长＋宽",
+        "长×2＋宽",
+        "（长＋宽）×2"
+      ],
+      "correct": 3,
+      "rule": "长方形的周长等于（长＋宽）×2。"
+    }
+  },
+  {
+    "id": "own_g3_q141",
+    "point_id": "own_g3_036",
+    "kind": "choice",
+    "stem": "边长 6 厘米的正方形，周长是（ ）厘米。",
+    "options": [
+      36,
+      24,
+      12,
+      18
+    ],
+    "answer": 24,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        36,
+        24,
+        12,
+        18
+      ],
+      "correct": 1,
+      "rule": "正方形的周长等于边长×4，6×4=24。"
+    }
+  },
+  {
+    "id": "own_g3_q142",
+    "point_id": "own_g3_036",
+    "kind": "arith",
+    "stem": "正方形的边长是 5 厘米，它的周长是多少厘米？",
+    "answer": 20,
+    "verify": {
+      "kind": "arith",
+      "expr": "(5+5)*2"
+    }
+  },
+  {
+    "id": "own_g3_q143",
+    "point_id": "own_g3_036",
+    "kind": "arith",
+    "stem": "6 × 4 = （ ）",
+    "answer": 24,
+    "verify": {
+      "kind": "arith",
+      "expr": "6*4"
+    }
+  },
+  {
+    "id": "own_g3_q144",
+    "point_id": "own_g3_036",
+    "kind": "arith",
+    "stem": "22 × 4 = （ ）",
+    "answer": 88,
+    "verify": {
+      "kind": "arith",
+      "expr": "22*4"
+    }
+  },
+  {
+    "id": "own_g3_q145",
+    "point_id": "own_g3_037",
+    "kind": "fraction",
+    "stem": "把一个蛋糕平均分成 5 份，每份是这个蛋糕的（ ）。",
+    "answer": "1/5",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 5,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g3_q146",
+    "point_id": "own_g3_037",
+    "kind": "fraction",
+    "stem": "把一个蛋糕平均分成 2 份，每份是这个蛋糕的（ ）。",
+    "answer": "1/2",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 2,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g3_q147",
+    "point_id": "own_g3_037",
+    "kind": "fraction",
+    "stem": "1/5 读作（ ）。",
+    "answer": "五分之一",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 5,
+      "mode": "read"
+    }
+  },
+  {
+    "id": "own_g3_q148",
+    "point_id": "own_g3_037",
+    "kind": "fraction",
+    "stem": "五分之一写作（ ）。",
+    "answer": "1/5",
+    "verify": {
+      "kind": "fraction",
+      "num": 1,
+      "den": 5,
+      "mode": "write"
+    }
+  },
+  {
+    "id": "own_g3_q149",
+    "point_id": "own_g3_038",
+    "kind": "fraction",
+    "stem": "把一张纸平均分成 8 份，取其中的 5 份，是这张纸的（ ）。",
+    "answer": "5/8",
+    "verify": {
+      "kind": "fraction",
+      "num": 5,
+      "den": 8,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g3_q150",
+    "point_id": "own_g3_038",
+    "kind": "fraction",
+    "stem": "把一张纸平均分成 5 份，取其中的 4 份，是这张纸的（ ）。",
+    "answer": "4/5",
+    "verify": {
+      "kind": "fraction",
+      "num": 4,
+      "den": 5,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g3_q151",
+    "point_id": "own_g3_038",
+    "kind": "fraction",
+    "stem": "4/8 读作（ ）。",
+    "answer": "八分之四",
+    "verify": {
+      "kind": "fraction",
+      "num": 4,
+      "den": 8,
+      "mode": "read"
+    }
+  },
+  {
+    "id": "own_g3_q152",
+    "point_id": "own_g3_038",
+    "kind": "fraction",
+    "stem": "七分之三写作（ ）。",
+    "answer": "3/7",
+    "verify": {
+      "kind": "fraction",
+      "num": 3,
+      "den": 7,
+      "mode": "write"
+    }
+  },
+  {
+    "id": "own_g3_q153",
+    "point_id": "own_g3_039",
+    "kind": "frac_compare",
+    "stem": "在○里填上＞、＜或＝：1/3 ○ 1/3",
+    "answer": "=",
+    "verify": {
+      "kind": "frac_compare",
+      "n1": 1,
+      "d1": 3,
+      "n2": 1,
+      "d2": 3
+    }
+  },
+  {
+    "id": "own_g3_q154",
+    "point_id": "own_g3_039",
+    "kind": "frac_compare",
+    "stem": "在○里填上＞、＜或＝：3/6 ○ 3/6",
+    "answer": "=",
+    "verify": {
+      "kind": "frac_compare",
+      "n1": 3,
+      "d1": 6,
+      "n2": 3,
+      "d2": 6
+    }
+  },
+  {
+    "id": "own_g3_q155",
+    "point_id": "own_g3_039",
+    "kind": "choice_frac_compare",
+    "stem": "在○里填上＞、＜或＝：1/5 ○ 1/5",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "answer": "=",
+    "verify": {
+      "kind": "choice_frac_compare",
+      "n1": 1,
+      "d1": 5,
+      "n2": 1,
+      "d2": 5,
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g3_q156",
+    "point_id": "own_g3_039",
+    "kind": "choice_frac_compare",
+    "stem": "在○里填上＞、＜或＝：3/6 ○ 2/6",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "answer": ">",
+    "verify": {
+      "kind": "choice_frac_compare",
+      "n1": 3,
+      "d1": 6,
+      "n2": 2,
+      "d2": 6,
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g3_q157",
+    "point_id": "own_g3_040",
+    "kind": "frac_arith",
+    "stem": "2/8 + 2/8 = （ ）",
+    "answer": "4/8",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 2,
+      "n2": 2,
+      "den": 8,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g3_q158",
+    "point_id": "own_g3_040",
+    "kind": "frac_arith",
+    "stem": "5/6 - 2/6 = （ ）",
+    "answer": "3/6",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 5,
+      "n2": 2,
+      "den": 6,
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g3_q159",
+    "point_id": "own_g3_040",
+    "kind": "frac_arith",
+    "stem": "3/6 + 2/6 = （ ）",
+    "answer": "5/6",
+    "verify": {
+      "kind": "frac_arith",
+      "n1": 3,
+      "n2": 2,
+      "den": 6,
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g3_q160",
+    "point_id": "own_g3_040",
+    "kind": "choice",
+    "stem": "同分母分数相加，分母（ ）。",
+    "options": [
+      "不变",
+      "相加",
+      "变大",
+      "相减"
+    ],
+    "answer": "不变",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "不变",
+        "相加",
+        "变大",
+        "相减"
+      ],
+      "correct": 0,
+      "rule": "同分母分数相加减，分母不变，分子相加减。"
+    }
+  },
+  {
+    "id": "own_g3_q161",
+    "point_id": "own_g3_041",
+    "kind": "choice",
+    "stem": "一根绳子长 1 米，用去了 2/5 米，还剩（ ）。",
+    "options": [
+      "3/5 米",
+      "4/5 米",
+      "2/5 米",
+      "1/5 米"
+    ],
+    "answer": "3/5 米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "3/5 米",
+        "4/5 米",
+        "2/5 米",
+        "1/5 米"
+      ],
+      "correct": 0,
+      "rule": "1 米就是 5/5 米，5/5 - 2/5 = 3/5。"
+    }
+  },
+  {
+    "id": "own_g3_q162",
+    "point_id": "own_g3_041",
+    "kind": "choice",
+    "stem": "一瓶水喝了 1/4，还剩（ ）。",
+    "options": [
+      "2/4",
+      "1/4",
+      "4/4",
+      "3/4"
+    ],
+    "answer": "3/4",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2/4",
+        "1/4",
+        "4/4",
+        "3/4"
+      ],
+      "correct": 3,
+      "rule": "把一瓶水看成 1，1 - 1/4 = 3/4。"
+    }
+  },
+  {
+    "id": "own_g3_q163",
+    "point_id": "own_g3_041",
+    "kind": "fraction",
+    "stem": "把一张纸平均分成 7 份，取其中的 4 份，是这张纸的（ ）。",
+    "answer": "4/7",
+    "verify": {
+      "kind": "fraction",
+      "num": 4,
+      "den": 7,
+      "mode": "value"
+    }
+  },
+  {
+    "id": "own_g3_q164",
+    "point_id": "own_g3_041",
+    "kind": "frac_compare",
+    "stem": "在○里填上＞、＜或＝：1/5 ○ 1/3",
+    "answer": "<",
+    "verify": {
+      "kind": "frac_compare",
+      "n1": 1,
+      "d1": 5,
+      "n2": 1,
+      "d2": 3
+    }
+  },
+  {
+    "id": "own_g3_q165",
+    "point_id": "own_g3_042",
+    "kind": "choice",
+    "stem": "喜欢画画的有 8 人，喜欢唱歌的有 6 人，两种都喜欢的有 3 人，喜欢画画或唱歌的一共有（ ）人。",
+    "options": [
+      11,
+      14,
+      8,
+      17
+    ],
+    "answer": 11,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        11,
+        14,
+        8,
+        17
+      ],
+      "correct": 0,
+      "rule": "8 + 6 - 3 = 11，重叠的 3 人只算一次。"
+    }
+  },
+  {
+    "id": "own_g3_q166",
+    "point_id": "own_g3_042",
+    "kind": "choice",
+    "stem": "两组都喜欢的人要放在（ ）部分。",
+    "options": [
+      "右边",
+      "左边",
+      "重叠",
+      "外面"
+    ],
+    "answer": "重叠",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "右边",
+        "左边",
+        "重叠",
+        "外面"
+      ],
+      "correct": 2,
+      "rule": "既属于这一组又属于那一组的，放在两组重叠的部分。"
+    }
+  },
+  {
+    "id": "own_g3_q167",
+    "point_id": "own_g3_042",
+    "kind": "choice",
+    "stem": "喜欢跳绳的有 10 人，喜欢跑步的有 7 人，两种都喜欢的有 2 人，一共有（ ）人。",
+    "options": [
+      12,
+      19,
+      15,
+      17
+    ],
+    "answer": 15,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        12,
+        19,
+        15,
+        17
+      ],
+      "correct": 2,
+      "rule": "10 + 7 - 2 = 15。"
+    }
+  },
+  {
+    "id": "own_g3_q168",
+    "point_id": "own_g3_042",
+    "kind": "arith",
+    "stem": "5 + 5 = （ ）",
+    "answer": 10,
+    "verify": {
+      "kind": "arith",
+      "expr": "5+5"
+    }
+  },
+  {
+    "id": "own_g3_q169",
+    "point_id": "own_g3_043",
+    "kind": "choice",
+    "stem": "三（1）班参加美术组的有 9 人，参加音乐组的有 8 人，有 4 人两个组都参加了，参加两个组的一共有（ ）人。",
+    "options": [
+      17,
+      21,
+      9,
+      13
+    ],
+    "answer": 13,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        17,
+        21,
+        9,
+        13
+      ],
+      "correct": 3,
+      "rule": "9 + 8 - 4 = 13。"
+    }
+  },
+  {
+    "id": "own_g3_q170",
+    "point_id": "own_g3_043",
+    "kind": "choice",
+    "stem": "小明既会打篮球又会踢足球，他应该算在（ ）里。",
+    "options": [
+      "只踢足球的部分",
+      "外面",
+      "重叠部分",
+      "只打篮球的部分"
+    ],
+    "answer": "重叠部分",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "只踢足球的部分",
+        "外面",
+        "重叠部分",
+        "只打篮球的部分"
+      ],
+      "correct": 2,
+      "rule": "两种都会的放在重叠部分，只算一次。"
+    }
+  },
+  {
+    "id": "own_g3_q171",
+    "point_id": "own_g3_043",
+    "kind": "arith",
+    "stem": "11 + 6 = （ ）",
+    "answer": 17,
+    "verify": {
+      "kind": "arith",
+      "expr": "11+6"
+    }
+  },
+  {
+    "id": "own_g3_q172",
+    "point_id": "own_g3_043",
+    "kind": "arith",
+    "stem": "果园里上午摘了 307 箱苹果，下午摘了 370 箱，今天一共摘了几箱苹果？",
+    "answer": 677,
+    "verify": {
+      "kind": "arith",
+      "expr": "307+370"
+    }
+  },
+  {
+    "id": "own_g3_q173",
+    "point_id": "own_g3_044",
+    "kind": "direction",
+    "stem": "小红家在学校的北面，学校在小红家的（ ）面。",
+    "answer": "南",
+    "verify": {
+      "kind": "direction",
+      "rel": "opposite",
+      "facing": "北"
+    }
+  },
+  {
+    "id": "own_g3_q174",
+    "point_id": "own_g3_044",
+    "kind": "direction",
+    "stem": "面向西站着，左面是（ ）面。",
+    "answer": "南",
+    "verify": {
+      "kind": "direction",
+      "rel": "left",
+      "facing": "西"
+    }
+  },
+  {
+    "id": "own_g3_q175",
+    "point_id": "own_g3_044",
+    "kind": "direction",
+    "stem": "面向西站着，右面是（ ）面。",
+    "answer": "北",
+    "verify": {
+      "kind": "direction",
+      "rel": "right",
+      "facing": "西"
+    }
+  },
+  {
+    "id": "own_g3_q176",
+    "point_id": "own_g3_044",
+    "kind": "choice",
+    "stem": "早晨起来，面向太阳，前面是（ ）。",
+    "options": [
+      "东",
+      "北",
+      "南",
+      "西"
+    ],
+    "answer": "东",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "东",
+        "北",
+        "南",
+        "西"
+      ],
+      "correct": 0,
+      "rule": "早晨太阳从东方升起，面向太阳，前面是东。"
+    }
+  },
+  {
+    "id": "own_g3_q177",
+    "point_id": "own_g3_045",
+    "kind": "direction",
+    "stem": "小红家在学校的西南面，学校在小红家的（ ）面。",
+    "answer": "东北",
+    "verify": {
+      "kind": "direction",
+      "rel": "opposite",
+      "facing": "西南"
+    }
+  },
+  {
+    "id": "own_g3_q178",
+    "point_id": "own_g3_045",
+    "kind": "choice",
+    "stem": "东和北之间的方向是（ ）。",
+    "options": [
+      "东南",
+      "西北",
+      "西南",
+      "东北"
+    ],
+    "answer": "东北",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "东南",
+        "西北",
+        "西南",
+        "东北"
+      ],
+      "correct": 3,
+      "rule": "东和北之间是东北方向。"
+    }
+  },
+  {
+    "id": "own_g3_q179",
+    "point_id": "own_g3_045",
+    "kind": "choice",
+    "stem": "西和南之间的方向是（ ）。",
+    "options": [
+      "东南",
+      "西南",
+      "东北",
+      "西北"
+    ],
+    "answer": "西南",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "东南",
+        "西南",
+        "东北",
+        "西北"
+      ],
+      "correct": 1,
+      "rule": "西和南之间是西南方向。"
+    }
+  },
+  {
+    "id": "own_g3_q180",
+    "point_id": "own_g3_045",
+    "kind": "choice",
+    "stem": "地图上通常是上北下南、左（ ）右东。",
+    "options": [
+      "东",
+      "南",
+      "北",
+      "西"
+    ],
+    "answer": "西",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "东",
+        "南",
+        "北",
+        "西"
+      ],
+      "correct": 3,
+      "rule": "地图上通常是上北下南、左西右东。"
+    }
+  },
+  {
+    "id": "own_g3_q181",
+    "point_id": "own_g3_046",
+    "kind": "direction",
+    "stem": "小红家在学校的北面，学校在小红家的（ ）面。",
+    "answer": "南",
+    "verify": {
+      "kind": "direction",
+      "rel": "opposite",
+      "facing": "北"
+    }
+  },
+  {
+    "id": "own_g3_q182",
+    "point_id": "own_g3_046",
+    "kind": "choice",
+    "stem": "从学校向东走 200 米到书店，再向北走 100 米到医院，书店在学校的（ ）面。",
+    "options": [
+      "南",
+      "西",
+      "北",
+      "东"
+    ],
+    "answer": "东",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "南",
+        "西",
+        "北",
+        "东"
+      ],
+      "correct": 3,
+      "rule": "向东走到的书店在学校东面。"
+    }
+  },
+  {
+    "id": "own_g3_q183",
+    "point_id": "own_g3_046",
+    "kind": "choice",
+    "stem": "小明从家向南走到学校，回家时要向（ ）走。",
+    "options": [
+      "西",
+      "北",
+      "南",
+      "东"
+    ],
+    "answer": "北",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "西",
+        "北",
+        "南",
+        "东"
+      ],
+      "correct": 1,
+      "rule": "去时向南，回来要向相反的北走。"
+    }
+  },
+  {
+    "id": "own_g3_q184",
+    "point_id": "own_g3_046",
+    "kind": "direction",
+    "stem": "面向东站着，左面是（ ）面。",
+    "answer": "北",
+    "verify": {
+      "kind": "direction",
+      "rel": "left",
+      "facing": "东"
+    }
+  },
+  {
+    "id": "own_g3_q185",
+    "point_id": "own_g3_047",
+    "kind": "direction",
+    "stem": "面向南站着，右面是（ ）面。",
+    "answer": "西",
+    "verify": {
+      "kind": "direction",
+      "rel": "right",
+      "facing": "南"
+    }
+  },
+  {
+    "id": "own_g3_q186",
+    "point_id": "own_g3_047",
+    "kind": "direction",
+    "stem": "小红家在学校的西北面，学校在小红家的（ ）面。",
+    "answer": "东南",
+    "verify": {
+      "kind": "direction",
+      "rel": "opposite",
+      "facing": "西北"
+    }
+  },
+  {
+    "id": "own_g3_q187",
+    "point_id": "own_g3_047",
+    "kind": "choice",
+    "stem": "面向北站着，后面是（ ）面。",
+    "options": [
+      "北",
+      "西",
+      "东",
+      "南"
+    ],
+    "answer": "南",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "北",
+        "西",
+        "东",
+        "南"
+      ],
+      "correct": 3,
+      "rule": "北的相对方向是南。"
+    }
+  },
+  {
+    "id": "own_g3_q188",
+    "point_id": "own_g3_047",
+    "kind": "choice",
+    "stem": "小红在小明的东面，小明在小红的（ ）面。",
+    "options": [
+      "南",
+      "东",
+      "西",
+      "北"
+    ],
+    "answer": "西",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "南",
+        "东",
+        "西",
+        "北"
+      ],
+      "correct": 2,
+      "rule": "方向是相对的，东面的相对方向是西。"
+    }
+  },
+  {
+    "id": "own_g3_q189",
+    "point_id": "own_g3_048",
+    "kind": "div",
+    "stem": "24 ÷ 4 = （ ）",
+    "answer": 6,
+    "verify": {
+      "kind": "div",
+      "dividend": 24,
+      "divisor": 4
+    }
+  },
+  {
+    "id": "own_g3_q190",
+    "point_id": "own_g3_048",
+    "kind": "div",
+    "stem": "270 ÷ 9 = （ ）",
+    "answer": 30,
+    "verify": {
+      "kind": "div",
+      "dividend": 270,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q191",
+    "point_id": "own_g3_048",
+    "kind": "div",
+    "stem": "8 ÷ 4 = （ ）",
+    "answer": 2,
+    "verify": {
+      "kind": "div",
+      "dividend": 8,
+      "divisor": 4
+    }
+  },
+  {
+    "id": "own_g3_q192",
+    "point_id": "own_g3_048",
+    "kind": "div",
+    "stem": "45 元可以买几本 9 元的练习本？",
+    "answer": 5,
+    "verify": {
+      "kind": "div",
+      "dividend": 45,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q193",
+    "point_id": "own_g3_049",
+    "kind": "div",
+    "stem": "20 ÷ 2 = （ ）",
+    "answer": 10,
+    "verify": {
+      "kind": "div",
+      "dividend": 20,
+      "divisor": 2
+    }
+  },
+  {
+    "id": "own_g3_q194",
+    "point_id": "own_g3_049",
+    "kind": "div",
+    "stem": "35 ÷ 5 = （ ）",
+    "answer": 7,
+    "verify": {
+      "kind": "div",
+      "dividend": 35,
+      "divisor": 5
+    }
+  },
+  {
+    "id": "own_g3_q195",
+    "point_id": "own_g3_049",
+    "kind": "div",
+    "stem": "49 元可以买几本 7 元的练习本？",
+    "answer": 7,
+    "verify": {
+      "kind": "div",
+      "dividend": 49,
+      "divisor": 7
+    }
+  },
+  {
+    "id": "own_g3_q196",
+    "point_id": "own_g3_049",
+    "kind": "arith_missing",
+    "stem": "16 ÷ （ ） = 2",
+    "answer": 8,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "/",
+      "a": 16,
+      "b": null,
+      "total": 2,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q197",
+    "point_id": "own_g3_050",
+    "kind": "div",
+    "stem": "530 ÷ 5 = （ ）",
+    "answer": 106,
+    "verify": {
+      "kind": "div",
+      "dividend": 530,
+      "divisor": 5
+    }
+  },
+  {
+    "id": "own_g3_q198",
+    "point_id": "own_g3_050",
+    "kind": "div",
+    "stem": "765 ÷ 9 = （ ）",
+    "answer": 85,
+    "verify": {
+      "kind": "div",
+      "dividend": 765,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q199",
+    "point_id": "own_g3_050",
+    "kind": "div",
+    "stem": "一根绳子长 84 米，每 2 米剪一段，可以剪几段？",
+    "answer": 42,
+    "verify": {
+      "kind": "div",
+      "dividend": 84,
+      "divisor": 2
+    }
+  },
+  {
+    "id": "own_g3_q200",
+    "point_id": "own_g3_050",
+    "kind": "arith_missing",
+    "stem": "184 ÷ （ ） = 23",
+    "answer": 8,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "/",
+      "a": 184,
+      "b": null,
+      "total": 23,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q201",
+    "point_id": "own_g3_051",
+    "kind": "choice",
+    "stem": "406 ÷ 2 = （ ）。",
+    "options": [
+      23,
+      2030,
+      230,
+      203
+    ],
+    "answer": 203,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        23,
+        2030,
+        230,
+        203
+      ],
+      "correct": 3,
+      "rule": "4÷2=2，0÷2=0，6÷2=3，所以商是 203。"
+    }
+  },
+  {
+    "id": "own_g3_q202",
+    "point_id": "own_g3_051",
+    "kind": "choice",
+    "stem": "540 ÷ 5 = （ ）。",
+    "options": [
+      108,
+      18,
+      180,
+      1080
+    ],
+    "answer": 108,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        108,
+        18,
+        180,
+        1080
+      ],
+      "correct": 0,
+      "rule": "5÷5=1，4÷5 不够商 1 写 0，40÷5=8，所以商是 108。"
+    }
+  },
+  {
+    "id": "own_g3_q203",
+    "point_id": "own_g3_051",
+    "kind": "choice",
+    "stem": "630 ÷ 6 = （ ）。",
+    "options": [
+      15,
+      1050,
+      105,
+      150
+    ],
+    "answer": 105,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        15,
+        1050,
+        105,
+        150
+      ],
+      "correct": 2,
+      "rule": "6÷6=1，3÷6 不够商 1 写 0，30÷6=5，所以商是 105。"
+    }
+  },
+  {
+    "id": "own_g3_q204",
+    "point_id": "own_g3_051",
+    "kind": "choice",
+    "stem": "840 ÷ 4 = （ ）。",
+    "options": [
+      210,
+      201,
+      21,
+      2100
+    ],
+    "answer": 210,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        210,
+        201,
+        21,
+        2100
+      ],
+      "correct": 0,
+      "rule": "8÷4=2，4÷4=1，0÷4=0，所以商是 210。"
+    }
+  },
+  {
+    "id": "own_g3_q205",
+    "point_id": "own_g3_052",
+    "kind": "choice",
+    "stem": "验算 96 ÷ 4 = 24 是否正确，可以用（ ）来验算。",
+    "options": [
+      "24 + 4",
+      "24 × 4",
+      "96 - 24",
+      "96 ÷ 24"
+    ],
+    "answer": "24 × 4",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "24 + 4",
+        "24 × 4",
+        "96 - 24",
+        "96 ÷ 24"
+      ],
+      "correct": 1,
+      "rule": "除法的验算可以用商乘除数，看是不是等于被除数。"
+    }
+  },
+  {
+    "id": "own_g3_q206",
+    "point_id": "own_g3_052",
+    "kind": "choice",
+    "stem": "验算 128 ÷ 4 = 32 是否正确，可以用（ ）来验算。",
+    "options": [
+      "128 - 32",
+      "128 ÷ 32",
+      "32 × 4",
+      "32 + 4"
+    ],
+    "answer": "32 × 4",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "128 - 32",
+        "128 ÷ 32",
+        "32 × 4",
+        "32 + 4"
+      ],
+      "correct": 2,
+      "rule": "用商乘除数，32×4=128，所以正确。"
+    }
+  },
+  {
+    "id": "own_g3_q207",
+    "point_id": "own_g3_052",
+    "kind": "div",
+    "stem": "568 ÷ 8 = （ ）",
+    "answer": 71,
+    "verify": {
+      "kind": "div",
+      "dividend": 568,
+      "divisor": 8
+    }
+  },
+  {
+    "id": "own_g3_q208",
+    "point_id": "own_g3_052",
+    "kind": "div",
+    "stem": "27 ÷ 9 = （ ）",
+    "answer": 3,
+    "verify": {
+      "kind": "div",
+      "dividend": 27,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q209",
+    "point_id": "own_g3_053",
+    "kind": "div",
+    "stem": "一根绳子长 32 米，每 8 米剪一段，可以剪几段？",
+    "answer": 4,
+    "verify": {
+      "kind": "div",
+      "dividend": 32,
+      "divisor": 8
+    }
+  },
+  {
+    "id": "own_g3_q210",
+    "point_id": "own_g3_053",
+    "kind": "div",
+    "stem": "138 元可以买几本 2 元的练习本？",
+    "answer": 69,
+    "verify": {
+      "kind": "div",
+      "dividend": 138,
+      "divisor": 2
+    }
+  },
+  {
+    "id": "own_g3_q211",
+    "point_id": "own_g3_053",
+    "kind": "div",
+    "stem": "把 27 个苹果平均分给 9 个小朋友，每个小朋友分几个苹果？",
+    "answer": 3,
+    "verify": {
+      "kind": "div",
+      "dividend": 27,
+      "divisor": 9
+    }
+  },
+  {
+    "id": "own_g3_q212",
+    "point_id": "own_g3_053",
+    "kind": "arith_missing",
+    "stem": "28 ÷ （ ） = 4",
+    "answer": 7,
+    "verify": {
+      "kind": "arith_missing",
+      "op": "/",
+      "a": 28,
+      "b": null,
+      "total": 4,
+      "missing": "b"
+    }
+  },
+  {
+    "id": "own_g3_q213",
+    "point_id": "own_g3_054",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班喜欢三种球类的人数统计表。\n三（1）班：足球 12 人，篮球 8 人，乒乓球 10 人。\n三（2）班：足球 9 人，篮球 11 人，乒乓球 7 人。\n三（1）班喜欢足球的有（ ）人。",
+    "answer": 12,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_football": 12,
+        "g1_basketball": 8,
+        "g1_pingpong": 10,
+        "g2_football": 9,
+        "g2_basketball": 11,
+        "g2_pingpong": 7
+      },
+      "ask": "g1_football"
+    }
+  },
+  {
+    "id": "own_g3_q214",
+    "point_id": "own_g3_054",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班喜欢三种球类的人数统计表。\n三（1）班：足球 12 人，篮球 8 人，乒乓球 10 人。\n三（2）班：足球 9 人，篮球 11 人，乒乓球 7 人。\n三（2）班喜欢篮球的有（ ）人。",
+    "answer": 11,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_football": 12,
+        "g1_basketball": 8,
+        "g1_pingpong": 10,
+        "g2_football": 9,
+        "g2_basketball": 11,
+        "g2_pingpong": 7
+      },
+      "ask": "g2_basketball"
+    }
+  },
+  {
+    "id": "own_g3_q215",
+    "point_id": "own_g3_054",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班喜欢三种球类的人数统计表。\n三（1）班：足球 12 人，篮球 8 人，乒乓球 10 人。\n三（2）班：足球 9 人，篮球 11 人，乒乓球 7 人。\n三（1）班喜欢乒乓球的有（ ）人。",
+    "answer": 10,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_football": 12,
+        "g1_basketball": 8,
+        "g1_pingpong": 10,
+        "g2_football": 9,
+        "g2_basketball": 11,
+        "g2_pingpong": 7
+      },
+      "ask": "g1_pingpong"
+    }
+  },
+  {
+    "id": "own_g3_q216",
+    "point_id": "own_g3_054",
+    "kind": "choice",
+    "stem": "复式统计表可以同时表示（ ）组数据。",
+    "options": [
+      "三组以上",
+      "一组也没有",
+      "两组或两组以上",
+      "一组"
+    ],
+    "answer": "两组或两组以上",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "三组以上",
+        "一组也没有",
+        "两组或两组以上",
+        "一组"
+      ],
+      "correct": 2,
+      "rule": "复式统计表可以同时表示两组或两组以上的数据。"
+    }
+  },
+  {
+    "id": "own_g3_q217",
+    "point_id": "own_g3_055",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班喜欢三种图书的人数统计表。\n三（1）班：故事书 15 人，科技书 6 人，漫画书 11 人。\n三（2）班：故事书 13 人，科技书 8 人，漫画书 9 人。\n三（2）班喜欢漫画书的有（ ）人。",
+    "answer": 9,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_story": 15,
+        "g1_science": 6,
+        "g1_comic": 11,
+        "g2_story": 13,
+        "g2_science": 8,
+        "g2_comic": 9
+      },
+      "ask": "g2_comic"
+    }
+  },
+  {
+    "id": "own_g3_q218",
+    "point_id": "own_g3_055",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班喜欢三种图书的人数统计表。\n三（1）班：故事书 15 人，科技书 6 人，漫画书 11 人。\n三（2）班：故事书 13 人，科技书 8 人，漫画书 9 人。\n三（1）班喜欢科技书的有（ ）人。",
+    "answer": 6,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_story": 15,
+        "g1_science": 6,
+        "g1_comic": 11,
+        "g2_story": 13,
+        "g2_science": 8,
+        "g2_comic": 9
+      },
+      "ask": "g1_science"
+    }
+  },
+  {
+    "id": "own_g3_q219",
+    "point_id": "own_g3_055",
+    "kind": "choice",
+    "stem": "把两个单式统计表合并成一个表，这个表是（ ）。",
+    "options": [
+      "折线统计图",
+      "单式统计表",
+      "条形统计图",
+      "复式统计表"
+    ],
+    "answer": "复式统计表",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "折线统计图",
+        "单式统计表",
+        "条形统计图",
+        "复式统计表"
+      ],
+      "correct": 3,
+      "rule": "把两个单式统计表合并成一个表，就是复式统计表。"
+    }
+  },
+  {
+    "id": "own_g3_q220",
+    "point_id": "own_g3_055",
+    "kind": "choice",
+    "stem": "复式统计表的表头一般分为（ ）三部分。",
+    "options": [
+      "人数、班级、项目",
+      "行、列、格",
+      "项目、类别、数据",
+      "标题、日期、数据"
+    ],
+    "answer": "项目、类别、数据",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "人数、班级、项目",
+        "行、列、格",
+        "项目、类别、数据",
+        "标题、日期、数据"
+      ],
+      "correct": 2,
+      "rule": "复式统计表的表头一般分为项目、类别、数据三部分。"
+    }
+  },
+  {
+    "id": "own_g3_q221",
+    "point_id": "own_g3_056",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班最喜欢的水果人数统计表。\n三（1）班：苹果 14 人，香蕉 9 人，葡萄 6 人。\n三（2）班：苹果 11 人，香蕉 12 人，葡萄 8 人。\n三（1）班最喜欢苹果的有（ ）人。",
+    "answer": 14,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_apple": 14,
+        "g1_banana": 9,
+        "g1_grape": 6,
+        "g2_apple": 11,
+        "g2_banana": 12,
+        "g2_grape": 8
+      },
+      "ask": "g1_apple"
+    }
+  },
+  {
+    "id": "own_g3_q222",
+    "point_id": "own_g3_056",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班最喜欢的水果人数统计表。\n三（1）班：苹果 14 人，香蕉 9 人，葡萄 6 人。\n三（2）班：苹果 11 人，香蕉 12 人，葡萄 8 人。\n三（2）班最喜欢苹果的有（ ）人。",
+    "answer": 11,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_apple": 14,
+        "g1_banana": 9,
+        "g1_grape": 6,
+        "g2_apple": 11,
+        "g2_banana": 12,
+        "g2_grape": 8
+      },
+      "ask": "g2_apple"
+    }
+  },
+  {
+    "id": "own_g3_q223",
+    "point_id": "own_g3_056",
+    "kind": "table",
+    "stem": "下面是三（1）班和三（2）班最喜欢的水果人数统计表。\n三（1）班：苹果 14 人，香蕉 9 人，葡萄 6 人。\n三（2）班：苹果 11 人，香蕉 12 人，葡萄 8 人。\n三（2）班最喜欢香蕉的有（ ）人。",
+    "answer": 12,
+    "verify": {
+      "kind": "table",
+      "cells": {
+        "g1_apple": 14,
+        "g1_banana": 9,
+        "g1_grape": 6,
+        "g2_apple": 11,
+        "g2_banana": 12,
+        "g2_grape": 8
+      },
+      "ask": "g2_banana"
+    }
+  },
+  {
+    "id": "own_g3_q224",
+    "point_id": "own_g3_056",
+    "kind": "choice",
+    "stem": "根据复式统计表，喜欢葡萄的两个班一共有（ ）人。",
+    "options": [
+      6,
+      14,
+      8,
+      20
+    ],
+    "answer": 14,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        6,
+        14,
+        8,
+        20
+      ],
+      "correct": 1,
+      "rule": "三（1）班 6 人，三（2）班 8 人，6+8=14。"
+    }
+  },
+  {
+    "id": "own_g3_q225",
+    "point_id": "own_g3_057",
+    "kind": "arith",
+    "stem": "46 × 20 = （ ）",
+    "answer": 920,
+    "verify": {
+      "kind": "arith",
+      "expr": "46*20"
+    }
+  },
+  {
+    "id": "own_g3_q226",
+    "point_id": "own_g3_057",
+    "kind": "arith",
+    "stem": "89 × 20 = （ ）",
+    "answer": 1780,
+    "verify": {
+      "kind": "arith",
+      "expr": "89*20"
+    }
+  },
+  {
+    "id": "own_g3_q227",
+    "point_id": "own_g3_057",
+    "kind": "arith",
+    "stem": "一个文具盒 62 元，买 30 个文具盒要几元？",
+    "answer": 1860,
+    "verify": {
+      "kind": "arith",
+      "expr": "62*30"
+    }
+  },
+  {
+    "id": "own_g3_q228",
+    "point_id": "own_g3_057",
+    "kind": "arith",
+    "stem": "79 × 50 = （ ）",
+    "answer": 3950,
+    "verify": {
+      "kind": "arith",
+      "expr": "79*50"
+    }
+  },
+  {
+    "id": "own_g3_q229",
+    "point_id": "own_g3_058",
+    "kind": "arith",
+    "stem": "33 × 11 = （ ）",
+    "answer": 363,
+    "verify": {
+      "kind": "arith",
+      "expr": "33*11"
+    }
+  },
+  {
+    "id": "own_g3_q230",
+    "point_id": "own_g3_058",
+    "kind": "arith",
+    "stem": "11 × 33 = （ ）",
+    "answer": 363,
+    "verify": {
+      "kind": "arith",
+      "expr": "11*33"
+    }
+  },
+  {
+    "id": "own_g3_q231",
+    "point_id": "own_g3_058",
+    "kind": "arith",
+    "stem": "每排坐 56 个小朋友，一共有 35 排，一共坐了几个小朋友？",
+    "answer": 1960,
+    "verify": {
+      "kind": "arith",
+      "expr": "56*35"
+    }
+  },
+  {
+    "id": "own_g3_q232",
+    "point_id": "own_g3_058",
+    "kind": "arith",
+    "stem": "20 × 44 = （ ）",
+    "answer": 880,
+    "verify": {
+      "kind": "arith",
+      "expr": "20*44"
+    }
+  },
+  {
+    "id": "own_g3_q233",
+    "point_id": "own_g3_059",
+    "kind": "arith",
+    "stem": "29 × 52 = （ ）",
+    "answer": 1508,
+    "verify": {
+      "kind": "arith",
+      "expr": "29*52"
+    }
+  },
+  {
+    "id": "own_g3_q234",
+    "point_id": "own_g3_059",
+    "kind": "arith",
+    "stem": "89 × 50 = （ ）",
+    "answer": 4450,
+    "verify": {
+      "kind": "arith",
+      "expr": "89*50"
+    }
+  },
+  {
+    "id": "own_g3_q235",
+    "point_id": "own_g3_059",
+    "kind": "arith",
+    "stem": "每千克苹果 71 元，买 38 千克要几元？",
+    "answer": 2698,
+    "verify": {
+      "kind": "arith",
+      "expr": "71*38"
+    }
+  },
+  {
+    "id": "own_g3_q236",
+    "point_id": "own_g3_059",
+    "kind": "compare",
+    "stem": "在○里填上＞、＜或＝：1320 ○ 889",
+    "answer": ">",
+    "verify": {
+      "kind": "compare",
+      "a": 1320,
+      "b": 889
+    }
+  },
+  {
+    "id": "own_g3_q237",
+    "point_id": "own_g3_060",
+    "kind": "choice",
+    "stem": "验算 24 × 13 = 312 是否正确，可以用（ ）来验算。",
+    "options": [
+      "312 ÷ 24",
+      "13 × 24",
+      "24 + 13",
+      "312 - 24"
+    ],
+    "answer": "13 × 24",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "312 ÷ 24",
+        "13 × 24",
+        "24 + 13",
+        "312 - 24"
+      ],
+      "correct": 1,
+      "rule": "乘法的验算可以交换两个因数的位置再乘一次。"
+    }
+  },
+  {
+    "id": "own_g3_q238",
+    "point_id": "own_g3_060",
+    "kind": "choice",
+    "stem": "验算 36 × 25 = 900 是否正确，可以用（ ）来验算。",
+    "options": [
+      "25 × 36",
+      "36 + 25",
+      "900 - 36",
+      "900 ÷ 36"
+    ],
+    "answer": "25 × 36",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "25 × 36",
+        "36 + 25",
+        "900 - 36",
+        "900 ÷ 36"
+      ],
+      "correct": 0,
+      "rule": "交换因数的位置再乘一次，25×36=900，所以正确。"
+    }
+  },
+  {
+    "id": "own_g3_q239",
+    "point_id": "own_g3_060",
+    "kind": "arith",
+    "stem": "72 × 11 = （ ）",
+    "answer": 792,
+    "verify": {
+      "kind": "arith",
+      "expr": "72*11"
+    }
+  },
+  {
+    "id": "own_g3_q240",
+    "point_id": "own_g3_060",
+    "kind": "arith",
+    "stem": "51 × 88 = （ ）",
+    "answer": 4488,
+    "verify": {
+      "kind": "arith",
+      "expr": "51*88"
+    }
+  },
+  {
+    "id": "own_g3_q241",
+    "point_id": "own_g3_061",
+    "kind": "arith",
+    "stem": "每排坐 71 个小朋友，一共有 34 排，一共坐了几个小朋友？",
+    "answer": 2414,
+    "verify": {
+      "kind": "arith",
+      "expr": "71*34"
+    }
+  },
+  {
+    "id": "own_g3_q242",
+    "point_id": "own_g3_061",
+    "kind": "arith",
+    "stem": "一辆卡车一次运 42 袋大米，运 56 次一共运几袋大米？",
+    "answer": 2352,
+    "verify": {
+      "kind": "arith",
+      "expr": "42*56"
+    }
+  },
+  {
+    "id": "own_g3_q243",
+    "point_id": "own_g3_061",
+    "kind": "arith",
+    "stem": "8 × 4 × 7 = （ ）",
+    "answer": 224,
+    "verify": {
+      "kind": "arith",
+      "expr": "8*4*7"
+    }
+  },
+  {
+    "id": "own_g3_q244",
+    "point_id": "own_g3_061",
+    "kind": "arith",
+    "stem": "9 × 4 × 4 = （ ）",
+    "answer": 144,
+    "verify": {
+      "kind": "arith",
+      "expr": "9*4*4"
+    }
+  },
+  {
+    "id": "own_g3_q245",
+    "point_id": "own_g3_062",
+    "kind": "choice",
+    "stem": "面积是指（ ）。",
+    "options": [
+      "物体的长短",
+      "物体的高矮",
+      "物体表面或封闭图形的大小",
+      "物体的轻重"
+    ],
+    "answer": "物体表面或封闭图形的大小",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "物体的长短",
+        "物体的高矮",
+        "物体表面或封闭图形的大小",
+        "物体的轻重"
+      ],
+      "correct": 2,
+      "rule": "面积是指物体表面或封闭图形的大小。"
+    }
+  },
+  {
+    "id": "own_g3_q246",
+    "point_id": "own_g3_062",
+    "kind": "choice",
+    "stem": "下面（ ）的面积最大。",
+    "options": [
+      "橡皮面",
+      "硬币面",
+      "课桌面",
+      "邮票面"
+    ],
+    "answer": "课桌面",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "橡皮面",
+        "硬币面",
+        "课桌面",
+        "邮票面"
+      ],
+      "correct": 2,
+      "rule": "课桌面比橡皮面、邮票面、硬币面都大。"
+    }
+  },
+  {
+    "id": "own_g3_q247",
+    "point_id": "own_g3_062",
+    "kind": "choice",
+    "stem": "比较两个图形面积的大小，可以用（ ）的方法。",
+    "options": [
+      "测量长度",
+      "称重量",
+      "数边数",
+      "重叠"
+    ],
+    "answer": "重叠",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "测量长度",
+        "称重量",
+        "数边数",
+        "重叠"
+      ],
+      "correct": 3,
+      "rule": "比较面积的大小可以用重叠的方法。"
+    }
+  },
+  {
+    "id": "own_g3_q248",
+    "point_id": "own_g3_062",
+    "kind": "choice_count",
+    "stem": "数一数：面积、周长、面积、长度、面积，面积有（ ）个。",
+    "options": [
+      3,
+      5,
+      2,
+      4
+    ],
+    "answer": 3,
+    "verify": {
+      "kind": "choice_count",
+      "items": [
+        "面积",
+        "周长",
+        "面积",
+        "长度",
+        "面积"
+      ],
+      "target": "面积",
+      "options": [
+        3,
+        5,
+        2,
+        4
+      ],
+      "correct": 0
+    }
+  },
+  {
+    "id": "own_g3_q249",
+    "point_id": "own_g3_063",
+    "kind": "choice",
+    "stem": "边长是 1 厘米的正方形，面积是（ ）。",
+    "options": [
+      "1 平方米",
+      "1 平方厘米",
+      "1 平方分米",
+      "1 厘米"
+    ],
+    "answer": "1 平方厘米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "1 平方米",
+        "1 平方厘米",
+        "1 平方分米",
+        "1 厘米"
+      ],
+      "correct": 1,
+      "rule": "边长是 1 厘米的正方形，面积是 1 平方厘米。"
+    }
+  },
+  {
+    "id": "own_g3_q250",
+    "point_id": "own_g3_063",
+    "kind": "choice",
+    "stem": "边长是 1 分米的正方形，面积是（ ）。",
+    "options": [
+      "1 平方分米",
+      "1 平方米",
+      "1 平方厘米",
+      "1 分米"
+    ],
+    "answer": "1 平方分米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "1 平方分米",
+        "1 平方米",
+        "1 平方厘米",
+        "1 分米"
+      ],
+      "correct": 0,
+      "rule": "边长是 1 分米的正方形，面积是 1 平方分米。"
+    }
+  },
+  {
+    "id": "own_g3_q251",
+    "point_id": "own_g3_063",
+    "kind": "choice",
+    "stem": "边长是 1 米的正方形，面积是（ ）。",
+    "options": [
+      "1 平方厘米",
+      "1 平方分米",
+      "1 米",
+      "1 平方米"
+    ],
+    "answer": "1 平方米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "1 平方厘米",
+        "1 平方分米",
+        "1 米",
+        "1 平方米"
+      ],
+      "correct": 3,
+      "rule": "边长是 1 米的正方形，面积是 1 平方米。"
+    }
+  },
+  {
+    "id": "own_g3_q252",
+    "point_id": "own_g3_063",
+    "kind": "choice",
+    "stem": "计量教室的面积一般用（ ）作单位。",
+    "options": [
+      "平方米",
+      "平方厘米",
+      "米",
+      "平方分米"
+    ],
+    "answer": "平方米",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "平方米",
+        "平方厘米",
+        "米",
+        "平方分米"
+      ],
+      "correct": 0,
+      "rule": "计量教室的面积一般用平方米作单位。"
+    }
+  },
+  {
+    "id": "own_g3_q253",
+    "point_id": "own_g3_064",
+    "kind": "unit_convert",
+    "stem": "6 平方分米 = （ ）平方厘米。",
+    "answer": 600,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 6,
+      "from": "平方分米",
+      "to": "平方厘米",
+      "rates": {
+        "平方米": 10000,
+        "平方分米": 100,
+        "平方厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q254",
+    "point_id": "own_g3_064",
+    "kind": "unit_convert",
+    "stem": "8 平方米 = （ ）平方分米。",
+    "answer": 800,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 8,
+      "from": "平方米",
+      "to": "平方分米",
+      "rates": {
+        "平方米": 10000,
+        "平方分米": 100,
+        "平方厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q255",
+    "point_id": "own_g3_064",
+    "kind": "unit_convert",
+    "stem": "500 平方厘米 = （ ）平方分米。",
+    "answer": 5,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 500,
+      "from": "平方厘米",
+      "to": "平方分米",
+      "rates": {
+        "平方米": 10000,
+        "平方分米": 100,
+        "平方厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q256",
+    "point_id": "own_g3_064",
+    "kind": "unit_convert",
+    "stem": "500 平方分米 = （ ）平方米。",
+    "answer": 5,
+    "verify": {
+      "kind": "unit_convert",
+      "value": 500,
+      "from": "平方分米",
+      "to": "平方米",
+      "rates": {
+        "平方米": 10000,
+        "平方分米": 100,
+        "平方厘米": 1
+      }
+    }
+  },
+  {
+    "id": "own_g3_q257",
+    "point_id": "own_g3_065",
+    "kind": "arith",
+    "stem": "长方形的长是 17 米，宽是 9 米，它的面积是多少平方米？",
+    "answer": 153,
+    "verify": {
+      "kind": "arith",
+      "expr": "17*9"
+    }
+  },
+  {
+    "id": "own_g3_q258",
+    "point_id": "own_g3_065",
+    "kind": "arith",
+    "stem": "一块长方形菜地的长是 24 米，宽是 12 米，面积是多少平方米？",
+    "answer": 288,
+    "verify": {
+      "kind": "arith",
+      "expr": "24*12"
+    }
+  },
+  {
+    "id": "own_g3_q259",
+    "point_id": "own_g3_065",
+    "kind": "arith",
+    "stem": "16 × 4 = （ ）",
+    "answer": 64,
+    "verify": {
+      "kind": "arith",
+      "expr": "16*4"
+    }
+  },
+  {
+    "id": "own_g3_q260",
+    "point_id": "own_g3_065",
+    "kind": "choice",
+    "stem": "长方形的面积等于（ ）。",
+    "options": [
+      "（长＋宽）×2",
+      "长＋宽",
+      "长×宽",
+      "边长×4"
+    ],
+    "answer": "长×宽",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "（长＋宽）×2",
+        "长＋宽",
+        "长×宽",
+        "边长×4"
+      ],
+      "correct": 2,
+      "rule": "长方形的面积等于长×宽。"
+    }
+  },
+  {
+    "id": "own_g3_q261",
+    "point_id": "own_g3_066",
+    "kind": "arith",
+    "stem": "正方形的边长是 4 分米，它的面积是多少平方分米？",
+    "answer": 16,
+    "verify": {
+      "kind": "arith",
+      "expr": "4*4"
+    }
+  },
+  {
+    "id": "own_g3_q262",
+    "point_id": "own_g3_066",
+    "kind": "arith",
+    "stem": "9 × 15 = （ ）",
+    "answer": 135,
+    "verify": {
+      "kind": "arith",
+      "expr": "9*15"
+    }
+  },
+  {
+    "id": "own_g3_q263",
+    "point_id": "own_g3_066",
+    "kind": "arith",
+    "stem": "18 × 9 = （ ）",
+    "answer": 162,
+    "verify": {
+      "kind": "arith",
+      "expr": "18*9"
+    }
+  },
+  {
+    "id": "own_g3_q264",
+    "point_id": "own_g3_066",
+    "kind": "choice",
+    "stem": "正方形的面积等于（ ）。",
+    "options": [
+      "边长×4",
+      "边长＋边长",
+      "（边长＋边长）×2",
+      "边长×边长"
+    ],
+    "answer": "边长×边长",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "边长×4",
+        "边长＋边长",
+        "（边长＋边长）×2",
+        "边长×边长"
+      ],
+      "correct": 3,
+      "rule": "正方形的面积等于边长×边长。"
+    }
+  },
+  {
+    "id": "own_g3_q265",
+    "point_id": "own_g3_067",
+    "kind": "arith",
+    "stem": "一块长方形菜地的长是 16 米，宽是 19 米，面积是多少平方米？",
+    "answer": 304,
+    "verify": {
+      "kind": "arith",
+      "expr": "16*19"
+    }
+  },
+  {
+    "id": "own_g3_q266",
+    "point_id": "own_g3_067",
+    "kind": "arith",
+    "stem": "正方形的边长是 7 分米，它的面积是多少平方分米？",
+    "answer": 49,
+    "verify": {
+      "kind": "arith",
+      "expr": "7*7"
+    }
+  },
+  {
+    "id": "own_g3_q267",
+    "point_id": "own_g3_067",
+    "kind": "arith",
+    "stem": "一块长方形黑板的长是 18 米，宽是 7 米，周长是多少米？",
+    "answer": 50,
+    "verify": {
+      "kind": "arith",
+      "expr": "(18+7)*2"
+    }
+  },
+  {
+    "id": "own_g3_q268",
+    "point_id": "own_g3_067",
+    "kind": "arith",
+    "stem": "26 × 13 = （ ）",
+    "answer": 338,
+    "verify": {
+      "kind": "arith",
+      "expr": "26*13"
+    }
+  },
+  {
+    "id": "own_g3_q269",
+    "point_id": "own_g3_068",
+    "kind": "choice",
+    "stem": "一年有（ ）个月。",
+    "options": [
+      13,
+      12,
+      10,
+      11
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        13,
+        12,
+        10,
+        11
+      ],
+      "correct": 1,
+      "rule": "一年有 12 个月。"
+    }
+  },
+  {
+    "id": "own_g3_q270",
+    "point_id": "own_g3_068",
+    "kind": "choice",
+    "stem": "一年中大月有（ ）个。",
+    "options": [
+      5,
+      4,
+      7,
+      6
+    ],
+    "answer": 7,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        5,
+        4,
+        7,
+        6
+      ],
+      "correct": 2,
+      "rule": "大月有 1、3、5、7、8、10、12 月，共 7 个。"
+    }
+  },
+  {
+    "id": "own_g3_q271",
+    "point_id": "own_g3_068",
+    "kind": "choice",
+    "stem": "一年中小月有（ ）个。",
+    "options": [
+      7,
+      4,
+      5,
+      6
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        7,
+        4,
+        5,
+        6
+      ],
+      "correct": 1,
+      "rule": "小月有 4、6、9、11 月，共 4 个。"
+    }
+  },
+  {
+    "id": "own_g3_q272",
+    "point_id": "own_g3_068",
+    "kind": "month_days",
+    "stem": "2024 年 8 月有（ ）天。",
+    "answer": 31,
+    "verify": {
+      "kind": "month_days",
+      "year": 2024,
+      "month": 8
+    }
+  },
+  {
+    "id": "own_g3_q273",
+    "point_id": "own_g3_069",
+    "kind": "month_days",
+    "stem": "2024 年 2 月有（ ）天。",
+    "answer": 29,
+    "verify": {
+      "kind": "month_days",
+      "year": 2024,
+      "month": 2
+    }
+  },
+  {
+    "id": "own_g3_q274",
+    "point_id": "own_g3_069",
+    "kind": "month_days",
+    "stem": "2023 年 2 月有（ ）天。",
+    "answer": 28,
+    "verify": {
+      "kind": "month_days",
+      "year": 2023,
+      "month": 2
+    }
+  },
+  {
+    "id": "own_g3_q275",
+    "point_id": "own_g3_069",
+    "kind": "choice",
+    "stem": "2024 年是（ ）。",
+    "options": [
+      "闰年",
+      "小年",
+      "大年",
+      "平年"
+    ],
+    "answer": "闰年",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "闰年",
+        "小年",
+        "大年",
+        "平年"
+      ],
+      "correct": 0,
+      "rule": "2024 年能被 4 整除，是闰年。"
+    }
+  },
+  {
+    "id": "own_g3_q276",
+    "point_id": "own_g3_069",
+    "kind": "choice",
+    "stem": "平年的 2 月有（ ）天。",
+    "options": [
+      31,
+      28,
+      29,
+      30
+    ],
+    "answer": 28,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        31,
+        28,
+        29,
+        30
+      ],
+      "correct": 1,
+      "rule": "平年的 2 月有 28 天，闰年的 2 月有 29 天。"
+    }
+  },
+  {
+    "id": "own_g3_q277",
+    "point_id": "own_g3_070",
+    "kind": "hour24",
+    "stem": "晚上 9 时，用 24 时计时法表示是（ ）时。",
+    "answer": "21时",
+    "verify": {
+      "kind": "hour24",
+      "hour": 9,
+      "minute": 0,
+      "period": "晚上"
+    }
+  },
+  {
+    "id": "own_g3_q278",
+    "point_id": "own_g3_070",
+    "kind": "hour24",
+    "stem": "下午 4 时 30 分，用 24 时计时法表示是（ ）时（ ）分。",
+    "answer": "16时30分",
+    "verify": {
+      "kind": "hour24",
+      "hour": 4,
+      "minute": 30,
+      "period": "下午"
+    }
+  },
+  {
+    "id": "own_g3_q279",
+    "point_id": "own_g3_070",
+    "kind": "hour24",
+    "stem": "上午 10 时，用 24 时计时法表示是（ ）时。",
+    "answer": "10时",
+    "verify": {
+      "kind": "hour24",
+      "hour": 10,
+      "minute": 0,
+      "period": "上午"
+    }
+  },
+  {
+    "id": "own_g3_q280",
+    "point_id": "own_g3_070",
+    "kind": "hour12",
+    "stem": "14 时用 12 时计时法表示是（ ）。",
+    "answer": "下午2时",
+    "verify": {
+      "kind": "hour12",
+      "hour": 14,
+      "minute": 0
+    }
+  },
+  {
+    "id": "own_g3_q281",
+    "point_id": "own_g3_071",
+    "kind": "elapsed",
+    "stem": "从 3 月 9 日到 3 月 16 日，经过了（ ）天。",
+    "answer": 7,
+    "verify": {
+      "kind": "elapsed",
+      "start": 9,
+      "end": 16
+    }
+  },
+  {
+    "id": "own_g3_q282",
+    "point_id": "own_g3_071",
+    "kind": "elapsed",
+    "stem": "从 3 月 6 日到 3 月 9 日，经过了（ ）天。",
+    "answer": 3,
+    "verify": {
+      "kind": "elapsed",
+      "start": 6,
+      "end": 9
+    }
+  },
+  {
+    "id": "own_g3_q283",
+    "point_id": "own_g3_071",
+    "kind": "elapsed",
+    "stem": "从 8 时 54 分到 9 时 41 分，经过了（ ）分。",
+    "answer": 47,
+    "verify": {
+      "kind": "elapsed",
+      "start": 534,
+      "end": 581
+    }
+  },
+  {
+    "id": "own_g3_q284",
+    "point_id": "own_g3_071",
+    "kind": "elapsed",
+    "stem": "从 10 时 13 分到 10 时 33 分，经过了（ ）分。",
+    "answer": 20,
+    "verify": {
+      "kind": "elapsed",
+      "start": 613,
+      "end": 633
+    }
+  },
+  {
+    "id": "own_g3_q285",
+    "point_id": "own_g3_072",
+    "kind": "month_days",
+    "stem": "2026 年 5 月有（ ）天。",
+    "answer": 31,
+    "verify": {
+      "kind": "month_days",
+      "year": 2026,
+      "month": 5
+    }
+  },
+  {
+    "id": "own_g3_q286",
+    "point_id": "own_g3_072",
+    "kind": "month_days",
+    "stem": "2024 年 2 月有（ ）天。",
+    "answer": 29,
+    "verify": {
+      "kind": "month_days",
+      "year": 2024,
+      "month": 2
+    }
+  },
+  {
+    "id": "own_g3_q287",
+    "point_id": "own_g3_072",
+    "kind": "elapsed",
+    "stem": "从 3 月 12 日到 3 月 17 日，经过了（ ）天。",
+    "answer": 5,
+    "verify": {
+      "kind": "elapsed",
+      "start": 12,
+      "end": 17
+    }
+  },
+  {
+    "id": "own_g3_q288",
+    "point_id": "own_g3_072",
+    "kind": "choice",
+    "stem": "小明 2026 年 3 月 1 日开始看一本书，10 天后看完，看完是 3 月（ ）日。",
+    "options": [
+      12,
+      9,
+      11,
+      10
+    ],
+    "answer": 11,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        12,
+        9,
+        11,
+        10
+      ],
+      "correct": 2,
+      "rule": "3 月 1 日开始，10 天后是 3 月 11 日。"
+    }
+  },
+  {
+    "id": "own_g3_q289",
+    "point_id": "own_g3_073",
+    "kind": "decimal_read",
+    "stem": "0.6 读作（ ）。",
+    "answer": "零点六",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "0.6"
+    }
+  },
+  {
+    "id": "own_g3_q290",
+    "point_id": "own_g3_073",
+    "kind": "decimal_read",
+    "stem": "6.4 读作（ ）。",
+    "answer": "六点四",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "6.4"
+    }
+  },
+  {
+    "id": "own_g3_q291",
+    "point_id": "own_g3_073",
+    "kind": "choice",
+    "stem": "0.5 里面有（ ）个 0.1。",
+    "options": [
+      10,
+      50,
+      5,
+      1
+    ],
+    "answer": 5,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        10,
+        50,
+        5,
+        1
+      ],
+      "correct": 2,
+      "rule": "0.5 里面有 5 个 0.1。"
+    }
+  },
+  {
+    "id": "own_g3_q292",
+    "point_id": "own_g3_073",
+    "kind": "choice",
+    "stem": "小数由（ ）三部分组成。",
+    "options": [
+      "整数部分、小数点、小数部分",
+      "小数点、小数部分",
+      "个位、十位、百位",
+      "整数部分、小数部分"
+    ],
+    "answer": "整数部分、小数点、小数部分",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "整数部分、小数点、小数部分",
+        "小数点、小数部分",
+        "个位、十位、百位",
+        "整数部分、小数部分"
+      ],
+      "correct": 0,
+      "rule": "小数由整数部分、小数点、小数部分三部分组成。"
+    }
+  },
+  {
+    "id": "own_g3_q293",
+    "point_id": "own_g3_074",
+    "kind": "decimal_read",
+    "stem": "9.1 读作（ ）。",
+    "answer": "九点一",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "9.1"
+    }
+  },
+  {
+    "id": "own_g3_q294",
+    "point_id": "own_g3_074",
+    "kind": "decimal_write",
+    "stem": "零点八写作（ ）。",
+    "answer": "0.8",
+    "verify": {
+      "kind": "decimal_write",
+      "value": "0.8",
+      "reading": "零点八"
+    }
+  },
+  {
+    "id": "own_g3_q295",
+    "point_id": "own_g3_074",
+    "kind": "decimal_write",
+    "stem": "四点九写作（ ）。",
+    "answer": "4.9",
+    "verify": {
+      "kind": "decimal_write",
+      "value": "4.9",
+      "reading": "四点九"
+    }
+  },
+  {
+    "id": "own_g3_q296",
+    "point_id": "own_g3_074",
+    "kind": "decimal_read",
+    "stem": "0.2 读作（ ）。",
+    "answer": "零点二",
+    "verify": {
+      "kind": "decimal_read",
+      "value": "0.2"
+    }
+  },
+  {
+    "id": "own_g3_q297",
+    "point_id": "own_g3_075",
+    "kind": "dec_compare",
+    "stem": "在○里填上＞、＜或＝：9.6 ○ 1.9",
+    "answer": ">",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "9.6",
+      "b": "1.9"
+    }
+  },
+  {
+    "id": "own_g3_q298",
+    "point_id": "own_g3_075",
+    "kind": "dec_compare",
+    "stem": "在○里填上＞、＜或＝：8.6 ○ 6.6",
+    "answer": ">",
+    "verify": {
+      "kind": "dec_compare",
+      "a": "8.6",
+      "b": "6.6"
+    }
+  },
+  {
+    "id": "own_g3_q299",
+    "point_id": "own_g3_075",
+    "kind": "choice_dec_compare",
+    "stem": "在○里填上＞、＜或＝：2.7 ○ 7.5",
+    "options": [
+      ">",
+      "=",
+      "<"
+    ],
+    "answer": "<",
+    "verify": {
+      "kind": "choice_dec_compare",
+      "a": "2.7",
+      "b": "7.5",
+      "options": [
+        ">",
+        "=",
+        "<"
+      ],
+      "correct": 2
+    }
+  },
+  {
+    "id": "own_g3_q300",
+    "point_id": "own_g3_075",
+    "kind": "choice_dec_compare",
+    "stem": "在○里填上＞、＜或＝：3.9 ○ 4.8",
+    "options": [
+      "=",
+      "<",
+      ">"
+    ],
+    "answer": "<",
+    "verify": {
+      "kind": "choice_dec_compare",
+      "a": "3.9",
+      "b": "4.8",
+      "options": [
+        "=",
+        "<",
+        ">"
+      ],
+      "correct": 1
+    }
+  },
+  {
+    "id": "own_g3_q301",
+    "point_id": "own_g3_076",
+    "kind": "decimal_arith",
+    "stem": "0.7 + 0.5 = （ ）",
+    "answer": "1.2",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "0.7",
+      "b": "0.5",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g3_q302",
+    "point_id": "own_g3_076",
+    "kind": "decimal_arith",
+    "stem": "0.5 - 0.2 = （ ）",
+    "answer": "0.3",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "0.5",
+      "b": "0.2",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g3_q303",
+    "point_id": "own_g3_076",
+    "kind": "decimal_arith",
+    "stem": "3.3 + 0.3 = （ ）",
+    "answer": "3.6",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "3.3",
+      "b": "0.3",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g3_q304",
+    "point_id": "own_g3_076",
+    "kind": "decimal_arith",
+    "stem": "1.9 - 1.8 = （ ）",
+    "answer": "0.1",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "1.9",
+      "b": "1.8",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g3_q305",
+    "point_id": "own_g3_077",
+    "kind": "decimal_arith",
+    "stem": "0.6 + 0.6 = （ ）",
+    "answer": "1.2",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "0.6",
+      "b": "0.6",
+      "op": "+"
+    }
+  },
+  {
+    "id": "own_g3_q306",
+    "point_id": "own_g3_077",
+    "kind": "decimal_arith",
+    "stem": "6.5 - 0.9 = （ ）",
+    "answer": "5.6",
+    "verify": {
+      "kind": "decimal_arith",
+      "a": "6.5",
+      "b": "0.9",
+      "op": "-"
+    }
+  },
+  {
+    "id": "own_g3_q307",
+    "point_id": "own_g3_077",
+    "kind": "choice",
+    "stem": "一支铅笔 0.5 元，一块橡皮 0.3 元，一共（ ）元。",
+    "options": [
+      "0.9",
+      "0.6",
+      "0.8",
+      "0.2"
+    ],
+    "answer": "0.8",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "0.9",
+        "0.6",
+        "0.8",
+        "0.2"
+      ],
+      "correct": 2,
+      "rule": "0.5 + 0.3 = 0.8。"
+    }
+  },
+  {
+    "id": "own_g3_q308",
+    "point_id": "own_g3_077",
+    "kind": "choice",
+    "stem": "妈妈有 5 元，买一本书用了 2.5 元，还剩（ ）元。",
+    "options": [
+      "2.4",
+      "3.5",
+      "2.5",
+      "7.5"
+    ],
+    "answer": "2.5",
+    "verify": {
+      "kind": "choice",
+      "options": [
+        "2.4",
+        "3.5",
+        "2.5",
+        "7.5"
+      ],
+      "correct": 2,
+      "rule": "5 - 2.5 = 2.5。"
+    }
+  },
+  {
+    "id": "own_g3_q309",
+    "point_id": "own_g3_078",
+    "kind": "choice",
+    "stem": "用 1、2、3 三个数字可以组成（ ）个不同的三位数。",
+    "options": [
+      4,
+      3,
+      6,
+      9
+    ],
+    "answer": 6,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        4,
+        3,
+        6,
+        9
+      ],
+      "correct": 2,
+      "rule": "百位有 3 种选法，十位有 2 种，个位有 1 种，3×2×1=6。"
+    }
+  },
+  {
+    "id": "own_g3_q310",
+    "point_id": "own_g3_078",
+    "kind": "choice",
+    "stem": "用 4、5、6 三个数字可以组成（ ）个不同的两位数。",
+    "options": [
+      3,
+      12,
+      9,
+      6
+    ],
+    "answer": 6,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        3,
+        12,
+        9,
+        6
+      ],
+      "correct": 3,
+      "rule": "十位有 3 种选法，个位有 2 种，3×2=6。"
+    }
+  },
+  {
+    "id": "own_g3_q311",
+    "point_id": "own_g3_078",
+    "kind": "choice",
+    "stem": "小明、小红、小刚三人排队照相，一共有（ ）种排法。",
+    "options": [
+      12,
+      3,
+      6,
+      9
+    ],
+    "answer": 6,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        12,
+        3,
+        6,
+        9
+      ],
+      "correct": 2,
+      "rule": "第一个位置有 3 种选法，第二个有 2 种，第三个有 1 种，3×2×1=6。"
+    }
+  },
+  {
+    "id": "own_g3_q312",
+    "point_id": "own_g3_078",
+    "kind": "choice",
+    "stem": "用 0、1、2 三个数字可以组成（ ）个不同的三位数。",
+    "options": [
+      9,
+      4,
+      3,
+      6
+    ],
+    "answer": 4,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        9,
+        4,
+        3,
+        6
+      ],
+      "correct": 1,
+      "rule": "百位不能是 0，有 2 种选法，十位 2 种，个位 1 种，2×2×1=4。"
+    }
+  },
+  {
+    "id": "own_g3_q313",
+    "point_id": "own_g3_079",
+    "kind": "comb",
+    "stem": "4 支球队每两支踢一场，一共要踢（ ）场。",
+    "answer": 6,
+    "verify": {
+      "kind": "comb",
+      "n": 4
+    }
+  },
+  {
+    "id": "own_g3_q314",
+    "point_id": "own_g3_079",
+    "kind": "comb",
+    "stem": "有 5 名同学，每两人握一次手，一共要握（ ）次。",
+    "answer": 10,
+    "verify": {
+      "kind": "comb",
+      "n": 5
+    }
+  },
+  {
+    "id": "own_g3_q315",
+    "point_id": "own_g3_079",
+    "kind": "choice",
+    "stem": "3 件上衣和 2 条裤子搭配，一共有（ ）种穿法。",
+    "options": [
+      6,
+      9,
+      5,
+      4
+    ],
+    "answer": 6,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        6,
+        9,
+        5,
+        4
+      ],
+      "correct": 0,
+      "rule": "每件上衣可以配 2 条裤子，3×2=6。"
+    }
+  },
+  {
+    "id": "own_g3_q316",
+    "point_id": "own_g3_079",
+    "kind": "choice",
+    "stem": "4 种主食和 3 种汤搭配，一共有（ ）种搭配方法。",
+    "options": [
+      7,
+      12,
+      9,
+      16
+    ],
+    "answer": 12,
+    "verify": {
+      "kind": "choice",
+      "options": [
+        7,
+        12,
+        9,
+        16
+      ],
+      "correct": 1,
+      "rule": "每种主食可以配 3 种汤，4×3=12。"
+    }
+  }
+]
