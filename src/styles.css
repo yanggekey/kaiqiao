@@ -985,3 +985,11 @@ body { background: #f8f8f0; }
   .topbar .help-button { min-height: 44px; padding: 0 9px; white-space: nowrap; }
   .topbar .grade-picker select { padding-left: 9px; font-size: 13px; }
 }
+
+/* v0.25 错题本：错过次数标签与筛选 */
+.wrong-times { padding: 0 8px; border-radius: 99px; background: #eef3e5; color: #4f6a45; }
+.wrong-filters { display: grid; gap: 8px; margin: 0 0 14px; }
+.wrong-filters .theme-tabs button { border-color: #e0e6d8; background: #fffefa; font-size: 13px; min-height: 40px; }
+.wrong-filters .theme-tabs button[aria-pressed="true"] { background: #e7efdf; border-color: #b9ccae; }
+.wrong-filters .theme-tabs { width: auto; gap: 6px; justify-content: flex-start; }
+.wrong-filters .bank-select { justify-self: start; min-height: 40px; max-width: 100%; }

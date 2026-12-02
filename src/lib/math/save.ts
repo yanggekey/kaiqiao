@@ -73,9 +73,11 @@ function validWrong(w: unknown, known: Set<string>): WrongItem | null {
   if (w.skill !== undefined && (typeof w.skill !== "string" || !isSkillId(w.skill))) return null;
   if (w.choices !== undefined && (!Array.isArray(w.choices) || w.choices.length < 2 || w.choices.length > 4 || !w.choices.every((c) => text(c, 100)) || !w.choices.includes(w.answer))) return null;
   if (w.mode === "choice" && !w.choices) return null;
+  // times 是 v0.25 新增的可选字段：旧存档没有，格式不对就当没有，不拒收整份存档。
+  const times = count(w.times, 999) && w.times >= 1 ? w.times : undefined;
   return { prompt: w.prompt, answer: w.answer, explain: w.explain, given: w.given, chapterId: w.chapterId, at: w.at,
     mode: w.mode as WrongItem["mode"], keypad: w.keypad as WrongItem["keypad"], choices: w.choices as string[] | undefined,
-    skill: w.skill as string | undefined, trap: w.trap as string | undefined };
+    skill: w.skill as string | undefined, trap: w.trap as string | undefined, ...(times !== undefined ? { times } : {}) };
 }
 function validSkill(id: string, s: unknown): SkillStat | null {
   if (!isSkillId(id) || !record(s) || !count(s.seen) || !count(s.correct, s.seen) || typeof s.sumMs !== "number" || !Number.isFinite(s.sumMs) || s.sumMs < 0) return null;

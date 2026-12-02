@@ -150,7 +150,7 @@ try {
   assert.equal(await practice.evaluate(async () => (await navigator.serviceWorker.ready).scope), base + '/app/');
   assert.ok((await practice.evaluate(() => navigator.serviceWorker.controller.scriptURL)).endsWith('/app/sw.js'));
   await page.goto(base + '/');
-  await page.getByRole('heading', { name: /不急着学会/ }).waitFor();
+  await page.getByRole('heading', { name: /把数学想明白/ }).waitFor();
   assert.equal(await page.locator('#practice-frame').count(), 0);
   assert.equal((await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL ?? '')).includes('/app/sw.js'), false);
   await page.goto(base + '/?practice=1');
