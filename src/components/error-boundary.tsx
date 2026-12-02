@@ -11,7 +11,7 @@ type Props = { children: ReactNode; resetKey?: unknown; scope: "app" | "page" };
 export class ErrorBoundary extends Component<Props, { hasError: boolean }> {
   state = { hasError: false };
   static getDerivedStateFromError() { return { hasError: true }; }
-  componentDidCatch(error: unknown, info: ErrorInfo) { console.error("[开窍] 页面渲染出错", error, info.componentStack); }
+  componentDidCatch(error: unknown, info: ErrorInfo) { console.error("[开窍数学] 页面渲染出错", error, info.componentStack); }
   componentDidUpdate(prev: Props) { if (shouldReset(prev.resetKey, this.props.resetKey, this.state.hasError)) this.setState({ hasError: false }); }
   render() {
     if (!this.state.hasError) return this.props.children;

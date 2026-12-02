@@ -60,7 +60,7 @@ export function Backup() {
     if (!file) return;
     setReading(true); setPending(null); note("");
     try {
-      if (file.size > BACKUP_LIMIT) throw new Error("文件超过 2 MB，请选择开窍导出的 JSON 备份。");
+      if (file.size > BACKUP_LIMIT) throw new Error("文件超过 2 MB，请选择开窍数学导出的 JSON 备份。");
       const parsed = readPracticeBackup(await file.text());
       setPending(parsed);
       if (parsed.ignored) note(`已忽略 ${parsed.ignored} 个未知存储键，不会写入本机。`);
@@ -78,10 +78,10 @@ export function Backup() {
         <Button variant="secondary" className="text-xs" onClick={exportCurrent}><Download />导出备份</Button>
         <Button variant="outline" className="text-xs" disabled={reading} onClick={() => fileInput.current?.click()}><FolderOpen />{reading ? "正在读取…" : "导入备份"}</Button>
         {storageBlocked ? <Button variant="outline" onClick={() => {
-          try { downloadText(`开窍-原始复习存档-${todayStamp()}.json`, JSON.stringify({ content: localStorage.getItem(REVIEW_CONTENT_KEY), schedule: localStorage.getItem(REVIEW_SCHEDULE_KEY) }, null, 2), "application/json;charset=utf-8"); }
+          try { downloadText(`开窍数学-原始复习存档-${todayStamp()}.json`, JSON.stringify({ content: localStorage.getItem(REVIEW_CONTENT_KEY), schedule: localStorage.getItem(REVIEW_SCHEDULE_KEY) }, null, 2), "application/json;charset=utf-8"); }
           catch { note("浏览器不允许读取复习存档。", true); }
         }}>下载原始复习存档</Button> : null}
-        {rawCopy ? <Button variant="outline" className="text-xs" onClick={() => { downloadText(`开窍-原始存档-${todayStamp()}.json`, rawCopy, "application/json;charset=utf-8"); note("已下载无法完整读取的原始存档，请保存好；需要修复时把它发给开发者。"); }}><Download />下载原始存档</Button> : null}
+        {rawCopy ? <Button variant="outline" className="text-xs" onClick={() => { downloadText(`开窍数学-原始存档-${todayStamp()}.json`, rawCopy, "application/json;charset=utf-8"); note("已下载无法完整读取的原始存档，请保存好；需要修复时把它发给开发者。"); }}><Download />下载原始存档</Button> : null}
         <input ref={fileInput} aria-label="选择备份文件" className="hidden" type="file" accept=".json,application/json" disabled={reading} onChange={(e) => void onFile(e)} />
       </div>
       {pending ? (

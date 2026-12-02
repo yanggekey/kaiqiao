@@ -36,7 +36,7 @@ for (const key of Object.keys(data())) test(`拒绝错误值 ${key}`, () => asse
 test('拒绝损坏条目而非静默删去', () => assert.throws(() => readPracticeBackup(JSON.stringify({ ...backup(), data: { ...data(), [CLASS_LOG_KEY]: { circle: { attempts: 'x' } } } })), /课堂/));
 test('超大文件', () => assert.throws(() => readPracticeBackup(' '.repeat(BACKUP_LIMIT + 1)), /2 MB/));
 test('未知键忽略并报告数量', () => { const b = backup(); const r = readPracticeBackup(JSON.stringify({ ...b, data: { ...b.data, unknown: {} } })); assert.equal(r.ignored, 1); assert.equal('unknown' in r.extras!, false); });
-test('文件名', () => assert.equal(backupFilename(new Date(2026, 9, 29, 8, 3)), '开窍练习备份-20261029-0803.json'));
+test('文件名', () => assert.equal(backupFilename(new Date(2026, 9, 29, 8, 3)), '开窍数学练习备份-20261029-0803.json'));
 
 test('旧 format:1 带 extras 和复习数据往返新备份', () => {
  const original = { ...emptyPersist(), selectedGrade: 5 as const, stats: { answered: 3, correct: 2 } };

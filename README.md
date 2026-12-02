@@ -1,4 +1,4 @@
-# 开窍
+# 开窍数学
 
 当前版本：**v0.22.0**。
 
@@ -16,7 +16,7 @@
 
 ## 使用
 
-正式入口：[开窍在线练习](https://www.yanghat.cn/?practice=1) · [养习主站](https://www.yanghat.cn)
+正式入口：[开窍数学在线练习](https://www.yanghat.cn/?practice=1) · [养习主站](https://www.yanghat.cn)
 
 第一次使用请看[使用指南](USAGE.md)：按年级选择题库或互动课，三年级可从理解实验室开始；包含操作、计分、备份迁移和问题反馈方法。
 
