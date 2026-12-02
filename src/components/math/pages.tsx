@@ -237,8 +237,8 @@ export function Report() {
     const now = new Date();
     const week = weekSummary(loadActivity(store), now);
     const cls = classSummary(loadClassLog(store), now);
-    downloadText(`开窍数学-学情-${todayStamp()}.txt`, [
-      `开窍数学学情 · ${todayStamp()}`,
+    downloadText(`全览数学-学情-${todayStamp()}.txt`, [
+      `全览数学学情 · ${todayStamp()}`,
       "范围：本浏览器所有年级，包含复习和未完成练习中的已答题。",
       `累计 ${s.stats.answered} 题，正确率 ${acc === null ? '暂无' : `${acc}%`}`,
       `连续练习 ${streak} 天`,

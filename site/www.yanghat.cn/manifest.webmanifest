@@ -1,6 +1,6 @@
 {
-  "name": "开窍数学",
-  "short_name": "开窍数学",
+  "name": "全览数学",
+  "short_name": "全览数学",
   "start_url": "/?practice=1",
   "scope": "/",
   "display": "standalone",

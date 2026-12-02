@@ -27,9 +27,9 @@ export function createPracticeBackup(data: Record<string, unknown>, origin: stri
 }
 export type PracticeImport = { data: PersistShape; extras: BackupExtras | null; exportedAt: string | null; ignored: number };
 export function readPracticeBackup(raw: string): PracticeImport {
-  if (new TextEncoder().encode(raw).length > BACKUP_LIMIT) throw new Error('文件超过 2 MB，请选择开窍数学导出的 JSON 备份。');
+  if (new TextEncoder().encode(raw).length > BACKUP_LIMIT) throw new Error('文件超过 2 MB，请选择全览数学导出的 JSON 备份。');
   let b: unknown;
-  try { b = JSON.parse(raw); } catch { throw new Error('文件不是有效的 JSON，请选择开窍数学导出的备份。'); }
+  try { b = JSON.parse(raw); } catch { throw new Error('文件不是有效的 JSON，请选择全览数学导出的备份。'); }
   // Historical main@17a2502 envelope: same strict validators, same UI confirmation/restore transaction.
   if (obj(b) && b.app === 'kaiqiao' && b.format === 1 && !Object.hasOwn(b, 'kind')) {
     const save = parseSave(b.data);
@@ -44,8 +44,8 @@ export function readPracticeBackup(raw: string): PracticeImport {
     return { data: normalized.save, extras: { classLog: normalized.log, activity: normalized.activity, ...(review ? { review } : {}), ...(topup ? { topup } : {}) }, exportedAt,
       ignored: Object.keys(b.extras).filter(k => !['classLog', 'activity', 'review', 'topup'].includes(k)).length };
   }
-  if (!obj(b) || b.app !== 'kaiqiao' || b.kind !== 'practice-backup') throw new Error('这不是开窍数学练习备份，请检查文件。');
-  if (b.version !== 1) throw new Error('备份版本缺失或暂不支持，请使用匹配版本的开窍数学。');
+  if (!obj(b) || b.app !== 'kaiqiao' || b.kind !== 'practice-backup') throw new Error('这不是全览数学练习备份，请检查文件。');
+  if (b.version !== 1) throw new Error('备份版本缺失或暂不支持，请使用匹配版本的全览数学。');
   if (typeof b.exportedAt !== 'string' || !Number.isFinite(Date.parse(b.exportedAt)) || typeof b.origin !== 'string') throw new Error('备份时间或来源格式不正确。');
   const { save, log, activity, review } = checked(b.data);
   const topup: TopupState | undefined = (b as Record<string, unknown>).topup === undefined ? undefined : parseTopup((b as Record<string, unknown>).topup);
@@ -54,5 +54,5 @@ export function readPracticeBackup(raw: string): PracticeImport {
 }
 export function backupFilename(date = new Date()) {
   const p = (n: number) => String(n).padStart(2, '0');
-  return `开窍数学练习备份-${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.json`;
+  return `全览数学练习备份-${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.json`;
 }

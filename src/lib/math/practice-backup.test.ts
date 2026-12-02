@@ -31,12 +31,12 @@ test('旧 format:1 备份的充值记录也往返', () => {
   assert.equal(restored.ignored, 0);
 });
 test('坏 JSON', () => assert.throws(() => readPracticeBackup('{'), /JSON/));
-for (const [field, value, pattern] of [['app', 'other', /不是开窍/], ['kind', 'other', /不是开窍/], ['version', 99, /版本/], ['version', undefined, /版本/], ['data', undefined, /缺少/], ['data', [], /缺少/]] as const) test(`错误字段 ${field}:${value}`, () => assert.throws(() => readPracticeBackup(JSON.stringify({ ...backup(), [field]: value })), pattern));
+for (const [field, value, pattern] of [['app', 'other', /不是全览/], ['kind', 'other', /不是全览/], ['version', 99, /版本/], ['version', undefined, /版本/], ['data', undefined, /缺少/], ['data', [], /缺少/]] as const) test(`错误字段 ${field}:${value}`, () => assert.throws(() => readPracticeBackup(JSON.stringify({ ...backup(), [field]: value })), pattern));
 for (const key of Object.keys(data())) test(`拒绝错误值 ${key}`, () => assert.throws(() => readPracticeBackup(JSON.stringify({ ...backup(), data: { ...data(), [key]: 'bad' } }))));
 test('拒绝损坏条目而非静默删去', () => assert.throws(() => readPracticeBackup(JSON.stringify({ ...backup(), data: { ...data(), [CLASS_LOG_KEY]: { circle: { attempts: 'x' } } } })), /课堂/));
 test('超大文件', () => assert.throws(() => readPracticeBackup(' '.repeat(BACKUP_LIMIT + 1)), /2 MB/));
 test('未知键忽略并报告数量', () => { const b = backup(); const r = readPracticeBackup(JSON.stringify({ ...b, data: { ...b.data, unknown: {} } })); assert.equal(r.ignored, 1); assert.equal('unknown' in r.extras!, false); });
-test('文件名', () => assert.equal(backupFilename(new Date(2026, 9, 29, 8, 3)), '开窍数学练习备份-20261029-0803.json'));
+test('文件名', () => assert.equal(backupFilename(new Date(2026, 9, 29, 8, 3)), '全览数学练习备份-20261029-0803.json'));
 
 test('旧 format:1 带 extras 和复习数据往返新备份', () => {
  const original = { ...emptyPersist(), selectedGrade: 5 as const, stats: { answered: 3, correct: 2 } };

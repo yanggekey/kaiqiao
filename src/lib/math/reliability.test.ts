@@ -81,7 +81,7 @@ describe("存档迁移与备份", () => {
     const data = { ...emptyPersist(), selectedGrade: 5 as const, wrong: [{ ...q, at: 1, given: "0" }], dailyByGrade: { "5": "2026-10-12" }, skillStats: { pct: { seen: 4, correct: 2, sumMs: 2400.5 } } };
     assert.deepEqual(importBackup(exportBackup(data)), parseSave(data));
   });
-  it("拒绝损坏、未来版本、异常计数和非开窍文件", () => {
+  it("拒绝损坏、未来版本、异常计数和非全览数学文件", () => {
     for (const patch of [{ version: 99 }, { stats: { answered: 2, correct: 3 } }, { wrong: null }, { stars: { "warmup:1": 99 } }, { selectedGrade: 9 }, { lastPlayDate: "2026-02-30" }, { skillStats: { add: { seen: 1, correct: 1, sumMs: -1 } } }]) {
       assert.throws(() => parseSave({ ...emptyPersist(), ...patch }));
     }

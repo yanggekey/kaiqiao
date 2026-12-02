@@ -227,10 +227,10 @@ export function exportBackup(data: PersistShape, extras?: BackupExtras | null): 
 }
 
 export function readBackup(raw: string): { data: PersistShape; extras: BackupExtras | null } {
-  if (new TextEncoder().encode(raw).length > MAX_BACKUP_BYTES) throw new Error("备份超过 1 MB，请选择开窍数学导出的 JSON 文件。");
+  if (new TextEncoder().encode(raw).length > MAX_BACKUP_BYTES) throw new Error("备份超过 1 MB，请选择全览数学导出的 JSON 文件。");
   let backup: unknown;
   try { backup = JSON.parse(raw); } catch { throw new Error("文件不是有效的 JSON 备份。"); }
-  if (!record(backup) || backup.app !== "kaiqiao" || backup.format !== 1) throw new Error("请选择开窍数学导出的备份文件。");
+  if (!record(backup) || backup.app !== "kaiqiao" || backup.format !== 1) throw new Error("请选择全览数学导出的备份文件。");
   const data = parseSave(backup.data);
   if (backup.extras === undefined || backup.extras === null) return { data, extras: null };
   if (!record(backup.extras) || !("classLog" in backup.extras) || !("activity" in backup.extras)) throw new Error("这份备份的课堂记录或每日题数不完整，没有恢复任何内容。");

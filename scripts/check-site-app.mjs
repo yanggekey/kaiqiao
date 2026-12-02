@@ -83,8 +83,8 @@ try {
   assert.ok(entries.every(href => href.startsWith('/?practice=1')), entries.join(', '));
   assert.equal(await page.evaluate(() => navigator.serviceWorker?.controller ?? null), null);
 
-  await page.getByRole('link', { name: '进入开窍数学', exact: false }).first().click();
-  await page.frameLocator('iframe[title="开窍数学练习"]').getByText('练习年级', { exact: true }).waitFor();
+  await page.getByRole('link', { name: '进入全览数学', exact: false }).first().click();
+  await page.frameLocator('iframe[title="全览数学练习"]').getByText('练习年级', { exact: true }).waitFor();
   assertPracticeUrl(page);
   const embedded = await (await appFrame()).evaluate(() => location.pathname);
   assert.equal(embedded, '/app/');
@@ -99,7 +99,7 @@ try {
     localStorage.setItem(scheduleKey, JSON.stringify(review.schedule));
   }, { saveKey: SAVE_KEY, contentKey: REVIEW_CONTENT_KEY, scheduleKey: REVIEW_SCHEDULE_KEY, save: { ...emptyPersist(), muted: true }, review });
   await page.reload();
-  const app = () => page.frameLocator('iframe[title="开窍数学练习"]');
+  const app = () => page.frameLocator('iframe[title="全览数学练习"]');
   await app().getByRole('button', { name: '错题本', exact: true }).click();
   await app().getByRole('button', { name: '开始今日复习', exact: true }).click();
   await app().locator('.question-prompt').waitFor();

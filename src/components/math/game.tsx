@@ -321,7 +321,7 @@ function AskShell({ mood, title, onBack, progress, completed = 0, total, combo, 
   const skillLabel = isSkillId(skill) ? SKILL_LABEL[skill] : null;
   const hint = isSkillId(skill) ? SKILL_HINT[skill] : null;
   return <div className="practice-page page-enter">
-    <header className="practice-topbar"><div className="brand"><LogoMark /><strong>开窍数学</strong></div><ConfirmAction title={confirm.title} description={confirm.description} confirmLabel={confirm.confirmLabel} cancelLabel={confirm.cancelLabel} onConfirm={onBack}><button type="button" className="back-button"><X size={18} />结束练习</button></ConfirmAction></header>
+    <header className="practice-topbar"><div className="brand"><LogoMark /><strong>全览数学</strong></div><ConfirmAction title={confirm.title} description={confirm.description} confirmLabel={confirm.confirmLabel} cancelLabel={confirm.cancelLabel} onConfirm={onBack}><button type="button" className="back-button"><X size={18} />结束练习</button></ConfirmAction></header>
     <div className="practice-heading"><div><p className="eyebrow">专心这一题，就很好</p><h1>{title}</h1></div><span className="question-counter">{!total ? <Timer size={17} /> : null}{progress}{total ? <small>题</small> : null}</span></div>
     {total ? <Meter value={completed + (feedback ? 1 : 0)} max={total} label="本轮答题进度" /> : null}
     {extra ? <div className="practice-extra">{extra}</div> : null}

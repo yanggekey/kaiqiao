@@ -18,8 +18,8 @@ describe("文档与实际功能一致", () => {
     assert.ok(notes.includes(`${math} 个数学演示和 ${science} 个科学实验`), "使用说明.txt");
   });
   it("版本号一致", () => {
-    assert.ok(usage.startsWith(`# 开窍数学 v${pkg.version} 使用指南`));
-    assert.ok(notes.startsWith(`开窍数学 v${pkg.version}`));
+    assert.ok(usage.startsWith(`# 全览数学 v${pkg.version} 使用指南`));
+    assert.ok(notes.startsWith(`全览数学 v${pkg.version}`));
     assert.ok(readme.includes(`当前版本：**v${pkg.version}**`), "README 当前版本");
     assert.ok(changelog.includes(`## v${pkg.version} `), "CHANGELOG 有当前版本条目");
   });

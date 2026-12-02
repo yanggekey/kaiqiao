@@ -57,7 +57,7 @@ try {
     page.on('dialog', async d => { dialogs.push(d.type()); await d.dismiss(); });
     await page.goto(base);
     const mail = page.locator('.trust-footer a');
-    assert.equal(new URL(await mail.getAttribute('href')).searchParams.get('subject'), '开窍反馈');
+    assert.equal(new URL(await mail.getAttribute('href')).searchParams.get('subject'), '全览数学反馈');
     await page.locator('.trust-footer').scrollIntoViewIfNeeded();
     await page.screenshot({ path: `reports/trust-shots/footer-${width}.png` });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -79,7 +79,7 @@ try {
     const before = await read();
     assert.equal(before['kaiqiao.save.v1'].stats.answered, 3);
     const downloading = page.waitForEvent('download'); await app.getByRole('button', { name: '导出备份', exact: true }).click();
-    const download = await downloading; assert.match(download.suggestedFilename(), /^开窍数学练习备份-\d{8}-\d{4}\.json$/);
+    const download = await downloading; assert.match(download.suggestedFilename(), /^全览数学练习备份-\d{8}-\d{4}\.json$/);
     const file = await download.path(), raw = await readFile(file, 'utf8');
     const parsed = readPracticeBackup(raw); assert.equal(parsed.data.stats.answered, 3);
     assert.equal(JSON.parse(raw).origin, base);
@@ -144,7 +144,7 @@ try {
     const otherMails = mailtos.filter((item) => !item.help).map((item) => item.href);
     assert.deepEqual(helpMails, ['mailto:hello@yanghat.cn']);
     assert.equal(otherMails.length, 1);
-    assert.equal(new URL(otherMails[0]).searchParams.get('subject'), '开窍反馈');
+    assert.equal(new URL(otherMails[0]).searchParams.get('subject'), '全览数学反馈');
     assert.deepEqual(external, []); assert.deepEqual(dialogs, []);
     assertSameOriginMetrics(events, base);
     assert.ok(events.some(event => JSON.parse(event.body).event === 'backup_export_click'), '导出备份点击应发往同源 /e，载荷仍只有 v/event/grade/count');

@@ -43,7 +43,7 @@ export function AppShell({ screen, children }: { screen: Screen; children: React
 
   return <div className={cn("app-shell", focus && "app-shell--focus")}>
     {!focus ? <aside className="sidebar">
-      <div className="brand"><LogoMark /><div><strong>开窍数学</strong><span>每天一点，慢慢开窍</span></div></div>
+      <div className="brand"><LogoMark /><div><strong>全览数学</strong><span>每天一点，慢慢开窍</span></div></div>
       <p className="nav-caption">我的学习</p>
       <nav className="main-nav" aria-label="主导航">
         {NAV.map(({ screen: target, label, icon: Icon }) => <button key={target} type="button" onClick={() => go(target)} aria-current={navOf(screen) === target ? "page" : undefined} className={cn("nav-item", navOf(screen) === target && "is-active")}>
@@ -55,7 +55,7 @@ export function AppShell({ screen, children }: { screen: Screen; children: React
     </aside> : null}
     <div className="workspace">
       {!focus ? <header className="topbar">
-        <div className="mobile-brand"><LogoMark /><strong>开窍数学</strong></div>
+        <div className="mobile-brand"><LogoMark /><strong>全览数学</strong></div>
         <span className="desktop-context">小学数学 · 学习空间</span>
         <div className="topbar-actions"><HelpDialog /><GradePicker /><button type="button" className="icon-button" aria-label={muted ? "打开声音" : "关闭声音"} aria-pressed={!muted} onClick={() => { unlockAudio(); setMuted(!muted); }}>{muted ? <VolumeX size={19} /> : <Volume2 size={19} />}</button></div>
       </header> : null}

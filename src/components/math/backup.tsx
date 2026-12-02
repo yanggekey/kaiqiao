@@ -60,7 +60,7 @@ export function Backup() {
     if (!file) return;
     setReading(true); setPending(null); note("");
     try {
-      if (file.size > BACKUP_LIMIT) throw new Error("文件超过 2 MB，请选择开窍数学导出的 JSON 备份。");
+      if (file.size > BACKUP_LIMIT) throw new Error("文件超过 2 MB，请选择全览数学导出的 JSON 备份。");
       const parsed = readPracticeBackup(await file.text());
       setPending(parsed);
       if (parsed.ignored) note(`已忽略 ${parsed.ignored} 个未知存储键，不会写入本机。`);
@@ -70,7 +70,7 @@ export function Backup() {
   };
   return (
     <section className="surface-card mt-5" aria-labelledby="backup-title">
-      <a className="text-xs underline" href="mailto:hello@yanghat.cn?subject=%E5%BC%80%E7%AA%8D%E5%8F%8D%E9%A6%88">意见反馈：hello@yanghat.cn</a>
+      <a className="text-xs underline" href="mailto:hello@yanghat.cn?subject=%E5%85%A8%E8%A7%88%E6%95%B0%E5%AD%A6%E5%8F%8D%E9%A6%88">意见反馈：hello@yanghat.cn</a>
       <p className="text-xs leading-relaxed text-muted-foreground">不用注册，不收集个人信息；练习记录只保存在本机浏览器，换设备或清理浏览器数据前请先导出备份。默认不启用联网 AI；主动使用 AI 时会发送课堂内容、提问及相关错题作答，发送前会自动隐去疑似姓名、电话等，但仍请勿在提问中填写个人信息。自备接口会向所填服务商发送请求。</p>
       <h3 id="backup-title" className="flex items-center gap-2 text-[15px]"><ShieldCheck size={17} className="text-primary" />备份与恢复</h3>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">记录只在本机浏览器，建议定期导出备份。备份包含今日复习题目与到期日、练习、课堂记录、最近 60 天的每日题数，以及点数余额和充值订单。换设备或清理浏览器前，先保存一份。</p>
@@ -78,10 +78,10 @@ export function Backup() {
         <Button variant="secondary" className="text-xs" onClick={exportCurrent}><Download />导出备份</Button>
         <Button variant="outline" className="text-xs" disabled={reading} onClick={() => fileInput.current?.click()}><FolderOpen />{reading ? "正在读取…" : "导入备份"}</Button>
         {storageBlocked ? <Button variant="outline" onClick={() => {
-          try { downloadText(`开窍数学-原始复习存档-${todayStamp()}.json`, JSON.stringify({ content: localStorage.getItem(REVIEW_CONTENT_KEY), schedule: localStorage.getItem(REVIEW_SCHEDULE_KEY) }, null, 2), "application/json;charset=utf-8"); }
+          try { downloadText(`全览数学-原始复习存档-${todayStamp()}.json`, JSON.stringify({ content: localStorage.getItem(REVIEW_CONTENT_KEY), schedule: localStorage.getItem(REVIEW_SCHEDULE_KEY) }, null, 2), "application/json;charset=utf-8"); }
           catch { note("浏览器不允许读取复习存档。", true); }
         }}>下载原始复习存档</Button> : null}
-        {rawCopy ? <Button variant="outline" className="text-xs" onClick={() => { downloadText(`开窍数学-原始存档-${todayStamp()}.json`, rawCopy, "application/json;charset=utf-8"); note("已下载无法完整读取的原始存档，请保存好；需要修复时把它发给开发者。"); }}><Download />下载原始存档</Button> : null}
+        {rawCopy ? <Button variant="outline" className="text-xs" onClick={() => { downloadText(`全览数学-原始存档-${todayStamp()}.json`, rawCopy, "application/json;charset=utf-8"); note("已下载无法完整读取的原始存档，请保存好；需要修复时把它发给开发者。"); }}><Download />下载原始存档</Button> : null}
         <input ref={fileInput} aria-label="选择备份文件" className="hidden" type="file" accept=".json,application/json" disabled={reading} onChange={(e) => void onFile(e)} />
       </div>
       {pending ? (

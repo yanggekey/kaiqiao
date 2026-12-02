@@ -11,7 +11,7 @@ import { STORAGE_KEY } from '../site/www.yanghat.cn/topup-core.js';
 const root='site/www.yanghat.cn';
 const read=path=>readFile(`${root}/${path}`,'utf8');
 const manifest=JSON.parse(await read('manifest.webmanifest'));
-assert.deepEqual(Object.fromEntries(['name','short_name','start_url','scope','display','theme_color','background_color','lang'].map(k=>[k,manifest[k]])),{name:'开窍数学',short_name:'开窍数学',start_url:'/?practice=1',scope:'/',display:'standalone',theme_color:'#f7f6ef',background_color:'#f7f6ef',lang:'zh-CN'});
+assert.deepEqual(Object.fromEntries(['name','short_name','start_url','scope','display','theme_color','background_color','lang'].map(k=>[k,manifest[k]])),{name:'全览数学',short_name:'全览数学',start_url:'/?practice=1',scope:'/',display:'standalone',theme_color:'#f7f6ef',background_color:'#f7f6ef',lang:'zh-CN'});
 assert.equal(manifest.icons.length,3);
 for(const [file,size] of [['pwa-192.png',192],['pwa-512.png',512],['pwa-maskable-512.png',512],['apple-touch-icon.png',180]]){
   const png=await readFile(`${root}/assets/${file}`);

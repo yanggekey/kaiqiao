@@ -13,7 +13,7 @@ try {
     const meta = Object.fromEntries([...doc.head.querySelectorAll('meta[name], meta[property]')].map(node => [node.getAttribute('name') || node.getAttribute('property'), node.content]));
     return { title: doc.title, meta };
   }, html);
-  assert.equal(head.title, '开窍数学练习_小学1-6年级人教版跟练｜养习');
+  assert.equal(head.title, '全览数学练习_小学1-6年级人教版跟练｜养习');
   assert.ok(head.meta.description.length <= 80);
   for (const key of ['og:title', 'twitter:title']) assert.equal(head.meta[key], head.title);
   for (const key of ['og:description', 'twitter:description']) assert.equal(head.meta[key], head.meta.description);
