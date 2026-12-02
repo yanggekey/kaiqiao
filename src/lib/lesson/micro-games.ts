@@ -1,5 +1,5 @@
 /**
- * 微闯关小游戏（v0.24.0）：凑十配对、切分数。
+ * 微闯关小游戏（v0.24.0）：凑十配对、数位拼一拼、切分数。
  *
  * 每款每天最多玩 3 轮，每轮 3 道小任务，60 秒软计时：到点只说
  * 「做到这里就很好」，不判失败、不扣分。做完一轮按 3 道题走同一条
@@ -24,9 +24,9 @@ export const MICRO_GAME_ROUND_MS = MICRO_GAME_ROUND_SECONDS * 1000;
 /** 每天玩了几轮的存储键（独立于复习存档 save.ts）。 */
 export const MICRO_GAME_STORAGE_KEY = "kaiqiao-micro-games-v1";
 
-export type MicroGameId = "make-ten-pair" | "cut-fraction";
+export type MicroGameId = "make-ten-pair" | "place-value" | "cut-fraction";
 
-export const MICRO_GAME_IDS: MicroGameId[] = ["make-ten-pair", "cut-fraction"];
+export const MICRO_GAME_IDS: MicroGameId[] = ["make-ten-pair", "place-value", "cut-fraction"];
 
 export type MicroGameMeta = {
   id: MicroGameId;
@@ -44,6 +44,12 @@ export const MICRO_GAMES: Record<MicroGameId, MicroGameMeta> = {
     title: "凑十配对",
     intro: "把圆片拖进十格框，凑满 10。",
     topicIds: ["own_g1_032", "own_g1_033", "own_g1_034"],
+  },
+  "place-value": {
+    id: "place-value",
+    title: "数位拼一拼",
+    intro: "看百位、十位和个位，选出它们组成的数。",
+    topicIds: ["own_g2_065"],
   },
   "cut-fraction": {
     id: "cut-fraction",
@@ -165,8 +171,35 @@ export function newFractionTasks(rng: Rng): FractionTask[] {
   ];
 }
 
-export function newMicroGameTasks(gameId: MicroGameId, rng: Rng): MakeTenTask[] | FractionTask[] {
-  return gameId === "make-ten-pair" ? newMakeTenTasks(rng) : newFractionTasks(rng);
+export type PlaceValueTask = {
+  kind: "place";
+  digits: [number, number, number];
+  answer: number;
+  options: number[];
+};
+
+/** 一轮分别练习没有 0、中间有 0 和末尾有 0 的三位数。 */
+export function newPlaceValueTasks(rng: Rng): PlaceValueTask[] {
+  return [null, 1, 2].map((zero) => {
+    const [a, b, c] = rng.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    const tens = zero === 1 ? 0 : b;
+    const ones = zero === 2 ? 0 : c;
+    const answer = a * 100 + tens * 10 + ones;
+    return {
+      kind: "place",
+      digits: [a, tens, ones],
+      answer,
+      options: rng.shuffle([answer, a * 100 + ones * 10 + tens, (tens || ones) * 100 + a * 10]),
+    };
+  });
+}
+
+export function newMicroGameTasks(gameId: MicroGameId, rng: Rng) {
+  switch (gameId) {
+    case "make-ten-pair": return newMakeTenTasks(rng);
+    case "place-value": return newPlaceValueTasks(rng);
+    case "cut-fraction": return newFractionTasks(rng);
+  }
 }
 
 // ———————————— 60 秒软计时 ————————————

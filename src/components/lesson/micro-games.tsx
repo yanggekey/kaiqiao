@@ -1,5 +1,5 @@
 /**
- * 微闯关小游戏面板（v0.24.0）：凑十配对、切分数。
+ * 微闯关小游戏面板（凑十配对、数位拼一拼、切分数。
  *
  * 复用已有演示与交互，不从零重写：
  * - 凑十配对：复用 demos.ts 的 makeTen() 算式和 MakeTenStage 的十格框
@@ -14,10 +14,11 @@
  * 郑州全览文化传媒有限公司 保留所有权利（All Rights Reserved）
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Gamepad2, Grid3x3, Layers3, PieChart, X } from "lucide-react";
 import { fraction, makeTen } from "@/lib/lesson/demos";
 import {
   MICRO_GAMES,
+  MICRO_GAME_IDS,
   MICRO_GAME_ROUND_MS,
   gameForTopic,
   loadMicroGameRounds,
@@ -32,14 +33,16 @@ import {
   type MakeTenTask,
   type MicroGameId,
   type MicroGameRounds,
+  type PlaceValueTask,
 } from "@/lib/lesson/micro-games";
 import { lanternView } from "@/lib/math/lantern";
 import { todayStamp } from "@/lib/math/progress";
 import { randomRng } from "@/lib/math/rng";
 import { shouldPublishTimer } from "@/lib/math/timer";
 import { safeLocalStorage } from "@/lib/safe-storage";
+import { TopicPractice, recordTopicPractice } from "./topic-practice";
 import { hasTopicQuestions } from "@/lib/lesson/taxonomy-questions";
-import type { TaxonomyTopic } from "@/lib/lesson/taxonomy";
+import { topicById, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
 import { useMath } from "@/store/math";
 import { useSvgDrag } from "./svg-drag";
 
@@ -58,7 +61,7 @@ type Phase = "ready" | "playing" | "done" | "timeup";
 export function MicroGamePanel({ topic, onClose, onPractice }: { topic: TaxonomyTopic; onClose: () => void; onPractice: (t: TaxonomyTopic) => void }) {
   const gameId: MicroGameId | null = gameForTopic(topic.id);
   const meta = gameId ? MICRO_GAMES[gameId] : null;
-  const [today] = useState(() => todayStamp());
+  const today = todayStamp();
   const [rounds, setRounds] = useState<MicroGameRounds>(() => loadMicroGameRounds(safeLocalStorage(), today));
   const [phase, setPhase] = useState<Phase>("ready");
   const [roundNonce, setRoundNonce] = useState(0);
@@ -85,15 +88,20 @@ export function MicroGamePanel({ topic, onClose, onPractice }: { topic: Taxonomy
   if (!gameId || !meta) return null;
 
   const startRound = () => {
-    const next = recordRoundPlayed(rounds, gameId, today);
+    const stamp = todayStamp();
+    const storage = safeLocalStorage();
+    const latest = storage ? loadMicroGameRounds(storage, stamp) : rounds;
+    if (!roundsLeftToday(latest, gameId, stamp)) { setRounds(latest); return; }
+    const next = recordRoundPlayed(latest, gameId, stamp);
     setRounds(next);
-    saveMicroGameRounds(safeLocalStorage(), next);
+    saveMicroGameRounds(storage, next);
     setTaskIndex(0);
     setStartedAt(Date.now());
     setRemainMs(MICRO_GAME_ROUND_MS);
     setPhase("playing");
   };
   const nextTask = () => {
+    if (microGameRemainMs(startedAt, Date.now()) <= 0) { setPhase("timeup"); return; }
     if (taskIndex + 1 >= tasks.length) {
       recordMicroGameRound({ ms: Math.max(0, Date.now() - startedAt) });
       setPhase("done");
@@ -126,6 +134,7 @@ export function MicroGamePanel({ topic, onClose, onPractice }: { topic: Taxonomy
       {gameId === "make-ten-pair" && task.kind === "make-ten"
         ? <MakeTenBoard key={`${roundNonce}-${taskIndex}`} task={task} onDone={nextTask} />
         : null}
+      {task.kind === "place" && <PlaceValueBoard key={`${roundNonce}-${taskIndex}`} task={task} onDone={nextTask} />}
       {gameId === "cut-fraction" && (task.kind === "cut" || task.kind === "compare")
         ? <FractionBoard key={`${roundNonce}-${taskIndex}`} task={task} onDone={nextTask} />
         : null}
@@ -150,6 +159,67 @@ export function MicroGamePanel({ topic, onClose, onPractice }: { topic: Taxonomy
       </div>
     </> : null}
   </section>;
+}
+
+const gameIcons = { "make-ten-pair": Grid3x3, "place-value": Layers3, "cut-fraction": PieChart };
+
+export function MicroGameRoom() {
+  const [active, setActive] = useState<TaxonomyTopic | null>(null);
+  const [practice, setPractice] = useState(false);
+  const back = useRef<HTMLButtonElement>(null);
+  const lastGame = useRef<MicroGameId | null>(null);
+  const room = useRef<HTMLElement>(null);
+  const stamp = todayStamp();
+  useEffect(() => {
+    if (active) back.current?.focus();
+    else if (lastGame.current) room.current?.querySelector<HTMLButtonElement>(`[data-game="${lastGame.current}"]`)?.focus();
+  }, [active, practice]);
+  if (active) return <div className="bank-focus">
+    <button ref={back} type="button" className="bank-back" onClick={() => { setActive(null); setPractice(false); }}><ArrowLeft size={17} />返回小游戏</button>
+    {practice
+      ? <TopicPractice topicId={active.id} topicName={active.name} onClose={() => setActive(null)} onRecord={recordTopicPractice} />
+      : <MicroGamePanel key={active.id} topic={active} onClose={() => setActive(null)} onPractice={() => setPractice(true)} />}
+  </div>;
+  return <section ref={room} aria-label="数学小游戏" className="game-room">
+    <p className="bank-muted"><Gamepad2 size={17} aria-hidden="true" />每轮 3 题，完成后计入小灯笼。</p>
+    <ul className="game-room-grid">
+      {MICRO_GAME_IDS.map(id => {
+        const meta = MICRO_GAMES[id];
+        const topic = topicById(meta.topicIds[0]);
+        if (!topic) return null;
+        const Icon = gameIcons[id];
+        const left = roundsLeftToday(loadMicroGameRounds(safeLocalStorage(), stamp), id, stamp);
+        return <li key={id}><button type="button" className="game-room-card" data-game={id} onClick={() => { lastGame.current = id; setPractice(false); setActive(topic); }}>
+          <span className="game-room-art" aria-hidden="true"><Icon size={36} strokeWidth={1.6} /></span>
+          <span className="game-room-copy"><strong>{meta.title}</strong><span>{meta.intro}</span><small>{["","一","二","三","四","五","六"][topic.grade]}年级 · 今日剩 {left} 轮</small></span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </button></li>;
+      })}
+    </ul>
+  </section>;
+}
+
+function PlaceValueBoard({ task, onDone }: { task: PlaceValueTask; onDone: () => void }) {
+  const [selection, setSelection] = useState<number | null>(null);
+  const solved = selection === task.answer;
+  return <div className="place-game">
+    <p className="quiz-prompt">这三个数位合起来是多少？</p>
+    <div className="place-columns" aria-label="数位表">
+      {task.digits.map((digit, index) => <div key={index}>
+        <strong>{["百位", "十位", "个位"][index]}</strong>
+        <span className="place-count">{digit}</span>
+        <span className={`place-blocks place-blocks--${index}`} aria-hidden="true">
+          {Array.from({ length: digit }, (_, i) => <i key={i} />)}
+          {!digit && <span>—</span>}
+        </span>
+      </div>)}
+    </div>
+    <div className="place-options" aria-label="选一个答案">
+      {task.options.map(value => <button key={value} type="button" aria-pressed={selection === value} disabled={solved} onClick={() => setSelection(value)}>{value}</button>)}
+    </div>
+    <p className="place-feedback" role="status">{solved ? `${task.digits[0] * 100} + ${task.digits[1] * 10} + ${task.digits[2]} = ${task.answer}` : selection !== null ? "再对一对百位、十位、个位。没有方块的那一位写 0。" : ""}</p>
+    {solved && <button type="button" className="topic-practice-btn" onClick={onDone}>下一题</button>}
+  </div>;
 }
 
 /** 点按几乎没移动就松开，算一次点按（点圆片也能放进框里）。 */
@@ -210,7 +280,10 @@ function MakeTenBoard({ task, onDone }: { task: MakeTenTask; onDone: () => void 
     {!done ? <text x="220" y="228" textAnchor="middle" className="stage-label">已经放了 {placed} 个</text> : null}
     {done ? <text x="220" y="186" textAnchor="middle" className="stage-result">{task.a} 加 {task.need}，正好凑成 10！{r.expr}</text> : null}
   </svg>
-  {done ? <div className="micro-game-actions"><button type="button" className="topic-practice-btn" onClick={onDone}>下一题</button></div> : null}
+  <div className="micro-game-actions">{done
+    ? <button type="button" className="topic-practice-btn" onClick={onDone}>下一题</button>
+    : <button type="button" className="topic-practice-btn" onClick={() => setPlaced(n => Math.min(task.need, n + 1))}>放入 1 枚圆片</button>}
+  </div>
   </figure>;
 }
 
@@ -271,6 +344,7 @@ function CutBoard({ task, onDone }: { task: FractionCutTask; onDone: () => void 
   );
   return <figure className="stage"><svg viewBox="0 0 440 230" role="img" aria-label={`把蛋糕平均切成 ${task.parts} 块，拿 1 块放到盘子里`} {...handlers}>
     <text x="220" y="26" textAnchor="middle" className="stage-hint">把蛋糕平均切成 {task.parts} 块，拿 1 块放到盘子里。</text>
+    <circle cx={plate.x} cy={plate.y} r={plate.r} fill={C.paper} stroke={C.ink} strokeWidth="2" strokeDasharray="6 4" />
     {Array.from({ length: task.parts }, (_, i) => {
       const c = sliceCentroid(cx, cy, R, task.parts, i);
       if (done && placed === i) {
@@ -283,12 +357,14 @@ function CutBoard({ task, onDone }: { task: FractionCutTask; onDone: () => void 
         onPointerDown={() => { active.current = i; }} />;
     })}
     {drag ? (() => { const c = sliceCentroid(cx, cy, R, task.parts, drag.i); return <path d={slicePath(cx, cy, R, task.parts, drag.i)} fill={C.gold} stroke={C.ink} strokeWidth="1.5" transform={`translate(${drag.x - c.x} ${drag.y - c.y})`} />; })() : null}
-    <circle cx={plate.x} cy={plate.y} r={plate.r} fill={C.paper} stroke={C.ink} strokeWidth="2" strokeDasharray="6 4" />
     <text x={plate.x} y={plate.y + plate.r + 18} textAnchor="middle" className="stage-label">盘子</text>
     {selected !== null && !done ? <text x="220" y="212" textAnchor="middle" className="stage-hint">点一下盘子，把这块放上去。</text> : null}
     {done ? <text x="220" y="212" textAnchor="middle" className="stage-result">这就是 {r.text}！一块蛋糕的 {r.text}。</text> : null}
   </svg>
-  {done ? <div className="micro-game-actions"><button type="button" className="topic-practice-btn" onClick={onDone}>下一题</button></div> : null}
+  <div className="micro-game-actions">{done
+    ? <button type="button" className="topic-practice-btn" onClick={onDone}>下一题</button>
+    : <button type="button" className="topic-practice-btn" onClick={() => setPlaced(selected ?? 0)}>把 1 块放到盘子</button>}
+  </div>
   </figure>;
 }
 

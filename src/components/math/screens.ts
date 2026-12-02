@@ -7,3 +7,5 @@ import { lazy } from "react";
 
 export const Classroom = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.Classroom })));
 export const TaxonomyBank = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.TaxonomyBank })));
+
+export const MicroGameRoom = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.MicroGameRoom })));

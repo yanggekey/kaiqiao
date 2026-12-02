@@ -62,7 +62,8 @@ try {
   await app.getByRole('button', { name: '题库', exact: true }).click();
   assert.equal(await app.locator('#grade').inputValue(), '5');
   await app.getByRole('heading', { name: '题库与闯关', exact: true }).waitFor();
-  const titles = (await app.locator('h1,h2,h3').allTextContents()).slice(1);
+  await app.getByRole('button', { name: '按知识点练', exact: true }).click();
+  const titles = await app.locator('.bank-module strong').allTextContents();
   assert.deepEqual(titles, CHAPTERS.filter(c => c.grade === 5).map(c => c.name));
   console.log('五年级题库:', titles);
   await page.screenshot({ animations: 'disabled', path: 'reports/fix3-shots/grade5-bank.png' });

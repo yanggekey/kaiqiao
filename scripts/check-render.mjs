@@ -59,13 +59,14 @@ try {
   useMath.getState().go('report'); render('知识单元学习记录');
   Object.assign(initial,useMath.getState());
   assert.ok(renderToString(createElement(UnitProgress)).includes('导出家长建议'));
-  const { chaptersOfGrade } = await server.ssrLoadModule('/src/lib/math/chapters.ts');
   for (const grade of [1,2,4,5,6]) {
     useMath.getState().setGrade(grade); useMath.getState().go('map');
     const html=render('按知识点练');
     assert.ok(html.includes('计算专练'), '题库页应有计算专练入口');
-    for (const chapter of chaptersOfGrade(grade)) assert.ok(html.includes(chapter.name), chapter.id);
-    assert.equal((html.match(/class="unit-card"/g)??[]).length,chaptersOfGrade(grade).length);
+    assert.ok(html.includes('搜索图谱单元或知识点'), '题库默认显示图谱搜索');
+    assert.ok(html.includes('小游戏'), '题库页应有小游戏入口');
+    assert.ok(html.includes('aria-expanded="false"'), '单元默认收起');
+    assert.ok(!html.includes('class="bank-topic"'), '收起的单元不渲染题目入口');
   }
   const { Keypad } = await server.ssrLoadModule('/src/components/math/keypad.tsx');
   for (const [kind, value, enabled] of [['int', '', false], ['int', '0', true], ['dec', '0.5', true], ['remainder', '7余', false], ['remainder', '7余2', true]]) {

@@ -44,13 +44,12 @@ export function AppShell({ screen, children }: { screen: Screen; children: React
   return <div className={cn("app-shell", focus && "app-shell--focus")}>
     {!focus ? <aside className="sidebar">
       <div className="brand"><LogoMark /><div><strong>全览数学</strong><span>每天一点，慢慢开窍</span></div></div>
-      <p className="nav-caption">我的学习</p>
       <nav className="main-nav" aria-label="主导航">
         {NAV.map(({ screen: target, label, icon: Icon }) => <button key={target} type="button" onClick={() => go(target)} aria-current={navOf(screen) === target ? "page" : undefined} className={cn("nav-item", navOf(screen) === target && "is-active")}>
           <Icon size={20} /><span>{label}</span>{target === "review" && wrongCount > 0 ? <b className="nav-count">{wrongCount}</b> : null}
         </button>)}
       </nav>
-      <div className="sidebar-note"><Mascot /><p>不用一下子全会，<br />每次弄懂一点就很好。</p></div>
+      <div className="sidebar-note" aria-hidden="true"><Mascot /></div>
       <div className="local-note"><ShieldCheck size={16} /><span>进度保存在当前浏览器</span></div>
     </aside> : null}
     <div className="workspace">

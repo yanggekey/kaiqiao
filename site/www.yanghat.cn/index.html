@@ -35,7 +35,7 @@
       });
       window.__kaiqiaoSrc = "/app/" + (inner.toString() ? "?" + inner.toString() : "") + location.hash;
       // 练习应用的入口脚本和样式先并行下载，不等本页样式表；文件名由 scripts/sync-app-to-site.mjs 构建时写入。
-      var APP_ENTRY = ["/app/assets/index-DOjlSFNw.js","/app/assets/index-DcRmzitD.css"];
+      var APP_ENTRY = ["/app/assets/index-yBz1WxRs.js","/app/assets/index-DKnjsVtL.css"];
       APP_ENTRY.forEach(function (href) {
         var link = document.createElement("link");
         link.rel = "preload";
@@ -52,7 +52,7 @@
     html.is-practice #practice-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f7f6ef; }
   </style>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261030">
+  <link rel="stylesheet" href="styles.css?v=20261203">
   <script src="app.js?v=20261030" defer></script>
 <link rel="stylesheet" href="/pelican.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="全览数学"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script type="module" src="/install.js"></script>  <script type="application/ld+json" id="faq-schema">
 {
@@ -107,13 +107,13 @@
 
   <header class="site-header" id="top">
     <nav class="container navigation" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="养习 YANGHAT，回到首页顶部">
+      <a class="brand" href="#top" aria-label="全览数学，回到首页顶部">
         <img src="assets/brand.svg" width="39" height="39" alt="">
-        <span class="brand-name">养习<span class="brand-english">YANGHAT</span></span>
+        <span class="brand-name">全览数学</span>
       </a>
       <div class="nav-desktop">
         <a href="#video">动画演示</a>
-        <a href="#lessons">看一眼</a>
+        <a href="#lessons">互动课堂</a>
         <a href="#kaiqiao">认识全览数学</a>
         <a href="#questions">常见问题</a>
       </div>
@@ -122,7 +122,7 @@
     </nav>
     <div class="mobile-menu container" id="mobile-menu" hidden>
       <a href="#video">动画演示 <span aria-hidden="true">01</span></a>
-      <a href="#lessons">看一眼 <span aria-hidden="true">02</span></a>
+      <a href="#lessons">互动课堂 <span aria-hidden="true">02</span></a>
       <a href="#kaiqiao">认识全览数学 <span aria-hidden="true">03</span></a>
       <a href="#questions">常见问题 <span aria-hidden="true">04</span></a>
     </div>
@@ -145,7 +145,7 @@
   </g>
   <g class="pelican-stars" fill="#b07827" stroke="none"><path d="m14 22 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m83 67 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
 </svg>
-</span>        <h1 id="hero-title">不急着学会，<br>先让<span class="underlined">理解发生。</span></h1>
+</span>        <h1 id="hero-title">每天一点，<br>把数学<span class="underlined">想明白。</span></h1>
         <p class="hero-description">小学数学 1–6 年级，选题练习、互动讲解、错题复习。</p>
         <div class="hero-actions">
           <a class="button button-primary" data-primary-cta href="/?practice=1">进入全览数学 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -155,19 +155,11 @@
         <nav class="grade-links" aria-label="选择练习年级"><a data-grade="1" href="/?practice=1&amp;grade=1">一年级</a><a data-grade="2" href="/?practice=1&amp;grade=2">二年级</a><a data-grade="3" href="/?practice=1&amp;grade=3">三年级</a><a data-grade="4" href="/?practice=1&amp;grade=4">四年级</a><a data-grade="5" href="/?practice=1&amp;grade=5">五年级</a><a data-grade="6" href="/?practice=1&amp;grade=6">六年级</a></nav>
         <nav class="grade-directory-links" aria-label="浏览年级目录">浏览目录：<a href="/grade/1/">一年级目录</a><a href="/grade/2/">二年级目录</a><a href="/grade/3/">三年级目录</a><a href="/grade/4/">四年级目录</a><a href="/grade/5/">五年级目录</a><a href="/grade/6/">六年级目录</a></nav>
       </div>
-    </section>
-
-    <section class="lessons container" id="lessons" aria-labelledby="lessons-title">
-      <div class="lessons-head">
-        <p class="section-kicker">全览数学 · 互动课堂 <span class="kicker-line" aria-hidden="true"></span></p>
-        <h2 id="lessons-title">看一眼</h2>
-        <p class="section-description">每节课都有分步讲解、能动手的演示和几道随堂小练习，参考人教版、教科版目录编排，请以孩子手中的课本为准。互动课先理解，再动手、做随堂练习；练习和错题本用来巩固。</p>
-      </div>
       <div class="hero-visual">
         <div class="math-paper" role="group" aria-labelledby="demo-title">
-          <div class="paper-heading"><span><span class="paper-dot" aria-hidden="true"></span> 今日的一点开窍</span><span class="demo-label">理解示例</span></div>
+          <div class="paper-heading"><span><span class="paper-dot" aria-hidden="true"></span> 小学数学</span><span class="demo-label">凑十法</span></div>
           <div class="math-body">
-            <p class="math-prompt" id="demo-title">把数字，变成看得见的理解。</p>
+            <p class="math-prompt" id="demo-title">8 加 5，怎么算？</p>
             <div class="equation" role="img" aria-label="8 加 5 等于多少"><span>8</span><span class="math-symbol">+</span><span>5</span><span class="math-symbol">=</span><span class="answer" id="demo-answer">?</span></div>
             <div class="counting-illustration">
               <svg id="counting-demo" viewBox="0 0 384 156" role="img" aria-labelledby="counting-title counting-description">
@@ -186,8 +178,16 @@
             <noscript><p class="no-script-note">把 5 拆成 2 和 3，8 + 2 = 10，10 + 3 = 13。</p></noscript>
             <button class="demo-next" id="demo-next" type="button" hidden><span id="demo-button-label">看一看，怎么想</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
-          <div class="paper-footer"><span>答案之外，还有理解的过程。</span><span class="demo-progress" id="demo-progress" role="img" aria-label="示例第 1 步，共 3 步"><i class="is-active"></i><i></i><i></i></span></div>
+          <div class="paper-footer"><span>凑十互动示例</span><span class="demo-progress" id="demo-progress" role="img" aria-label="示例第 1 步，共 3 步"><i class="is-active"></i><i></i><i></i></span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="lessons container" id="lessons" aria-labelledby="lessons-title">
+      <div class="lessons-head">
+        <p class="section-kicker">全览数学 · 互动课堂 <span class="kicker-line" aria-hidden="true"></span></p>
+        <h2 id="lessons-title">互动课堂</h2>
+        <p class="section-description">每节课都有分步讲解、能动手的演示和几道随堂小练习，参考人教版、教科版目录编排，请以孩子手中的课本为准。互动课先理解，再动手、做随堂练习；练习和错题本用来巩固。</p>
       </div>
       <ul class="lesson-grid" role="list">
         <li class="lesson-card">
@@ -229,7 +229,7 @@
       </div>
       <div class="product-panel">
         <div class="product-panel-top">
-          <div><p class="tiny-label">MEET QUANLAN</p><h3>全览数学<span>小学数学练习</span></h3><p>每一次思考，都在点亮一点什么。</p></div>
+          <div><h3>全览数学<span>小学数学练习</span></h3><p>每一次思考，都在点亮一点什么。</p></div>
           <img class="lantern" src="assets/lantern.svg" width="128" height="134" alt="微笑的小灯笼，全览数学的学习伙伴" loading="lazy">
         </div>
         <ol class="feature-list">

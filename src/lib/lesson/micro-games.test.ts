@@ -14,6 +14,7 @@ import {
   microGameTimeUp,
   newFractionTasks,
   newMakeTenTasks,
+  newPlaceValueTasks,
   parseMicroGameRounds,
   recordRoundPlayed,
   roundsLeftToday,
@@ -126,6 +127,23 @@ describe("微闯关：每轮 3 道小任务", () => {
         seen.add(t.a);
       }
     }
+  });
+  it("数位拼一拼：三种零的位置、答案唯一、选项不重复", () => {
+    for (let seed = 0; seed < 100; seed++) {
+      const tasks = newPlaceValueTasks(mulberry32(seed));
+      assert.equal(tasks.length, 3);
+      assert.deepEqual(tasks.map(task => task.digits.indexOf(0)), [-1, 1, 2]);
+      for (const task of tasks) {
+        const [hundreds, tens, ones] = task.digits;
+        assert.equal(task.answer, 100 * hundreds + 10 * tens + ones);
+        assert.equal(new Set(task.options).size, 3);
+        assert.ok(task.options.every(n => n >= 100 && n < 1000));
+        assert.equal(task.options.filter(n => n === task.answer).length, 1);
+      }
+    }
+    assert.equal(gameForTopic("own_g2_065"), "place-value");
+    const saved = { date: "2026-12-03", rounds: { "place-value": 2 } };
+    assert.deepEqual(parseMicroGameRounds(saved), saved);
   });
   it("切分数：先切 1/2，再切 1/几，最后比大小；比大小两边不一样大", () => {
     for (let seed = 0; seed < 20; seed += 1) {

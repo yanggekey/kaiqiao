@@ -6,9 +6,9 @@ import { loadClassLog, type ClassLog } from "@/lib/lesson/class-log";
 import { loadActivity, weekSummary, type Activity } from "@/lib/activity";
 import type { DemoId } from "@/lib/lesson/demos";
 import { UnitProgress } from "./learning";
-import { TaxonomyBank } from "./screens";
+import { MicroGameRoom, TaxonomyBank } from "./screens";
 import { CalcDrill } from "@/components/lesson/calc-drill";
-import { ArrowRight, BookOpen, FlaskConical, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Calculator, Gamepad2, LibraryBig, ListChecks, BookOpen, FlaskConical, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS, GRADE_LABEL, LEVELS_PER_CHAPTER, chapterById, chaptersOfGrade } from "@/lib/math/chapters";
 import { unlockAudio, playTap } from "@/lib/math/audio";
@@ -162,22 +162,50 @@ function ModeCard({ icon: Icon, tone, title, description, onClick }: { icon: Luc
   return <button type="button" className="mode-card" onClick={onClick}><span className={`mode-icon tone-${tone}`}><Icon size={23} /></span><div><h3>{title}</h3><p>{description}</p></div><ChevronRight size={17} className="mode-arrow" /></button>;
 }
 
+const bankModes = [
+  { id: "taxonomy", label: "图谱题库", icon: LibraryBig },
+  { id: "topic", label: "按知识点练", icon: ListChecks },
+  { id: "calc", label: "计算专练", icon: Calculator },
+  { id: "games", label: "小游戏", icon: Gamepad2 },
+  { id: "journey", label: "闯关路线", icon: MapIcon },
+] as const;
+
 export function Map() {
   const s = useMath();
-  const [mode,setMode]=useState<"topic"|"journey"|"taxonomy"|"calc">("topic");
+  const [mode, setMode] = useState<(typeof bankModes)[number]["id"]>("taxonomy");
   const [advanced,setAdvanced]=useState(false);
   const [query,setQuery]=useState("");
   const chapters=chaptersOfGrade(s.selectedGrade).filter(c=>`${c.name}${c.blurb}`.includes(query.trim()));
   const next = nextCampaign(s.stars, s.selectedGrade);
-  return <div className="page-enter">
-    <PageHeading eyebrow={`${GRADE_LABEL[s.selectedGrade]} · 我的学习路线`} title="题库与闯关" description="选一个今天想练的知识点。每组 8 题，答错会追加同类题帮你巩固。" action={<span className="star-total"><Star size={19} />{chaptersOfGrade(s.selectedGrade).reduce((sum, c) => sum + chapterStarSum(s.stars, c.id), 0)} 星</span>} />
-    <div className="bank-toolbar"><div className="theme-tabs" aria-label="练习方式"><button type="button" aria-pressed={mode==="topic"} onClick={()=>setMode("topic")}>按知识点练</button><button type="button" aria-pressed={mode==="journey"} onClick={()=>setMode("journey")}>闯关路线</button><button type="button" aria-pressed={mode==="taxonomy"} onClick={()=>setMode("taxonomy")}>图谱题库</button><button type="button" aria-pressed={mode==="calc"} onClick={()=>setMode("calc")}>计算专练</button></div><span className="soft-badge">{mode==="taxonomy"?`${GRADE_LABEL[s.selectedGrade]} · 图谱知识点`:mode==="calc"?`${GRADE_LABEL[s.selectedGrade]} · 计算专练`:`${GRADE_LABEL[s.selectedGrade]} · ${chaptersOfGrade(s.selectedGrade).length} 个模块`}</span></div>
-    {mode==="calc"?<CalcDrill key={s.selectedGrade} grade={s.selectedGrade} />:mode==="taxonomy"?<Suspense fallback={<p className="gentle-note">正在加载图谱题库…</p>}><TaxonomyBank key={s.selectedGrade} grade={s.selectedGrade} /></Suspense>:mode==="topic"?<>
-      <div className="bank-filters"><label className="learning-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索本年级题库" value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜知识点或题型…"/></label><div className="theme-tabs" aria-label="练习层次"><button type="button" aria-pressed={!advanced} onClick={()=>setAdvanced(false)}>基础一组</button><button type="button" aria-pressed={advanced} onClick={()=>setAdvanced(true)}>进阶一组</button></div></div>
-      <div className="unit-grid">{chapters.map((chapter,index)=><button type="button" className="unit-card" key={chapter.id} onClick={()=>s.startTopic(chapter.id,advanced)}><div><span className="unit-number">{String(index+1).padStart(2,"0")}</span>{["上册","下册","上·下","选学拓展"].includes(chapter.term)?<small>{chapter.term}</small>:null}</div><h2>{chapter.name}</h2><p>{chapter.blurb}</p><footer><span>{advanced?"进阶":"基础"} · 练 8 题</span><ArrowRight size={17}/></footer></button>)}</div>
-      {!chapters.length?<p className="gentle-note">没找到相关知识点，换个关键词试试，比如“乘法”“面积”。</p>:null}
-      <p className="gentle-note">按知识点练不用解锁，会计入学情，但不拿闯关星星。题目均为原创，并非教材逐课同步。</p>
-    </>:<>
+  return <div className="page-enter bank-page">
+    <header className="bank-header">
+      <div><h1>题库与闯关</h1><p>{GRADE_LABEL[s.selectedGrade]}</p></div>
+      <span className="bank-mark" aria-hidden="true"><LibraryBig size={34} strokeWidth={1.5} /></span>
+    </header>
+    <div className="bank-modes" role="group" aria-label="练习方式">
+      {bankModes.map(({id, label, icon: Icon}) =>
+        <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}><Icon size={17} aria-hidden="true" />{label}</button>
+      )}
+    </div>
+    {mode === "calc" ? <CalcDrill key={s.selectedGrade} grade={s.selectedGrade} /> : mode === "taxonomy" || mode === "games" ?
+      <Suspense fallback={<p className="bank-muted" role="status">正在加载…</p>}>
+        {mode === "taxonomy" ? <TaxonomyBank key={s.selectedGrade} grade={s.selectedGrade} /> : <MicroGameRoom />}
+      </Suspense> : mode === "topic" ? <>
+      <div className="bank-filter-strip">
+        <label className="bank-search"><Search size={19} aria-hidden="true" /><input type="search" aria-label="搜索本年级题库" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜知识点或题型" /></label>
+        <select className="bank-select" aria-label="练习层次" value={advanced ? "advanced" : "basic"} onChange={e => setAdvanced(e.target.value === "advanced")}>
+          <option value="basic">基础组</option><option value="advanced">进阶组</option>
+        </select>
+      </div>
+      <div className="bank-list-caption"><h2>练习模块</h2><span role="status">{chapters.length} 项 · 每组 8 题</span></div>
+      <ul className="bank-module-list">{chapters.map(chapter => <li key={chapter.id}>
+        <button type="button" className="bank-module" onClick={() => s.startTopic(chapter.id, advanced)}>
+          <span><strong>{chapter.name}</strong><small>{chapter.blurb}</small></span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      </li>)}</ul>
+      {!chapters.length && <p className="bank-empty">没有匹配的练习，试试「乘法」或「面积」。</p>}
+    </> : <>
     <p className="gentle-note">每章通过 3 关，就能解锁下一章。</p>
     <ol className="chapter-grid">{chaptersOfGrade(s.selectedGrade).map((chapter, index) => {
       const open = isChapterUnlocked(s.stars, chapter.id);

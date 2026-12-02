@@ -42,3 +42,32 @@ main>section+section{border-top:1px solid var(--line)}.lessons,.product-section,
 .promo-stage .scene{opacity:0;transition:opacity .45s ease}.promo-stage .scene.is-current,.promo-stage:not(.is-live) .scene-end{opacity:1}.promo-svg [class*="a-"]{transform-box:fill-box}.promo-svg .a-pop,.promo-svg .a-ripple{transform-origin:center}.promo-svg .a-grow-x{transform-origin:left center}.promo-svg .a-grow-y{transform-origin:center top}.promo-svg .a-out{opacity:0}.promo-svg .a-draw{stroke-dasharray:1 1}
 .is-live:not(.is-static) .is-current .a-up{animation:p-up .6s cubic-bezier(.2,.7,.3,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-up.a-float{animation:p-up .6s cubic-bezier(.2,.7,.3,1) both,p-float 2.4s ease-in-out .6s infinite alternate}.is-live:not(.is-static) .is-current .a-fade{animation:p-fade .5s ease var(--d,0s) both}.is-live:not(.is-static) .is-current .a-pop{animation:p-pop .45s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-out{animation:p-out .25s ease var(--d,0s) both}.is-live:not(.is-static) .is-current .a-grow-x{animation:p-gx .9s cubic-bezier(.4,0,.2,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-grow-y{animation:p-gy .9s cubic-bezier(.4,0,.2,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-lift{animation:p-lift .8s cubic-bezier(.5,0,.3,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-draw{animation:p-draw .6s ease var(--d,0s) both}.is-live:not(.is-static) .is-current .a-point{animation:p-point .9s cubic-bezier(.4,0,.2,1) var(--d,0s) both}.is-live:not(.is-static) .is-current .a-ripple{animation:p-ripple .8s ease-out var(--d,0s) both}.promo-stage.is-paused .is-current,.promo-stage.is-paused .is-current *{animation-play-state:paused!important}
 @keyframes p-up{from{opacity:0;transform:translateY(14px)}}@keyframes p-fade{from{opacity:0}}@keyframes p-pop{from{opacity:0;transform:scale(.6)}}@keyframes p-out{from{opacity:1}to{opacity:0}}@keyframes p-gx{from{transform:scaleX(var(--from,0))}}@keyframes p-gy{from{transform:scaleY(0)}}@keyframes p-lift{from{transform:translateY(102px)}}@keyframes p-draw{from{stroke-dashoffset:1}}@keyframes p-point{from{opacity:0;transform:translate(110px,200px)}}@keyframes p-ripple{0%{opacity:.6;transform:scale(.5)}to{opacity:0;transform:scale(1.5)}}@keyframes p-float{to{transform:translateY(-8px)}}
+
+/* 练习入口和可操作的凑十示例共用首屏。 */
+.site-header{background:#fffefa}
+.navigation .brand-name{font:700 20px/1.35 var(--sans);letter-spacing:.01em}
+.nav-practice{border-radius:999px}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);
+  align-items:center;min-height:0;padding-block:clamp(42px,7vw,98px);
+}
+.hero .hero-copy>.pelican{display:none}
+.hero h1{font-weight:700;font-size:clamp(42px,5.35vw,72px);line-height:1.22;color:#173e31}
+.hero .underlined{border:0;background:linear-gradient(transparent 81%,#edcf8e 81%,#edcf8e 95%,transparent 95%)}
+.hero .hero-description{max-width:340px}
+.hero .hero-visual{width:100%;min-width:0;margin:0}
+.hero .math-paper{max-width:none;transform:none;border-radius:24px;box-shadow:0 12px 40px #234b3410,0 2px 5px #234b3408;background:#fffefa}
+.hero .paper-heading{background:#edf3e8;border-radius:24px 24px 0 0}
+.hero .grade-links{display:grid;grid-template-columns:repeat(3,minmax(0,94px));gap:8px;max-width:305px}
+.hero .grade-links a{min-height:44px;display:grid;place-items:center;padding:4px 10px;border-radius:10px;background:#fffefa}
+.hero .grade-links a:hover{background:#e9f1e4}
+.hero .grade-directory-links{margin-top:13px}
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:38px 45px}
+  .hero .hero-visual{max-width:560px;justify-self:start}
+  .hero h1{font-size:clamp(39px,8vw,61px)}
+}
+@media(max-width:375px){
+  .hero .hero-actions{gap:12px}
+  .hero .hero-actions .button{gap:8px;padding-inline:12px}
+}
