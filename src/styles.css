@@ -625,6 +625,18 @@ summary::-webkit-details-marker { display: none; }
 .lesson-topics summary{cursor:pointer;color:#456e40}
 .topic-practice-btn{min-height:44px;margin-top:8px;padding:0 14px;border:1px solid #d3dfc6;border-radius:10px;background:#fff;font-size:13px;color:#456e40}
 .topic-practice-btn:disabled{opacity:.45;cursor:default}
+.micro-game-entry{margin-left:8px}
+.micro-game{margin-top:16px;padding:16px;border:1px solid #dce5d1;border-radius:16px;background:#fff}
+.micro-game-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.micro-game-head strong{font-size:16px;color:#24402a}
+.micro-game-close{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #d3dfc6;border-radius:10px;background:#fff;color:#456e40}
+.micro-game-note{margin:8px 0 0;font-size:14px;color:#2d4729;line-height:1.7}
+.micro-game-done{margin:10px 0 0;font-size:16px;font-weight:650;color:#2d5a2a}
+.micro-game-bar{height:8px;margin-top:10px;border-radius:999px;background:#e5eed9;overflow:hidden}
+.micro-game-bar>i{display:block;height:100%;background:#7ba05b}
+.micro-game-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.micro-game-actions .topic-practice-btn{margin-top:0}
+.micro-game .stage{margin-top:8px}
 .diag-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#2d4729}
 .diag-check .topic-practice-btn{margin-top:0}
 .diag-check-ok{margin:8px 0 0;font-size:13px;color:#2d5a2a}
@@ -804,7 +816,6 @@ summary::-webkit-details-marker { display: none; }
 .lantern-nums { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 13px; color: #476247; }
 .lantern-nums strong { color: #263e34; font-size: 15px; }
 .lantern-note { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: #68765e; }
-.lantern-rest { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef1eb; font-size: 12px; color: #476247; }
 .lantern-rest-days { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .lantern-rest-days button { min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid #d8e0d2; background: #fff; color: #476247; font-size: 12px; }
 .lantern-rest-days button[aria-pressed="true"] { background: #285847; border-color: #285847; color: #fff; }
@@ -814,6 +825,53 @@ summary::-webkit-details-marker { display: none; }
 .lantern-result { margin-top: 14px; padding: 16px; border-radius: 18px; background: #fdf6e3; color: #7a5a17; }
 .lantern-result .mascot { width: 84px; margin: 0 auto 4px; }
 .lantern-result p { margin: 0; font-size: 14px; line-height: 1.7; }
+
+/* 愿望券与家长区 */
+.wish-card { margin-top: 18px; }
+.wish-card h2 { margin: 0 0 8px; font-size: 18px; }
+.wish-balance { margin: 0; font-size: 14px; color: #476247; }
+.wish-balance strong { color: #263e34; font-size: 16px; }
+.wish-balance span { display: block; font-size: 12px; color: #68765e; }
+.wish-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #fdf3d7; color: #7a5a17; font-size: 13px; line-height: 1.7; }
+.wish-paused { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #eef2e7; color: #476247; font-size: 13px; line-height: 1.7; }
+.wish-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.wish-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #e6ebdf; border-radius: 12px; background: #fffef9; }
+.wish-row > span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wish-row strong { font-size: 14px; color: #263e34; }
+.wish-row small { font-size: 12px; color: #68765e; }
+.wish-row.is-pending { background: #fdf6e3; border-color: #ecd9a0; }
+.wish-notice { margin: 10px 0 0; font-size: 13px; color: #285847; }
+.wish-card .muted-copy { margin-top: 10px; }
+.wish-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.wish-pending-row { flex-wrap: wrap; }
+.wish-decline { display: flex; gap: 8px; width: 100%; }
+.wish-decline input { flex: 1; min-width: 0; }
+.parent-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef1eb; }
+.parent-entry .muted-copy { margin-top: 0; }
+.parent-gate, .parent-panel { margin-top: 14px; }
+.parent-gate h2, .parent-panel h2 { margin: 0 0 8px; font-size: 18px; }
+.parent-gate .theme-tabs { margin: 12px 0; }
+.parent-question { margin: 12px 0; font-size: 20px; font-weight: 700; color: #285847; }
+.parent-gate-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.parent-gate-row input, .parent-wish-form input, .wish-decline input { min-height: 44px; padding: 8px 12px; border: 1px solid #d3dfc6; border-radius: 10px; background: #fff; font-size: 15px; color: inherit; }
+.parent-panel h3 { margin: 20px 0 8px; font-size: 15px; color: #263e34; }
+.parent-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.parent-panel-head h2 { margin: 0; }
+.parent-wish-form { display: grid; gap: 8px; }
+.parent-price { display: flex; flex-wrap: wrap; gap: 6px; }
+.parent-price button { min-width: 56px; min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid #d8e0d2; background: #fff; color: #476247; font-size: 13px; }
+.parent-price button[aria-pressed="true"] { background: #285847; border-color: #285847; color: #fff; }
+.parent-reprice { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #68765e; flex-shrink: 0; }
+.parent-reprice select { min-height: 44px; padding: 0 8px; border: 1px solid #d3dfc6; border-radius: 10px; background: #fff; font-size: 13px; color: inherit; }
+.parent-stepper { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #476247; }
+.parent-stepper button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #d3dfc6; background: #fff; font-size: 16px; color: #285847; }
+.parent-stepper button:disabled { opacity: .45; }
+.parent-stepper strong { font-size: 15px; color: #263e34; }
+.parent-controls { display: grid; gap: 8px; }
+.parent-pause { min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid #d8e0d2; background: #fff; color: #476247; font-size: 13px; text-align: left; }
+.parent-pause[aria-pressed="true"] { background: #fdf3d7; border-color: #d9c48a; color: #7a5a17; }
+.parent-panel .lantern-rest-days { margin: 8px 0; }
+.parent-panel .muted-copy { line-height: 1.7; }
 
 /* v0.12 小数除法 */
 .ddiv{gap:12px}

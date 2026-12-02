@@ -283,4 +283,32 @@ describe("小灯笼打卡（store 集成）", () => {
     assert.equal(state().lantern.total, 0);
     assert.equal(state().lantern.today.lit, false);
   });
+  it("微闯关一轮按 3 道题记进小灯笼：4 轮慢答点亮", () => {
+    // 每轮 20 秒（慢答），3 轮攒 9 道，第 4 轮第 1 道就点亮，多余的不重复算
+    for (let round = 0; round < 3; round += 1) {
+      state().recordMicroGameRound({ ms: 20_000 });
+      assert.equal(state().lantern.today.counted, (round + 1) * 3);
+      assert.equal(state().lantern.today.lit, false);
+    }
+    state().recordMicroGameRound({ ms: 20_000 });
+    assert.equal(state().lantern.today.counted, 10);
+    assert.equal(state().lantern.today.lit, true);
+    assert.equal(state().lantern.total, 1);
+  });
+  it("微闯关不发星星、不进错题本、不计答题数", () => {
+    const before = { stars: state().stars, xp: state().xp, wrong: state().wrong.length, answered: state().stats.answered };
+    state().recordMicroGameRound({ ms: 20_000 });
+    assert.deepEqual(state().stars, before.stars);
+    assert.equal(state().xp, before.xp);
+    assert.equal(state().wrong.length, before.wrong);
+    assert.equal(state().stats.answered, before.answered);
+    assert.equal(state().lantern.today.counted, 3);
+  });
+  it("微闯关秒答也走同一条防刷：每天最多算 3 道", () => {
+    state().recordMicroGameRound({ ms: 100 });
+    assert.equal(state().lantern.today.counted, 3);
+    state().recordMicroGameRound({ ms: 100 });
+    assert.equal(state().lantern.today.counted, 3);
+    assert.equal(state().lantern.today.lit, false);
+  });
 });

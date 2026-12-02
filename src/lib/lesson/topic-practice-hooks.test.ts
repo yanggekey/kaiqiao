@@ -1,3 +1,4 @@
+/** 郑州全览文化传媒有限公司 保留所有权利（All Rights Reserved）。 */
 /** 练一练回归：TopicPractice 的 Hooks 必须全部写在早退之前。
  *  2026-12-01 v0.22.0 预览站故障：小灯笼计时用的 useEffect 写在
  *  “题目未加载/无题/做完”早退之后，首屏 10 个 Hook、加载后 11 个，
@@ -32,11 +33,18 @@ describe("练一练 Hooks 顺序", () => {
 });
 
 describe("练一练入口把关", () => {
-  it("hasTopicQuestions：一年级知识点有题，不存在的没有", async () => {
+  it("hasTopicQuestions：一至六年级知识点有题，不存在的没有", async () => {
     assert.equal(hasTopicQuestions("own_g1_001"), true);
     assert.equal(hasTopicQuestions("own_g1_065"), true);
-    assert.equal(hasTopicQuestions("own_g2_001"), false);
-    assert.equal(hasTopicQuestions("cnm_p001"), false);
-    assert.deepEqual(await loadTopicQuestions("own_g2_001"), []);
+    assert.equal(hasTopicQuestions("own_g2_001"), true);
+    assert.equal(hasTopicQuestions("own_g2_076"), true);
+    assert.equal(hasTopicQuestions("own_g3_001"), true);
+    assert.equal(hasTopicQuestions("own_g3_079"), true);
+    assert.equal(hasTopicQuestions("own_g4_078"), true);
+    assert.equal(hasTopicQuestions("own_g5_064"), true);
+    assert.equal(hasTopicQuestions("own_g6_066"), true);
+    assert.equal(hasTopicQuestions("own_g3_080"), false);
+    assert.equal(hasTopicQuestions("own_nope_001"), false);
+    assert.deepEqual(await loadTopicQuestions("own_nope_001"), []);
   });
 });

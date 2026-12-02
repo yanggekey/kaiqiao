@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { useMath } from "@/store/math";
 import { Mascot } from "./mascot";
 import { LanternCard } from "./lantern-card";
+import { WishCard } from "./wish-zone";
 import { Backup } from "./backup";
 import { Meter, Metric, PageHeading } from "./shell";
 import { safeLocalStorage } from "@/lib/safe-storage";
@@ -80,6 +81,8 @@ export function Home() {
     </section>
 
     <LanternCard />
+
+    <WishCard />
 
     <div className="section-heading"><h2>今日推荐</h2><span>每天自动换一节</span></div>
     <div className="pick-grid">

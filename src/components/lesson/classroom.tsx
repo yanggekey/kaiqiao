@@ -25,6 +25,7 @@ import { clearLesson, peekLesson } from "@/lib/lesson/today";
 import { recordActivity } from "@/lib/activity";
 import { Quiz, type QuizRecord } from "./quiz";
 import { TopicPractice } from "./topic-practice";
+import { MicroGameButton, MicroGamePanel } from "./micro-games";
 
 /** 图谱题库和课堂同属一个按需加载的包（见 screens.ts），离线也能用。 */
 export { TaxonomyBank } from "./taxonomy-bank";
@@ -142,14 +143,14 @@ function ClassLogCard({ log, onClear }: { log: ClassLog; onClear: () => void }) 
 type LessonProps = { demo: DemoId; grade: Grade; unitTitle: string; unitId?: string; onBack: () => void; preset?: Params };
 
 /** 练一练入口：有题才可点；没题的知识点只显示置灰的“暂无题目”，
- *  不给可点但一按就进空面板的按钮（2–6 年级暂无自有题库时同样如此）。 */
+ *  不给可点但一按就进空面板的按钮。 */
 function PracticeButton({ topic, onPractice }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void }) {
   if (!hasTopicQuestions(topic.id)) return <button type="button" className="topic-practice-btn" disabled>暂无题目</button>;
   return <button type="button" className="topic-practice-btn" onClick={() => onPractice(topic)}>练一练 · 4 题</button>;
 }
 
 /** 诊断题交互自测：展开答案后自己判断对错（不做文本自动比对）；答错沿先修边回溯，列出要先补的知识点。 */
-function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void }) {
+function DiagnosticSelfCheck({ topic, onPractice, onPlay }: { topic: TaxonomyTopic; onPractice: (t: TaxonomyTopic) => void; onPlay: (t: TaxonomyTopic) => void }) {
   const [showAnswer, setShowAnswer] = useState(false);
   const [result, setResult] = useState<"ok" | "no" | null>(null);
   const chain = useMemo(() => (result === "no" ? traceBack(topic.id) : []), [result, topic.id]);
@@ -167,6 +168,7 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
       <button type="button" className="topic-practice-btn" disabled={result !== null} onClick={() => answer(false)}>没答对</button>
     </div> : null}
     <PracticeButton topic={topic} onPractice={onPractice} />
+    <MicroGameButton topic={topic} onPlay={onPlay} />
     {result === "ok" ? <p className="diag-check-ok" role="status">答对了，真棒！继续练一练巩固一下吧。</p> : null}
     {result === "no" ? <div className="diag-traceback" role="status">
       <strong>先补前面的知识点</strong>
@@ -178,6 +180,7 @@ function DiagnosticSelfCheck({ topic, onPractice }: { topic: TaxonomyTopic; onPr
         <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
         <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
         <PracticeButton topic={t} onPractice={onPractice} />
+        {i === chain.length - 1 ? <MicroGameButton topic={t} onPlay={onPlay} /> : null}
       </li>)}</ol>}
     </div> : null}
   </>;
@@ -208,7 +211,7 @@ function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
 
 /** 单元讲义：本单元知识点按先修边拓扑排序，每点一节；
  *  串联文字只写先修边事实（“先学 XX，再学 YY”），顺序本身就是“串”。 */
-export function UnitHandout({ topics, onPractice }: { topics: TaxonomyTopic[]; onPractice: (t: TaxonomyTopic) => void }) {
+export function UnitHandout({ topics, onPractice, onPlay }: { topics: TaxonomyTopic[]; onPractice: (t: TaxonomyTopic) => void; onPlay: (t: TaxonomyTopic) => void }) {
   const sorted = useMemo(() => topoSortTopics(topics), [topics]);
   return <div className="lesson-handout" aria-label="单元讲义">
     <ModelProblem topics={sorted} />
@@ -223,6 +226,7 @@ export function UnitHandout({ topics, onPractice }: { topics: TaxonomyTopic[]; o
         <p className="lesson-topic-diag">诊断题：{t.diagnostic_question.question}</p>
         <details><summary>看答案</summary><p>{t.diagnostic_question.answer}</p></details>
         <PracticeButton topic={t} onPractice={onPractice} />
+        <MicroGameButton topic={t} onPlay={onPlay} />
       </li>;
     })}</ol>
   </div>;
@@ -248,6 +252,7 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   const [showQuiz, setShowQuiz] = useState(false);
   const [lastWrong, setLastWrong] = useState<QuizRecord | undefined>();
   const [practiceTopic, setPracticeTopic] = useState<TaxonomyTopic | null>(null);
+  const [gameTopic, setGameTopic] = useState<TaxonomyTopic | null>(null);
   const [handout, setHandout] = useState(false);
   const steps = useMemo(() => lessonScript(demo, params, grade, tutor.variant), [demo, params, grade, tutor.variant]);
   const unitTopics = useMemo(() => (unitId ? topicsByUnit(unitId) : []), [unitId]);
@@ -256,6 +261,9 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
   // 练一练面板挂在知识点列表之后：点开后直接滚到面板跟前，否则看起来像点了没反应。
   const practiceRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (practiceTopic) practiceRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, [practiceTopic, reduceMotion]);
+  // 微闯关面板同样挂在知识点列表之后，点开也滚到跟前。
+  const gameRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (gameTopic) gameRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, [gameTopic, reduceMotion]);
   const stepsRef = useRef(steps);
   stepsRef.current = steps;
   const live = useRef(player);
@@ -407,13 +415,14 @@ function LessonSession({ demo, grade, unitTitle, unitId, onBack, preset }: Lesso
         <button type="button" aria-pressed={!handout} onClick={() => setHandout(false)}>逐点自测</button>
         <button type="button" aria-pressed={handout} onClick={() => setHandout(true)}>单元讲义</button>
       </div>
-      {handout ? <UnitHandout topics={unitTopics} onPractice={setPracticeTopic} />
+      {handout ? <UnitHandout topics={unitTopics} onPractice={setPracticeTopic} onPlay={setGameTopic} />
         : <ol>{unitTopics.map((t) => <li key={t.id}>
           <strong>{t.name}</strong>
           <ul>{t.mastery_criteria.map((c) => <li key={c}>{c}</li>)}</ul>
-          <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} />
+          <DiagnosticSelfCheck topic={t} onPractice={setPracticeTopic} onPlay={setGameTopic} />
         </li>)}</ol>}
     </section> : null}
+    {gameTopic ? <div ref={gameRef}><MicroGamePanel topic={gameTopic} onClose={() => setGameTopic(null)} onPractice={(t) => { setGameTopic(null); setPracticeTopic(t); }} /></div> : null}
     {practiceTopic ? <div ref={practiceRef}><TopicPractice topicId={practiceTopic.id} topicName={practiceTopic.name} onClose={() => setPracticeTopic(null)} onRecord={(ok) => { recordActivity(safeLocalStorage(), ok); }} /></div> : null}
     <div ref={quizRef}>{showQuiz ? <Quiz demo={demo} grade={grade} nextLevel={tutor.level} setNextLevel={(level) => setTutor((t) => ({ ...t, level }))} nonce={quizNonce} onRecord={(r) => { aiRequests.cancel(); if (!r.ok) setLastWrong(r); const store = safeLocalStorage(); recordAnswer(store, demo, r.ok); recordActivity(store, r.ok); }} />
       : <button type="button" className="quiz-start" onClick={() => ask("quiz")}>开始随堂练习</button>}</div>

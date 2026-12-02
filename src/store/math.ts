@@ -26,6 +26,13 @@ import type { AnswerLog, Grade, PlayKind, Question, Screen, WrongItem } from "..
 import { ACTIVITY_KEY, activityForBackup } from "../lib/activity.ts";
 import { CLASS_LOG_KEY, classLogForBackup } from "../lib/lesson/class-log.ts";
 import { recordAnswer, rollover, setRestDays as setLanternRestDays, type LanternState } from "../lib/math/lantern.ts";
+import { MICRO_GAME_QUESTIONS_PER_ROUND } from "../lib/lesson/micro-games.ts";
+import {
+  addWish as addWishToState, clearWishes as clearWishesState, confirmWish as confirmWishState,
+  creditLantern as creditLanternWishes, declineWish as declineWishState, requestWish as requestWishState,
+  setPaused as setPausedWishesState, setPin as setPinState, setWeeklyLimit as setWeeklyLimitState,
+  setWishPrice as setWishPriceState,
+} from "../lib/math/wishes.ts";
 import { SAVE_KEY, SAVE_VERSION, TOPUP_KEY, UNREADABLE_KEY, emptyPersist, parseSave, parseTopup, salvageSave, type BackupExtras, type PersistShape } from "../lib/math/save.ts";
 import { safeLocalStorage } from "../lib/safe-storage.ts";
 
@@ -77,8 +84,28 @@ type MathState = PersistShape & {
   lanternEvent: null | { type: "lit"; celebrate: boolean; sessionStartedAt: number };
   /** 计算专练、图谱练一练等不走 store 会话的提交，也记进小灯笼。ms 是这道题的作答毫秒数。 */
   recordLanternSubmission: (input: { ms: number; wrongFixed?: boolean; now?: Date }) => void;
+  /** 微闯关一轮完成：按 3 道题走同一条小灯笼记分路径（不发星星、不进错题本）。ms 是本轮实际用时毫秒数。 */
+  recordMicroGameRound: (input: { ms: number; now?: Date }) => void;
   /** 家长设每周固定休息日（最多 2 天）。 */
   setRestDays: (days: number[]) => void;
+  /** 愿望券：家长写愿望（最多 6 张，价格 3/5/7/14）。无效输入不写入。 */
+  addWish: (text: string, price: number) => void;
+  /** 愿望券：改价只对新申请生效。 */
+  setWishPrice: (wishId: string, price: number) => void;
+  /** 愿望券：孩子申请一张。成功返回 null，失败返回原因（灯不够、暂停、本周已换过）。 */
+  requestWish: (wishId: string) => string | null;
+  /** 愿望券：家长点「已兑现」。成功返回 null，失败返回原因。 */
+  confirmWish: (pendingId: string) => string | null;
+  /** 愿望券：家长点「这次先不」，退回冻结余额，可留一句话给孩子。 */
+  declineWish: (pendingId: string, note?: string) => void;
+  /** 愿望券：每周最多兑换次数（0–7，默认 1）。 */
+  setWeeklyLimit: (limit: number) => void;
+  /** 愿望券：暂停全部，暂停期间孩子不能申请。 */
+  setPausedWishes: (paused: boolean) => void;
+  /** 愿望券：清空全部愿望与待确认券，冻结的余额退回。 */
+  clearWishes: () => void;
+  /** 愿望券：设置家长区 4 位数字口令（空字符串清除）。 */
+  setWishPin: (pin: string) => void;
   dismissLanternEvent: () => void;
   setGrade: (grade: Grade) => void;
   /** 只改练习年级，不动当前页面与进行中的练习：供课堂页切年级时同步顶栏用。setGrade 会回首页、清掉进行中的练习，课堂内切年级不能用它。 */
@@ -121,6 +148,7 @@ function slicePersist(s: PersistShape): PersistShape {
     skillStats: s.skillStats,
     sprintBest: s.sprintBest,
     lantern: s.lantern,
+    wishes: s.wishes,
   };
 }
 
@@ -278,8 +306,17 @@ export const useMath = create<MathState>((set, get) => ({
     const now = input.now ?? new Date();
     const res = recordAnswer(s.lantern, { today: todayStamp(now), now, ms: input.ms, wrongFixed: input.wrongFixed ?? false, wrongTotal: s.wrong.length });
     if (res.state === s.lantern && !res.litNow) return;
-    set({ lantern: res.state, lanternEvent: res.litNow ? { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: s.session?.startedAt ?? 0 } : s.lanternEvent });
+    // 点亮一次小灯笼，可兑换灯 +1：一天只会点亮一次，所以无论练题还是微闯关点亮，余额都只 +1。
+    const wishes = res.litNow ? creditLanternWishes(s.wishes) : s.wishes;
+    set({ lantern: res.state, wishes, lanternEvent: res.litNow ? { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: s.session?.startedAt ?? 0 } : s.lanternEvent });
     get().persist();
+  },
+  recordMicroGameRound: (input) => {
+    // 一轮算 3 道题：同一条小灯笼记分路径走 3 次（秒答防刷、点亮判定都由它管）。
+    const now = input.now ?? new Date();
+    for (let i = 0; i < MICRO_GAME_QUESTIONS_PER_ROUND; i += 1) {
+      get().recordLanternSubmission({ ms: input.ms, wrongFixed: false, now });
+    }
   },
   setRestDays: (days) => {
     try {
@@ -287,6 +324,58 @@ export const useMath = create<MathState>((set, get) => ({
       set({ lantern });
       get().persist();
     } catch { /* 无效选择不写入 */ }
+  },
+  addWish: (text, price) => {
+    try {
+      set({ wishes: addWishToState(get().wishes, text, price) });
+      get().persist();
+    } catch { /* 无效输入不写入 */ }
+  },
+  setWishPrice: (wishId, price) => {
+    try {
+      set({ wishes: setWishPriceState(get().wishes, wishId, price) });
+      get().persist();
+    } catch { /* 无效输入不写入 */ }
+  },
+  requestWish: (wishId) => {
+    try {
+      set({ wishes: requestWishState(get().wishes, wishId, todayStamp()) });
+      get().persist();
+      return null;
+    } catch (error) { return error instanceof Error ? error.message : "现在还不能申请。"; }
+  },
+  confirmWish: (pendingId) => {
+    try {
+      set({ wishes: confirmWishState(get().wishes, pendingId, todayStamp()) });
+      get().persist();
+      return null;
+    } catch (error) { return error instanceof Error ? error.message : "现在还不能确认。"; }
+  },
+  declineWish: (pendingId, note = "") => {
+    try {
+      set({ wishes: declineWishState(get().wishes, pendingId, note) });
+      get().persist();
+    } catch { /* 找不到就不写入 */ }
+  },
+  setWeeklyLimit: (limit) => {
+    try {
+      set({ wishes: setWeeklyLimitState(get().wishes, limit) });
+      get().persist();
+    } catch { /* 无效输入不写入 */ }
+  },
+  setPausedWishes: (paused) => {
+    set({ wishes: setPausedWishesState(get().wishes, paused) });
+    get().persist();
+  },
+  clearWishes: () => {
+    set({ wishes: clearWishesState(get().wishes) });
+    get().persist();
+  },
+  setWishPin: (pin) => {
+    try {
+      set({ wishes: setPinState(get().wishes, pin) });
+      get().persist();
+    } catch { /* 不是 4 位数字不写入 */ }
   },
   dismissLanternEvent: () => set({ lanternEvent: null }),
   setGrade: (grade) => {
@@ -479,11 +568,16 @@ export const useMath = create<MathState>((set, get) => ({
     // 错题原题重做答对（review 会话里 fromWrong 的题）走错题通道。
     let lantern = get().lantern;
     let lanternEvent = get().lanternEvent;
+    let wishes = get().wishes;
     if (session.kind !== "duel" && session.kind !== "sprint") {
       const now = new Date();
       const res = recordAnswer(lantern, { today: todayStamp(now), now, ms, wrongFixed: ok && session.kind === "review" && q.fromWrong === true, wrongTotal: get().wrong.length });
       lantern = res.state;
-      if (res.litNow) lanternEvent = { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: session.startedAt };
+      // 点亮一次小灯笼，可兑换灯 +1：一天只会点亮一次，所以练题点亮也只 +1。
+      if (res.litNow) {
+        lanternEvent = { type: "lit", celebrate: now.getHours() < 21, sessionStartedAt: session.startedAt };
+        wishes = creditLanternWishes(wishes);
+      }
     }
     set({
       wrong,
@@ -491,6 +585,7 @@ export const useMath = create<MathState>((set, get) => ({
       skillStats,
       lantern,
       lanternEvent,
+      wishes,
       stats: { answered: get().stats.answered + 1, correct: get().stats.correct + (ok ? 1 : 0) },
       session: {
         ...session,

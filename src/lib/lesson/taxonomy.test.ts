@@ -1,4 +1,5 @@
-/** 自有知识图谱（一年级）：知识点数量、单元映射有效、每点都有诊断题。 */
+/** 郑州全览文化传媒有限公司 保留所有权利（All Rights Reserved）。 */
+/** 自有知识图谱（一至六年级）：知识点数量、单元映射有效、每点都有诊断题。 */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { TAXONOMY_TOPICS, modelSteps, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
@@ -21,10 +22,40 @@ const byName = (name: string): TaxonomyTopic => {
   return t!;
 };
 
-describe("自有知识图谱（一年级）", () => {
-  it("共 65 个知识点，11 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
-    assert.equal(TAXONOMY_TOPICS.length, 65);
-    assert.equal(TAXONOMY_TOPICS.filter((t) => !t.kaiqiao_unit).length, 11);
+describe("自有知识图谱（一至六年级）", () => {
+  it("共 428 个知识点，104 个未挂上对应单元（收进“其他知识点”）", () => {
+    assert.equal(TAXONOMY_TOPICS.length, 428);
+    assert.equal(TAXONOMY_TOPICS.filter((t) => !t.kaiqiao_unit).length, 104);
+  });
+  it("一年级 65 个知识点，11 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g1 = TAXONOMY_TOPICS.filter((t) => t.grade === 1);
+    assert.equal(g1.length, 65);
+    assert.equal(g1.filter((t) => !t.kaiqiao_unit).length, 11);
+  });
+  it("二年级 76 个知识点，31 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g2 = TAXONOMY_TOPICS.filter((t) => t.grade === 2);
+    assert.equal(g2.length, 76);
+    assert.equal(g2.filter((t) => !t.kaiqiao_unit).length, 31);
+  });
+  it("三年级 79 个知识点，30 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g3 = TAXONOMY_TOPICS.filter((t) => t.grade === 3);
+    assert.equal(g3.length, 79);
+    assert.equal(g3.filter((t) => !t.kaiqiao_unit).length, 30);
+  });
+  it("四年级 78 个知识点，12 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g4 = TAXONOMY_TOPICS.filter((t) => t.grade === 4);
+    assert.equal(g4.length, 78);
+    assert.equal(g4.filter((t) => !t.kaiqiao_unit).length, 12);
+  });
+  it("五年级 64 个知识点，9 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g5 = TAXONOMY_TOPICS.filter((t) => t.grade === 5);
+    assert.equal(g5.length, 64);
+    assert.equal(g5.filter((t) => !t.kaiqiao_unit).length, 9);
+  });
+  it("六年级 66 个知识点，11 个未挂上 2024 新版单元（收进“其他知识点”）", () => {
+    const g6 = TAXONOMY_TOPICS.filter((t) => t.grade === 6);
+    assert.equal(g6.length, 66);
+    assert.equal(g6.filter((t) => !t.kaiqiao_unit).length, 11);
   });
   it("有映射的单元都在课程目录里", () => {
     const ids = allUnitIds();
@@ -43,9 +74,39 @@ describe("自有知识图谱（一年级）", () => {
     assert.ok(sample, "应有一年级上册的映射");
     assert.ok(topicsByUnit(sample.kaiqiao_unit!).length > 0);
   });
-  it("二至六年级暂无数据：查不到知识点", () => {
-    for (const grade of [2, 3, 4, 5, 6]) {
-      assert.equal(TAXONOMY_TOPICS.filter((t) => t.grade === grade).length, 0);
+  it("二年级单元能查到知识点", () => {
+    assert.equal(topicsByUnit("pep24-2a-2").length, 7);
+    assert.equal(topicsByUnit("pep24-2b-4").length, 7);
+    assert.equal(topicsByUnit("pep24-2a-1").length, 3);
+  });
+  it("三至六年级单元能查到知识点", () => {
+    assert.equal(topicsByUnit("pep24-3a-5").length, 6);
+    assert.equal(topicsByUnit("pep24-3b-2").length, 6);
+    assert.equal(topicsByUnit("pep24-3b-4").length, 6);
+    assert.equal(topicsByUnit("pep24-3a-4").length, 2);
+    assert.equal(topicsByUnit("pep24-4a-1").length, 7);
+    assert.equal(topicsByUnit("pep-4b-4").length, 6);
+    assert.equal(topicsByUnit("pep24-5a-3").length, 6);
+    assert.equal(topicsByUnit("pep24-5a-5").length, 3);
+    assert.equal(topicsByUnit("pep-5b-4").length, 7);
+    assert.equal(topicsByUnit("pep24-6a-2").length, 6);
+    assert.equal(topicsByUnit("pep-6b-3").length, 7);
+  });
+  it("按点拆分：吨的两点挂上三上综合实践“曹冲称象的故事”，解方程的两点不挂单元", () => {
+    assert.equal(topicById("own_g3_015")?.kaiqiao_unit, "pep24-3a-4");
+    assert.equal(topicById("own_g3_016")?.kaiqiao_unit, "pep24-3a-4");
+    assert.equal(topicById("own_g5_021")?.kaiqiao_unit, null);
+    assert.equal(topicById("own_g5_022")?.kaiqiao_unit, null);
+    assert.equal(topicById("own_g5_018")?.kaiqiao_unit, "pep24-5a-5");
+  });
+  it("四、五、六年级下册沿用 2012 目录：下册知识点挂在 pep- 单元上", () => {
+    assert.equal(topicsByUnit("pep-4b-1").length, 6);
+    assert.equal(topicsByUnit("pep-5b-2").length, 5);
+    assert.equal(topicsByUnit("pep-6b-6").length, 4);
+  });
+  it("三至六年级都有知识点", () => {
+    for (const grade of [3, 4, 5, 6]) {
+      assert.ok(TAXONOMY_TOPICS.filter((t) => t.grade === grade).length > 0);
     }
   });
 });
@@ -69,6 +130,9 @@ describe("诊断回溯 traceBack", () => {
     assert.equal(traceBack(add, 3).length, 3);
     assert.deepEqual(traceBack(add, 0), []);
     assert.deepEqual(traceBack(add), traceBack(add, 3));
+  });
+  it("二年级链条：6 的乘法口诀回溯 3 层是 5、4、3 的乘法口诀", () => {
+    assert.deepEqual(traceBack(byName("6 的乘法口诀").id).map((t) => t.name), ["5 的乘法口诀", "4 的乘法口诀", "3 的乘法口诀"]);
   });
   it("无先修点返回空", () => {
     assert.deepEqual(traceBack(byName("数一数").id), []);
@@ -131,6 +195,19 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     assert.equal(tops.length, 7);
     const sorted = topoSortTopics(tops);
     assert.deepEqual(sorted.map((t) => t.name), ["认识 1～5", "比大小", "第几", "1～5 的分成", "1～5 的加法", "1～5 的减法", "认识 0"]);
+    for (const t of sorted) {
+      const pos = sorted.findIndex((x) => x.id === t.id);
+      for (const p of t.prerequisites.map((x) => x.id)) {
+        const pPos = sorted.findIndex((x) => x.id === p);
+        if (pPos >= 0) assert.ok(pPos < pos, `${t.name} 应排在先修点 ${p} 之后`);
+      }
+    }
+  });
+  it("真实单元：pep24-2a-2（1～6 的表内乘法）的排序遵守先修边", () => {
+    const tops = topicsByUnit("pep24-2a-2");
+    assert.equal(tops.length, 7);
+    const sorted = topoSortTopics(tops);
+    assert.deepEqual(sorted.map((t) => t.name), ["乘法的含义", "2 的乘法口诀", "3 的乘法口诀", "4 的乘法口诀", "5 的乘法口诀", "6 的乘法口诀", "乘加、乘减"]);
     for (const t of sorted) {
       const pos = sorted.findIndex((x) => x.id === t.id);
       for (const p of t.prerequisites.map((x) => x.id)) {

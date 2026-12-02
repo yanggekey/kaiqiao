@@ -1,3 +1,4 @@
+/** 郑州全览文化传媒有限公司 保留所有权利（All Rights Reserved）。 */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { editionsFor, resolveUnits, type Term } from "@/lib/lesson/curriculum";
 import { TAXONOMY_TOPICS, topicsByUnit, type TaxonomyTopic } from "@/lib/lesson/taxonomy";
@@ -12,7 +13,7 @@ type Group = { key: string; title: string; sub: string; topics: TaxonomyTopic[] 
 
 /** 图谱题库：按教材单元列出本年级的自有知识点，每个点 4 道固定题
  *  （基础 2、标准 1、挑战 1）。通过 screens.ts 按需加载，和课堂同属
- *  一个包，离线也能用。自有题库目前只有一年级；其他年级显示暂无状态。 */
+ *  一个包，离线也能用。自有题库目前有一至六年级。 */
 export function TaxonomyBank({ grade }: { grade: Grade }) {
   const edition = editionsFor("math")[0];
   const [active, setActive] = useState<TaxonomyTopic | null>(null);
