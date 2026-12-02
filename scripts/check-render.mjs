@@ -77,7 +77,7 @@ try {
   // 互动课堂：目录页、每个演示在每个适用年级的课堂页，以及“动手模式”下的演示画面
   useMath.getState().setGrade(3); useMath.getState().go('class');
   const classHtml = render('互动课堂');
-  for (const text of ['一年级', '六年级', '上册', '下册', '数学', '科学', '人教版（2024 新版）', '分数的初步认识', '导入学习资料', '课堂练习记录']) assert.ok(classHtml.includes(text), text);
+  for (const text of ['一年级', '六年级', '上册', '下册', '数学', '人教版（2024 新版）', '分数的初步认识', '导入学习资料', '课堂练习记录']) assert.ok(classHtml.includes(text), text);
   const { LessonView, UnitHandout } = await server.ssrLoadModule('/src/components/lesson/classroom.tsx');
   const { DEMO_LIST, defaultParams } = await server.ssrLoadModule('/src/lib/lesson/demos.ts');
   const stages = await server.ssrLoadModule('/src/components/lesson/stages-math.tsx');

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { classSummary, dateLabel, dayIndex, greeting, todayPicks, requestLesson, peekLesson, clearLesson } from "./today.ts";
+import { classSummary, dateLabel, dayIndex, greeting, todayPicks, requestLesson, peekLesson, clearLesson, lessonFromSearch } from "./today.ts";
 import { decodeXml, kindOf, pdfItemsToLines, slideOrder, slideXmlToText, tidyOcr, unsupportedReason } from "./file-extract.ts";
 const GRADES = [1, 2, 3, 4, 5, 6] as const;
 
@@ -9,12 +9,12 @@ describe("首页今日板块", () => {
     assert.equal(greeting(7), "早上好"); assert.equal(greeting(15), "下午好"); assert.equal(greeting(21), "晚上好"); assert.equal(greeting(2), "夜深了");
     assert.equal(dateLabel(new Date(2026, 9, 20)), "10月20日 · 星期二");
   });
-  it("每个年级每天都有一节数学课和一个科学实验，且年级适用", () => {
+  it("每个年级每天都有一节本年级的数学课，不推荐科学实验", () => {
     for (const g of GRADES) for (let i = 0; i < 30; i++) {
       const d = new Date(2026, 9, 1 + i);
       const p = todayPicks(g, d);
-      assert.ok(p.math && p.math.grades.includes(g), `数学 ${g}`);
-      assert.ok(p.science && p.science.subject === "science", `科学 ${g}`);
+      assert.ok(p.math && p.math.subject === "math" && p.math.grades.includes(g), `数学 ${g}`);
+      assert.equal("science" in p, false);
     }
   });
   it("同一天推荐不变，第二天会换", () => {
@@ -32,7 +32,9 @@ describe("首页今日板块", () => {
     assert.equal(classSummary({}, now).today, false);
   });
   it("首页跳转课堂的交接只在内存中，读后可清除", () => {
-    requestLesson("plant", 4); assert.equal(peekLesson()?.demo, "plant"); clearLesson(); assert.equal(peekLesson(), null);
+    assert.equal(lessonFromSearch("?lesson=plant&grade=3"), null);
+    requestLesson("plant", 4); assert.equal(peekLesson(), null, "科学课不可经首页交接打开");
+    requestLesson("add-sub", 1); assert.equal(peekLesson()?.demo, "add-sub"); clearLesson(); assert.equal(peekLesson(), null);
   });
 });
 

@@ -302,10 +302,10 @@ export async function runStateRegression(browser, base) {
 
   // 新生命周期用于所有课程：补齐不同选择/判断/填空形态的真实浏览器覆盖。
   for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
-    await run(`${viewport.width}px 全部 55 数学演示 + 11 科学实验：直达、板书、作答、换题`, viewport, async (page) => {
+    await run(`${viewport.width}px 全部 55 数学演示：直达、板书、作答、换题`, viewport, async (page) => {
       assert.equal(DEMO_LIST.filter((d) => d.subject === 'math').length, 55);
       assert.equal(DEMO_LIST.filter((d) => d.subject === 'science').length, 11);
-      for (const demo of DEMO_LIST) {
+      for (const demo of DEMO_LIST.filter((d) => d.subject === 'math')) {
         await enter(page, base, demo.id, demo.grades[0]);
         assert.equal(await page.locator('.lesson-head h1').innerText(), demo.title);
         assert.equal(page.url().includes('lesson='), false, '直达链接正常消费');

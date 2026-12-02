@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {homePreview} from './home-preview.mjs';
 import {assertSameOriginMetrics,recordMetrics} from './metrics-request-assert.mjs';
-import {PEP_MATH,JK_SCIENCE,resolveUnits} from '../src/lib/lesson/curriculum.ts';
+import {PEP_MATH,resolveUnits} from '../src/lib/lesson/curriculum.ts';
 const server=await homePreview();
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
 const luminance=rgb=>rgb.map(n=>n/255).map(n=>n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4).reduce((v,n,i)=>v+n*[.2126,.7152,.0722][i],0);
@@ -37,8 +37,8 @@ try{
     assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),`https://www.yanghat.cn/grade/${grade}/`);
     const title=await page.title();assert.match(title,new RegExp(['','一','二','三','四','五','六'][grade]+'年级'));if(width===375){assert.ok(!titles.has(title));titles.add(title);}
     assert.ok(await page.locator('meta[name="description"]').getAttribute('content'));
-    const text=await page.locator('main').innerText();assert.match(text,/参考人教版、教科版目录编排/);assert.doesNotMatch(text,/官方|教材同步/);
-    for(const edition of [PEP_MATH,JK_SCIENCE])for(const term of ['上','下'])for(const unit of resolveUnits(edition,grade,term).units)assert.ok(text.includes(unit.title),unit.title);
+    const text=await page.locator('main').innerText();assert.match(text,/参考人教版目录编排/);assert.doesNotMatch(text,/教科版|科学 · 上册|科学 · 下册|科学小实验/);assert.doesNotMatch(text,/官方|教材同步/);
+    for(const edition of [PEP_MATH])for(const term of ['上','下'])for(const unit of resolveUnits(edition,grade,term).units)assert.ok(text.includes(unit.title),unit.title);
     for(const href of await page.locator('main a[href*="practice=1"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))))assert.equal(href,`/?practice=1&grade=${grade}`);
     await page.getByRole('link',{name:`进入${['','一','二','三','四','五','六'][grade]}年级练习`,exact:true}).click();
     await page.frameLocator('#practice-frame').locator('#grade').waitFor();assert.equal(await page.frameLocator('#practice-frame').locator('#grade').inputValue(),String(grade));

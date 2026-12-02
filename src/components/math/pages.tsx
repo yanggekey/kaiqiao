@@ -8,7 +8,7 @@ import type { DemoId } from "@/lib/lesson/demos";
 import { UnitProgress } from "./learning";
 import { TaxonomyBank } from "./screens";
 import { CalcDrill } from "@/components/lesson/calc-drill";
-import { ArrowRight, BookOpen, FlaskConical, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS, GRADE_LABEL, LEVELS_PER_CHAPTER, chapterById, chaptersOfGrade } from "@/lib/math/chapters";
 import { unlockAudio, playTap } from "@/lib/math/audio";
@@ -52,7 +52,7 @@ export function Home() {
       <div>
         <p className="eyebrow">{dateLabel(now)} · {GRADE_LABEL[s.selectedGrade]}</p>
         <h1>{greeting(now.getHours())}，今天也开窍一点。</h1>
-        <p className="page-description">{doneCount === 3 ? "今天的计划全部完成啦，真棒！想多学一点，就去课堂做个实验。" : "按下面三步来：先看懂，再练习，最后把错题弄明白。"}</p>
+        <p className="page-description">{doneCount === 3 ? "今天的计划全部完成啦，真棒！想多学一点，就去课堂再看一节课。" : "按下面三步来：先看懂，再练习，最后把错题弄明白。"}</p>
       </div>
       <div className="home-pills" aria-label="今日概况">
         <span className="home-pill tone-peach"><Flame size={15} />连续 {currentStreak(s.streak, s.lastPlayDate)} 天</span>
@@ -84,7 +84,6 @@ export function Home() {
     <div className="section-heading"><h2>今日推荐</h2><span>每天自动换一节</span></div>
     <div className="pick-grid">
       {picks.math ? <PickCard tone="math" kicker="数学互动课" title={picks.math.title} summary={picks.math.summary} cta="去上课" icon={Presentation} onClick={() => openLesson(picks.math!.id)} /> : null}
-      {picks.science ? <PickCard tone="science" kicker="科学小实验" title={picks.science.title} summary={picks.science.summary} cta="做实验" icon={FlaskConical} onClick={() => openLesson(picks.science!.id)} /> : null}
     </div>
 
     <div className="home-feature-grid home-feature-grid--v2">

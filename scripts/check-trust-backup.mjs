@@ -79,7 +79,7 @@ try {
     const before = await read();
     assert.equal(before['kaiqiao.save.v1'].stats.answered, 3);
     const downloading = page.waitForEvent('download'); await app.getByRole('button', { name: '导出备份', exact: true }).click();
-    const download = await downloading; assert.match(download.suggestedFilename(), /^开窍练习备份-\d{8}-\d{4}\.json$/);
+    const download = await downloading; assert.match(download.suggestedFilename(), /^开窍数学练习备份-\d{8}-\d{4}\.json$/);
     const file = await download.path(), raw = await readFile(file, 'utf8');
     const parsed = readPracticeBackup(raw); assert.equal(parsed.data.stats.answered, 3);
     assert.equal(JSON.parse(raw).origin, base);
