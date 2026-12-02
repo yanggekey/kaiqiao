@@ -172,7 +172,7 @@ export function Map() {
   return <div className="page-enter">
     <PageHeading eyebrow={`${GRADE_LABEL[s.selectedGrade]} · 我的学习路线`} title="题库与闯关" description="选一个今天想练的知识点。每组 8 题，答错会追加同类题帮你巩固。" action={<span className="star-total"><Star size={19} />{chaptersOfGrade(s.selectedGrade).reduce((sum, c) => sum + chapterStarSum(s.stars, c.id), 0)} 星</span>} />
     <div className="bank-toolbar"><div className="theme-tabs" aria-label="练习方式"><button type="button" aria-pressed={mode==="topic"} onClick={()=>setMode("topic")}>按知识点练</button><button type="button" aria-pressed={mode==="journey"} onClick={()=>setMode("journey")}>闯关路线</button><button type="button" aria-pressed={mode==="taxonomy"} onClick={()=>setMode("taxonomy")}>图谱题库</button><button type="button" aria-pressed={mode==="calc"} onClick={()=>setMode("calc")}>计算专练</button></div><span className="soft-badge">{mode==="taxonomy"?`${GRADE_LABEL[s.selectedGrade]} · 图谱知识点`:mode==="calc"?`${GRADE_LABEL[s.selectedGrade]} · 计算专练`:`${GRADE_LABEL[s.selectedGrade]} · ${chaptersOfGrade(s.selectedGrade).length} 个模块`}</span></div>
-    {mode==="calc"?<CalcDrill key={s.selectedGrade} grade={s.selectedGrade} />:mode==="taxonomy"?<Suspense fallback={<p className="gentle-note">正在加载图谱题库…</p>}><TaxonomyBank grade={s.selectedGrade} /></Suspense>:mode==="topic"?<>
+    {mode==="calc"?<CalcDrill key={s.selectedGrade} grade={s.selectedGrade} />:mode==="taxonomy"?<Suspense fallback={<p className="gentle-note">正在加载图谱题库…</p>}><TaxonomyBank key={s.selectedGrade} grade={s.selectedGrade} /></Suspense>:mode==="topic"?<>
       <div className="bank-filters"><label className="learning-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索本年级题库" value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜知识点或题型…"/></label><div className="theme-tabs" aria-label="练习层次"><button type="button" aria-pressed={!advanced} onClick={()=>setAdvanced(false)}>基础一组</button><button type="button" aria-pressed={advanced} onClick={()=>setAdvanced(true)}>进阶一组</button></div></div>
       <div className="unit-grid">{chapters.map((chapter,index)=><button type="button" className="unit-card" key={chapter.id} onClick={()=>s.startTopic(chapter.id,advanced)}><div><span className="unit-number">{String(index+1).padStart(2,"0")}</span>{["上册","下册","上·下","选学拓展"].includes(chapter.term)?<small>{chapter.term}</small>:null}</div><h2>{chapter.name}</h2><p>{chapter.blurb}</p><footer><span>{advanced?"进阶":"基础"} · 练 8 题</span><ArrowRight size={17}/></footer></button>)}</div>
       {!chapters.length?<p className="gentle-note">没找到相关知识点，换个关键词试试，比如“乘法”“面积”。</p>:null}
@@ -243,7 +243,7 @@ export function Report() {
     downloadText(`全览数学-学情-${todayStamp()}.txt`, [
       `全览数学学情 · ${todayStamp()}`,
       "范围：本浏览器所有年级，包含复习和未完成练习中的已答题。",
-      `累计 ${s.stats.answered} 题，正确率 ${acc === null ? '暂无' : `${acc}%`}`,
+      `普通练习累计 ${s.stats.answered} 题，正确率 ${acc === null ? '暂无' : `${acc}%`}`,
       `连续练习 ${streak} 天`,
       `最近 7 天：${week.n} 题，学习 ${week.activeDays} 天，正确率 ${week.rate === null ? "暂无" : `${week.rate}%`}`,
       `课堂练习：${cls.attempts} 题，答对 ${cls.correct} 题`,
@@ -251,18 +251,18 @@ export function Report() {
       "分列统计从 v0.13.4 开始；首答为普通练习初始题，巩固为错后追加、错题回炉和对症练。旧记录仅保留在累计中。",
       ...rows.map(row => `${row.label}：${attemptSummary(s.skillStats[row.id])}`),
       ...weak.slice(0, 4).map((row) => `${row.label} ${Math.round(row.acc * 100)}% · ${row.seen} 题`),
-      "只跟自己比，不排名。课堂练习不计入上面的累计答题。",
+      "只跟自己比，不排名。图谱和课堂练习计入最近 7 天，单独于普通练习累计。",
     ].join('\n'));
   };
   return <div className="page-enter">
     <PageHeading eyebrow="看见自己的每一步" title="学习小结" description="汇总当前浏览器内所有年级的练习记录，只和自己比。" action={<Button variant="outline" onClick={exportReport}><Download />导出学情</Button>} />
     <Backup />
     <div className="report-overview">
-      <section className="accuracy-card"><div className="accuracy-ring" style={{ '--accuracy': `${acc ?? 0}%` } as import('react').CSSProperties}><div><strong>{acc === null ? '—' : acc}<small>{acc === null ? '' : '%'}</small></strong><span>{acc === null ? '等待第一次练习' : '累计正确率'}</span></div></div><p>{s.stats.answered ? `答对 ${s.stats.correct} / ${s.stats.answered} 题` : '还没有练习记录，开始一组就好。'}</p></section>
-      <div className="report-metrics"><Metric icon={Target} label="累计答题" value={String(s.stats.answered)} /><Metric icon={Flame} tone="peach" label="连续练习 · 天" value={String(streak)} /><Metric icon={Star} tone="gold" label="闯关星星" value={String(totalStars(s.stars))} /><Metric icon={Lightbulb} tone="lavender" label="成长积分" value={String(s.xp)} /></div>
+      <section className="accuracy-card"><div className="accuracy-ring" style={{ '--accuracy': `${acc ?? 0}%` } as import('react').CSSProperties}><div><strong>{acc === null ? '—' : acc}<small>{acc === null ? '' : '%'}</small></strong><span>{acc === null ? '等待第一次练习' : '普通练习正确率'}</span></div></div><p>{s.stats.answered ? `答对 ${s.stats.correct} / ${s.stats.answered} 题` : '还没有普通练习记录。'}</p></section>
+      <div className="report-metrics"><Metric icon={Target} label="普通练习累计" value={String(s.stats.answered)} /><Metric icon={Flame} tone="peach" label="连续练习 · 天" value={String(streak)} /><Metric icon={Star} tone="gold" label="闯关星星" value={String(totalStars(s.stars))} /><Metric icon={Lightbulb} tone="lavender" label="成长积分" value={String(s.xp)} /></div>
     </div>
     <section className="surface-card mt-5"><h2>首答与巩固</h2><p className="footnote">分列统计从 v0.13.4 开始；首答为普通练习初始题，巩固为错后追加、错题回炉和对症练。旧记录仅保留在累计中。</p>{rows.length ? <ul className="skill-list">{rows.map(row => <li key={row.id}><strong>{row.label}</strong><p>{attemptSummary(s.skillStats[row.id])}</p></li>)}</ul> : <p className="muted-copy">完成练习后显示首答与巩固记录。</p>}</section>
-    <div className="section-heading"><h2>最近 7 天</h2><span>每天做了多少题</span></div>
+    <div className="section-heading"><h2>最近 7 天</h2><span>含普通、图谱和课堂练习</span></div>
     <WeekCard />
     <div className="report-columns mt-5"><div>
       <section className="recommend-card"><span className="section-kicker"><Lightbulb size={18} />接下来，练什么？</span><h2>{wrong.length ? '把错题变成拿手题。' : '保持练习，慢慢积累。'}</h2><p>{recommendation}</p><Button onClick={wrong.length ? s.startReview : s.startDaily}>{wrong.length ? '重做本年级错题' : '练一组本年级题目'}<ArrowRight /></Button></section>

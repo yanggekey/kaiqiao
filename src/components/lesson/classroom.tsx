@@ -197,13 +197,14 @@ function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
   useEffect(() => { setStep(-1); }, [topic?.id]);
   if (!topic) return null;
   const last = step >= steps.length - 1;
+  const answerOnly = steps.length === 1 && steps[0] === topic.diagnostic_question.answer.trim().replace(/[；。]+$/, "");
   return <section className="diag-traceback" aria-label="母题精讲">
     <h3>母题精讲 · {topic.name}</h3>
     <p className="lesson-topic-diag">题目：{topic.diagnostic_question.question}</p>
-    <ol>{steps.slice(0, step + 1).map((s, i) => <li key={i}>第 {i + 1} 步：{s}</li>)}</ol>
+    {answerOnly ? (step >= 0 && <p>答案：{steps[0]}</p>) : <ol>{steps.slice(0, step + 1).map((s, i) => <li key={i}>第 {i + 1} 步：{s}</li>)}</ol>}
     {last && steps.length > 1 ? <p>答案：{topic.diagnostic_question.answer}</p> : null}
     <div className="quiz-actions">
-      {last ? null : <button type="button" onClick={() => setStep((s) => s + 1)}>{step < 0 ? "看解答" : "下一步"}</button>}
+      {last ? null : <button type="button" onClick={() => setStep((s) => s + 1)}>{step < 0 ? (answerOnly ? "看答案" : "看解答") : "下一步"}</button>}
       {step >= 0 ? <button type="button" onClick={() => setStep(-1)}>重新看</button> : null}
     </div>
   </section>;

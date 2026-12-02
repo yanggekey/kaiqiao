@@ -380,7 +380,7 @@ export const useMath = create<MathState>((set, get) => ({
   dismissLanternEvent: () => set({ lanternEvent: null }),
   setGrade: (grade) => {
     if (![1, 2, 3, 4, 5, 6].includes(grade)) return;
-    set({ selectedGrade: grade, session: null, duel: null, sprintRemain: 0, screen: "home" });
+    set({ selectedGrade: grade, session: null, duel: null, sprintRemain: 0, screen: get().screen === "map" ? "map" : "home" });
     get().persist();
   },
   setGradeQuiet: (grade) => {

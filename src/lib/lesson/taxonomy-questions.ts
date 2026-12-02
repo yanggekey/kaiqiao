@@ -213,9 +213,10 @@ export function explainOwnQuestion(q: OwnQuestion): string {
     case "choice_clock": {
       if (v.hour == null || v.minute == null) return "";
       const minFace = v.minute === 0 ? 12 : v.minute % 5 === 0 ? v.minute / 5 : null;
+      const hourHand = v.minute === 0 ? `时针指着 ${v.hour}` : `时针在 ${v.hour} 和 ${v.hour % 12 + 1} 之间`;
       return minFace == null
-        ? `时针指着 ${v.hour}，分针走了 ${v.minute} 分，是 ${ans}`
-        : `时针指着 ${v.hour}，分针指着 ${minFace}，是 ${ans}`;
+        ? `${hourHand}，分针走了 ${v.minute} 分，是 ${ans}`
+        : `${hourHand}，分针指着 ${minFace}，是 ${ans}`;
     }
     case "place": {
       if (v.ask === "value") {
@@ -268,6 +269,7 @@ export function explainOwnQuestion(q: OwnQuestion): string {
     case "choice_time2": {
       if (v.hour == null || v.minute == null) return "";
       const minFace = v.minute === 0 ? 12 : v.minute % 5 === 0 ? v.minute / 5 : null;
+      const hourHand = v.minute === 0 ? `时针指着 ${v.hour}` : `时针在 ${v.hour} 和 ${v.hour % 12 + 1} 之间`;
       return minFace == null
         ? `时针走过 ${v.hour}，分针走了 ${v.minute} 分，是 ${ans}`
         : `时针走过 ${v.hour}，分针指着 ${minFace}，是 ${ans}`;

@@ -16,7 +16,14 @@ for(let grade=1;grade<=6;grade++){
   const resolved=resolveUnits(edition,grade,term);
   content+=`<section aria-labelledby="${edition.id}-${term}"><h2 id="${edition.id}-${term}">${label} · ${term}册</h2><p>${escape(resolved.from.name)} · 参考目录，未逐课核实</p>`;
   if(resolved.fallbackNote)content+=`<p class="catalog-note">${escape(resolved.fallbackNote)}</p>`;
-  content+=resolved.units.length?'<ul class="catalog-list">'+resolved.units.map(u=>`<li><a href="/?practice=1&amp;grade=${grade}">${escape(u.title)}</a>${u.demos?.length?`<p>可用互动课：${u.demos.map(d=>escape(DEMOS[d].title)).join('、')}</p>`:'<p>目录参考项；不代表已有独立互动课，可进入后查看本年级练习。</p>'}</li>`).join('')+'</ul>':'<p>本册暂未收录互动实验，请在应用内查看当前年级可用内容。</p>';
+  const items = resolved.units.map(unit => {
+    const lessons = unit.demos ?? [];
+    const link = (id, text) => `<a href="/?practice=1&amp;lesson=${encodeURIComponent(id)}&amp;grade=${grade}">${escape(text)}</a>`;
+    const title = lessons.length === 1 ? link(lessons[0], unit.title) : escape(unit.title);
+    const detail = lessons.length ? lessons.map(id => link(id, DEMOS[id].title)).join('、') : '目录参考项，暂无独立互动课。';
+    return `<li><strong>${title}</strong><p>${detail}</p></li>`;
+  });
+  content += items.length ? '<ul class="catalog-list">'+items.join('')+'</ul>' : '<p>本册暂未收录互动实验，请在应用内查看当前年级可用内容。</p>';
   content+='</section>';
  }
  const html=`<!doctype html>

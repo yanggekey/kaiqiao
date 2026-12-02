@@ -39,7 +39,10 @@ try{
     assert.ok(await page.locator('meta[name="description"]').getAttribute('content'));
     const text=await page.locator('main').innerText();assert.match(text,/参考人教版、教科版目录编排/);assert.doesNotMatch(text,/官方|教材同步/);
     for(const edition of [PEP_MATH,JK_SCIENCE])for(const term of ['上','下'])for(const unit of resolveUnits(edition,grade,term).units)assert.ok(text.includes(unit.title),unit.title);
-    for(const href of await page.locator('main a[href*="practice=1"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))))assert.equal(href,`/?practice=1&grade=${grade}`);
+    const units = [PEP_MATH, JK_SCIENCE].flatMap(edition => ['上','下'].flatMap(term => resolveUnits(edition,grade,term).units));
+    const destinations = await page.locator('.catalog-list li').evaluateAll(items => items.map(item =>
+      [...new Set(Array.from(item.querySelectorAll('a'), a => a.getAttribute('href')))]));
+    assert.deepEqual(destinations, units.map(unit => (unit.demos ?? []).map(id => `/?practice=1&lesson=${id}&grade=${grade}`)));
     await page.getByRole('link',{name:`进入${['','一','二','三','四','五','六'][grade]}年级练习`,exact:true}).click();
     await page.frameLocator('#practice-frame').locator('#grade').waitFor();assert.equal(await page.frameLocator('#practice-frame').locator('#grade').inputValue(),String(grade));
     await page.goto(server.base+target);
