@@ -1,6 +1,7 @@
 {
  "license": "All Rights Reserved",
  "note": "开窍自写的单元母题多步解答（90 个单元），原载于已删除的上游数据文件内的 solution_steps 字段；此处原样保全。本文件不含任何上游题干、知识点、先修边与诊断题。",
+ "verify_note": "逐题核对说明（Bug 3，2026-12-02）：每条解答挂接前须逐题核对——逐条读解答的每一步，确认每一步讲的对象、步骤与所绑诊断题（题干、答案）一一对应，且末步与诊断题答案逐字一致；核对通过后把 verified_for 填上该诊断题的编号（own_gN_qNNN，如 own_g1_q049），未核对的保持 null。verified_for 为 null 或与单元母题的诊断题编号不一致时，taxonomy.ts 一律不挂接，母题精讲退回答案自然分句。恢复挂接只能逐题填，不批量填。",
  "source": "原上游数据文件内开窍自写 solution_steps（2026-12-01 提取）；上游诊断题与知识点已随文件删除，不在此保留。",
  "solutions": [
   {
@@ -8,630 +9,720 @@
    "steps": [
     "想：12×几＝96",
     "8"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-1",
    "steps": [
     "用和减去已知的加数：36－15",
     "21"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-2",
    "steps": [
     "换个方向看，看到的面不一样",
     "看到的形状可能不一样"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-3",
    "steps": [
     "28＋70＝98，再加 2",
     "100"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-4",
    "steps": [
     "1 米平均分成 10 份，每份是 1/10 米",
     "0.1"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-5",
    "steps": [
     "三角形一共有 3 个角",
     "2"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-6",
    "steps": [
     "小数点对齐：1.25＋0.40",
     "1.65"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-7",
    "steps": [
     "沿一条直线对折，两边能完全重合",
     "对称轴"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-8",
    "steps": [
     "平均数是把总数平均分到每一份",
     "一组数的平均水平"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-4b-9",
    "steps": [
     "先假设全部是鸡",
     "假设全部是鸡，再调整"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-1",
    "steps": [
     "换个方向看，看到的面不一样",
     "可能不一样"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-2",
    "steps": [
     "自然数是 0、1、2、3……这样的数",
     "2.5"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-3",
    "steps": [
     "长方体有前面、后面、左面、右面、上面、下面",
     "6 个"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-4",
    "steps": [
     "12＝2×2×3，18＝2×3×3，公有的质因数是 2 和 3",
     "6"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-5",
    "steps": [
     "旋转只改变位置，不改变大小和形状",
     "大小和形状都不变"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-6",
    "steps": [
     "同分母相加，分母不变，分子相加：3＋1＝4",
     "1/2"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-7",
    "steps": [
     "折线往上走表示增加，往下走表示减少",
     "数量的变化"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-5b-8",
    "steps": [
     "分成三份，两份上天平，一份放旁边",
     "分成三份来称"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-6b-3",
    "steps": [
     "圆柱上下两个底面大小一样",
     "是完全相同的圆"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-6b-4",
    "steps": [
     "比的前项相当于被除数，后项相当于除数",
     "比值"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep-6b-6",
    "steps": [
     "扇形统计图用整个圆表示总数",
     "各部分占总数的多少"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-1",
    "steps": [
     "面对黑板，眼睛看着的方向是前",
     "前面"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-2",
    "steps": [
     "往后数一个",
     "4"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-3",
    "steps": [
     "往后数一个",
     "10"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-4",
    "steps": [
     "积木盒子有 6 个面，相对的面一样",
     "长方体"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-5",
    "steps": [
     "往后数一个",
     "20"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1a-6",
    "steps": [
     "9 再加 1 就凑成 10",
     "1和2"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-1",
    "steps": [
     "三角形有三条边、三个角",
     "三角形"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-2",
    "steps": [
     "13 是 10 加 3",
     "3"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-3",
    "steps": [
     "46 的个位是 6",
     "6"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-4",
    "steps": [
     "7＋5＝12，满十了",
     "向十位进 1"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-5",
    "steps": [
     "23＋14，先算 20＋10＝30，再算 3＋4＝7",
     "37"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-6",
    "steps": [
     "16＋14，先算 10＋10＝20，再算 6＋4＝10",
     "30"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-1b-7",
    "steps": [
     "1 元可以换 10 个 1 角",
     "10角"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-1",
    "steps": [
     "按形状分，形状就是这次的标准",
     "分类标准"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-2",
    "steps": [
     "几个相同的数连加，可以写成乘法",
     "求几个相同加数的和"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-3",
    "steps": [
     "每份 3 颗，看 12 里面有几个 3",
     "按每份几个来分，求能分成几份（包含）"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-4",
    "steps": [
     "太阳从东方升起，从西方落下",
     "相反的方向"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-5",
    "steps": [
     "伸出大拇指，指甲盖的宽度就是 1 厘米左右",
     "指甲盖的宽度大约是 1 厘米"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-6",
    "steps": [
     "身体尺里最短的一截，是大拇指的指甲盖",
     "指甲盖的宽度大约是 1 厘米"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2a-7",
    "steps": [
     "7×8，想口诀：七八五十六",
     "56"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-1",
    "steps": [
     "分针指向 3，就是 3×5＝15 分",
     "15"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-2",
    "steps": [
     "余数要是比除数大，还能再分一次",
     "余数比除数小"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-3",
    "steps": [
     "6×4，想口诀：四六二十四",
     "24"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-4",
    "steps": [
     "往后数一个，999 再加 1",
     "1000"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-5",
    "steps": [
     "300＋400，3 个百加 4 个百是 7 个百",
     "700"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-6",
    "steps": [
     "每盘 4 个，有 3 盘，就是 3 个 4",
     "4×3＝12"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-2b-7",
    "steps": [
     "每次增加 3：2＋3＝5，5＋3＝8",
     "11"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-1",
    "steps": [
     "从正面看，每个小正方体都是一个正方形",
     "4 个正方形连成一排"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-2",
    "steps": [
     "先算 36－8＝28，再算 28＋12",
     "40"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-3",
    "steps": [
     "1 厘米＝10 毫米",
     "30"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-4",
    "steps": [
     "千克和克的进率是 1000",
     "1000克"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-5",
    "steps": [
     "20×3，先算 2×3＝6，再添一个 0",
     "60"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-6",
    "steps": [
     "编码就是用数字代替名字或信息",
     "用数字表示事物，方便区分"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-7",
    "steps": [
     "直线没有端点，线段有两个端点",
     "有两个端点，可以量出长度"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-8",
    "steps": [
     "平均分成 2 份，每份是 2 份中的 1 份",
     "1/2"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3a-9",
    "steps": [
     "6 的 3 倍就是 3 个 6：6×3",
     "18"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-1",
    "steps": [
     "电梯上下走，方向不变，位置在变",
     "平移"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-2",
    "steps": [
     "8÷4＝2，80÷4 就是 2 个十",
     "20"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-3",
    "steps": [
     "五边形有五个角、五条边",
     "5"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-4",
    "steps": [
     "量长度用长度单位，量面积用面积单位",
     "面积单位"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-5",
    "steps": [
     "先找到一班那一行，再找到女生那一列",
     "12"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-6",
    "steps": [
     "一月、二月……十二月，数一数",
     "12个月"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-7",
    "steps": [
     "1 元＝10 角，0.1 元就是 1 角",
     "1"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-3b-8",
    "steps": [
     "东对西，北对南，东北对西南",
     "西南"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-1",
    "steps": [
     "10000 是 1 个万",
     "1"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-3",
    "steps": [
     "量角要从角的顶点开始",
     "顶点"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-4",
    "steps": [
     "12×10＝120，再加 12",
     "132"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-5",
    "steps": [
     "23＋21，先算 20＋20＝40，再算 3＋1＝4",
     "44"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-6",
    "steps": [
     "两条直线相交成 90 度角",
     "互相垂直"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-7",
    "steps": [
     "条形越长，数量越多",
     "数量的多少"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-4a-8",
    "steps": [
     "30＋45，先算 30＋40＝70，再加 5",
     "75"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-1",
    "steps": [
     "后面可能还藏着看不见的小正方体",
     "不一定能"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-2",
    "steps": [
     "先按整数乘法算，再看小数因数有几位小数",
     "和小数因数的小数位数一样"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-3",
    "steps": [
     "先按整数除法算，商的小数点再对齐",
     "和被除数的小数点对齐"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-4",
    "steps": [
     "平移、旋转、对称都只改变位置",
     "大小和形状都不变"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-5",
    "steps": [
     "字母可以代表很多不同的数",
     "一个可以变化的数"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-6",
    "steps": [
     "公顷和平方千米都用来量面积的大小",
     "面积单位"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-7",
    "steps": [
     "一周是 360 度，360÷60＝6",
     "6"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-8",
    "steps": [
     "一定发生，就是百分之百会发生",
     "一定会发生"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-5a-9",
    "steps": [
     "1.6×2.4＝3.84，百分位是 4，舍去",
     "3.8"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-1",
    "steps": [
     "有序数对是（列，行）",
     "先写列，再写行"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-2",
    "steps": [
     "分子乘整数：2×3＝6，分母不变",
     "6/7"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-3",
    "steps": [
     "倒数就是分子分母交换位置",
     "4/3"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-4",
    "steps": [
     "零下、欠钱这些和正数反着的量，就用负数表示",
     "与正数意义相反的量"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-5",
    "steps": [
     "圆心到圆上任意一点的距离都相等",
     "距离都等于半径"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-6",
    "steps": [
     "3.2、3.5、3.4 里面最大的是 3.5",
     "3.5"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-7",
    "steps": [
     "百分数就是分母是 100 的分数",
     "一个数是另一个数的百分之几"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-8",
    "steps": [
     "2×30，先算 2×3＝6，再添一个 0",
     "60"
-   ]
+   ],
+   "verified_for": null
   },
   {
    "unit": "pep24-6a-9",
    "steps": [
     "物体比抽屉多",
     "物体数比抽屉数多，必有一个抽屉至少放两个"
-   ]
+   ],
+   "verified_for": null
   }
  ]
 }

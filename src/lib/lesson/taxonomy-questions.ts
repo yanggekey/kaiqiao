@@ -23,6 +23,8 @@ export interface TaxonomyQuestion {
   explanation: string;
   /** 验算式（自有题的结构化 verify 已用于合成解析，此处为 null） */
   verify: string | null;
+  /** 自有题 kind（如 "clock"、"classify"）；判分时用它识别时钟题。 */
+  kind?: string;
   choices?: { key: string; text: string }[];
 }
 
@@ -150,7 +152,8 @@ interface OwnVerify {
   reading?: string;
 }
 
-interface OwnQuestion {
+/** 自有题原始结构（导出供测试构造回归用例）。 */
+export interface OwnQuestion {
   id: string;
   point_id: string;
   kind: string;
@@ -168,8 +171,9 @@ function fw(expr: string): string {
 const num = (v: unknown): number | null =>
   typeof v === "number" ? v : typeof v === "string" && /^\d+$/.test(v) ? Number(v) : null;
 
-/** 按 kind 从自有题的 verify 对象合成解析；合不出来返回 ""（界面只显示答案）。 */
-function explainOwnQuestion(q: OwnQuestion): string {
+/** 按 kind 从自有题的 verify 对象合成解析；合不出来返回 ""（界面只显示答案）。
+ *  导出供测试直接构造回归用例。 */
+export function explainOwnQuestion(q: OwnQuestion): string {
   const v = q.verify ?? {};
   const ans = String(q.answer);
   switch (q.kind) {
@@ -196,18 +200,14 @@ function explainOwnQuestion(q: OwnQuestion): string {
       const items = (v.items ?? []).filter(
         (it): it is { name: string; cat: string } => typeof it === "object" && it !== null && "cat" in it,
       );
-      const n = num(ans);
-      if (n == null || items.length === 0) return "";
-      const byCat = new Map<string, string[]>();
-      for (const it of items) {
-        const list = byCat.get(it.cat) ?? [];
-        list.push(it.name);
-        byCat.set(it.cat, list);
-      }
-      for (const [cat, names] of byCat) {
-        if (names.length === n) return `${cat}：${names.join("、")}，共 ${ans} 个`;
-      }
-      return "";
+      // 按题目指定的类别（verify.ask）取物品：同一组物品里常有多个类别
+      // 数量相同（如牙膏盒组长方体、正方体都是 2 个），按数量猜会讲错对象。
+      // ask 缺失时不猜，返回 ""。
+      const ask = v.ask;
+      if (!ask || items.length === 0) return "";
+      const names = items.filter((it) => it.cat === ask).map((it) => it.name);
+      if (names.length === 0) return "";
+      return `${ask}：${names.join("、")}，共 ${ans} 个`;
     }
     case "clock":
     case "choice_clock": {
@@ -765,6 +765,7 @@ const QUESTION_BANK: TaxonomyQuestion[] = (() => {
       answer: isChoice ? KEYS[correct ?? 0] ?? "A" : String(q.answer),
       explanation: explainOwnQuestion(q),
       verify: null,
+      kind: q.kind,
     };
   });
 })();
@@ -789,12 +790,54 @@ export function topicAnswerText(q: TaxonomyQuestion): string {
   return q.answer;
 }
 
+/** 答案是钟面时刻的题型（填空）：clock / time2 / time_add / clock_hms。
+ *  choice_clock、choice_time2 是选择题，按选项 key 比较，不走此时钟逻辑。
+ *  time_diff（经过几分钟）、time_convert（单位换算）的答案是纯数字时长，
+ *  不是钟面时刻，不在此列；hour12 的答案带「上午/下午」时段词，
+ *  光秃的数字会丢时段，也不按时钟比较。 */
+const CLOCK_KINDS = new Set(["clock", "time2", "time_add", "clock_hms", "hour24"]);
+
+/** 把「4」「4时」「4点」「4:00」「4时0分」「8时半」「8:30」「11时5分10秒」
+ *  等写法读成 { h, m, s }；读不懂返回 null。时/分/秒超出范围也返回 null。 */
+export function parseClockTime(s: string): { h: number; m: number; s: number } | null {
+  const t = s
+    .replace(/\s+/g, "")
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/：/g, ":");
+  let m = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/.exec(t);
+  if (m) return validClock(Number(m[1]), Number(m[2]), m[3] == null ? 0 : Number(m[3]));
+  m = /^(\d{1,2})[时点](\d{1,2})分(\d{1,2})秒$/.exec(t);
+  if (m) return validClock(Number(m[1]), Number(m[2]), Number(m[3]));
+  m = /^(\d{1,2})[时点](\d{1,2})分$/.exec(t);
+  if (m) return validClock(Number(m[1]), Number(m[2]), 0);
+  m = /^(\d{1,2})(?:[时点])?半$/.exec(t);
+  if (m) return validClock(Number(m[1]), 30, 0);
+  m = /^(\d{1,2})[时点]$/.exec(t);
+  if (m) return validClock(Number(m[1]), 0, 0);
+  m = /^(\d{1,2})$/.exec(t);
+  if (m) return validClock(Number(m[1]), 0, 0);
+  return null;
+}
+function validClock(h: number, m: number, s: number): { h: number; m: number; s: number } | null {
+  if (h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) return null;
+  return { h, m, s };
+}
+
 /** 核对答案。选择题给的是选项 key；填空题比规范化后的文本，
  *  余数题 "2，3" 里的中文逗号和英文逗号都认；有余数除法 "2……4" 里的省略号
- *  和键盘打出的 "..." 都认（".." 也认）。 */
+ *  和键盘打出的 "..." 都认（".." 也认）。
+ *  时钟题（kind 在 CLOCK_KINDS 里）按（时，分，秒）规范值比较：
+ *  「4」「4时」「4点」「4:00」「4时0分」都等于 4时，
+ *  「8时半」「8半」「8点半」「8:30」「8时30分」都等于 8时半；
+ *  错误值仍判错（「5」≠4时，「8时」≠8时半）。 */
 export function checkTopicAnswer(q: TaxonomyQuestion, given: string): boolean {
   if (q.type === "choice") return given.trim() === q.answer;
   const norm = (s: string) =>
     normalizeAnswer(s).replace(/，/g, ",").replace(/、/g, ",").replace(/…+/g, "...").replace(/\.{2,}/g, "...");
+  if (q.kind && CLOCK_KINDS.has(q.kind)) {
+    const expected = parseClockTime(norm(q.answer));
+    const actual = parseClockTime(norm(given));
+    if (expected && actual) return expected.h === actual.h && expected.m === actual.m && expected.s === actual.s;
+  }
   return norm(given) === norm(q.answer);
 }

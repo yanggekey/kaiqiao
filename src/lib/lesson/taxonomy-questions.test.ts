@@ -1,8 +1,22 @@
 /** 郑州全览文化传媒有限公司 保留所有权利（All Rights Reserved）。 */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { checkTopicAnswer, loadTopicQuestions, topicAnswerText, type TaxonomyQuestion } from "./taxonomy-questions.ts";
+import { checkTopicAnswer, explainOwnQuestion, loadTopicQuestions, topicAnswerText, type OwnQuestion, type TaxonomyQuestion } from "./taxonomy-questions.ts";
+import raw1 from "./own/own-grade1-questions.json" with { type: "json" };
+import raw2 from "./own/own-grade2-questions.json" with { type: "json" };
+import raw3 from "./own/own-grade3-questions.json" with { type: "json" };
+import raw4 from "./own/own-grade4-questions.json" with { type: "json" };
+import raw5 from "./own/own-grade5-questions.json" with { type: "json" };
+import raw6 from "./own/own-grade6-questions.json" with { type: "json" };
 import { TAXONOMY_TOPICS } from "./taxonomy.ts";
+
+/** 按题号取库里的题。 */
+async function findById(pointId: string, id: string): Promise<TaxonomyQuestion> {
+  const qs = await loadTopicQuestions(pointId);
+  const q = qs.find((x) => x.id === id);
+  assert.ok(q, `应有题目 ${id}`);
+  return q!;
+}
 
 describe("taxonomy-questions", () => {
   it("数一数有 4 道，按基础→标准→挑战排", async () => {
@@ -97,5 +111,113 @@ describe("taxonomy-questions", () => {
     assert.equal(checkTopicAnswer(rem, "2..4"), true);
     assert.equal(checkTopicAnswer(rem, "2……3"), false);
     assert.equal(checkTopicAnswer(rem, "2.4"), false);
+  });
+  it("时钟整点：4时接受等价写法，错误值判错", async () => {
+    const q117 = await findById("own_g1_030", "own_g1_q117");
+    assert.equal(q117.answer, "4时");
+    for (const ok of ["4", "4时", "4点", "4:00", "4：00", "4时0分", " 4时 "]) assert.equal(checkTopicAnswer(q117, ok), true, `${ok} 应判对`);
+    for (const bad of ["5", "3时", "4时30分", "4:30", "四时"]) assert.equal(checkTopicAnswer(q117, bad), false, `${bad} 应判错`);
+    const q118 = await findById("own_g1_030", "own_g1_q118");
+    assert.equal(checkTopicAnswer(q118, "10"), true);
+    assert.equal(checkTopicAnswer(q118, "10:00"), true);
+    assert.equal(checkTopicAnswer(q118, "9"), false);
+  });
+  it("时钟半点：8时半接受等价写法，错误值判错", async () => {
+    const q121 = await findById("own_g1_031", "own_g1_q121");
+    assert.equal(q121.answer, "8时半");
+    for (const ok of ["8时半", "8半", "8点半", "8:30", "8：30", "8时30分", "8点30分"]) assert.equal(checkTopicAnswer(q121, ok), true, `${ok} 应判对`);
+    for (const bad of ["8时", "8点", "8", "9时半", "8:00", "8时25分", "7时半"]) assert.equal(checkTopicAnswer(q121, bad), false, `${bad} 应判错`);
+    const q122 = await findById("own_g1_031", "own_g1_q122");
+    assert.equal(checkTopicAnswer(q122, "1:30"), true);
+    assert.equal(checkTopicAnswer(q122, "1时"), false);
+  });
+  it("时钟非整点非半点：9时10分、12时5分按（时，分）比较", async () => {
+    const q128 = await findById("own_g2_032", "own_g2_q128");
+    assert.equal(q128.answer, "9时10分");
+    for (const ok of ["9时10分", "9点10分", "9:10"]) assert.equal(checkTopicAnswer(q128, ok), true, `${ok} 应判对`);
+    for (const bad of ["9时", "9:00", "9:01", "10时10分"]) assert.equal(checkTopicAnswer(q128, bad), false, `${bad} 应判错`);
+    const q007 = await findById("own_g3_002", "own_g3_q007");
+    assert.equal(checkTopicAnswer(q007, "12:05"), true);
+    assert.equal(checkTopicAnswer(q007, "12时5分"), true);
+    assert.equal(checkTopicAnswer(q007, "12:50"), false);
+  });
+  it("时钟时分秒：11时5分10秒要分秒都对", async () => {
+    const q009 = await findById("own_g3_003", "own_g3_q009");
+    assert.equal(q009.answer, "11时5分10秒");
+    for (const ok of ["11时5分10秒", "11:05:10"]) assert.equal(checkTopicAnswer(q009, ok), true, `${ok} 应判对`);
+    for (const bad of ["11:05", "11时5分", "11:05:11", "11时5分9秒"]) assert.equal(checkTopicAnswer(q009, bad), false, `${bad} 应判错`);
+  });
+  it("time_add 与 hour24 也按时钟比较", async () => {
+    const q135 = await findById("own_g2_034", "own_g2_q135");
+    assert.equal(q135.answer, "11时46分");
+    assert.equal(checkTopicAnswer(q135, "11:46"), true);
+    assert.equal(checkTopicAnswer(q135, "11时20分"), false);
+    const q277 = await findById("own_g3_070", "own_g3_q277");
+    assert.equal(q277.answer, "21时");
+    assert.equal(checkTopicAnswer(q277, "21"), true);
+    assert.equal(checkTopicAnswer(q277, "21:00"), true);
+    assert.equal(checkTopicAnswer(q277, "9"), false);
+  });
+  it("时钟选择题仍按选项 key 比较", async () => {
+    const q119 = await findById("own_g1_030", "own_g1_q119");
+    assert.equal(q119.type, "choice");
+    assert.equal(q119.answer, "C");
+    assert.equal(checkTopicAnswer(q119, "C"), true);
+    assert.equal(checkTopicAnswer(q119, "A"), false);
+    assert.equal(checkTopicAnswer(q119, "1时"), false);
+  });
+  it("非时钟题不受影响：纯数字答案不认带单位的写法", async () => {
+    const q7 = (await loadTopicQuestions("own_g1_001"))[0];
+    assert.equal(q7.answer, "7");
+    assert.equal(checkTopicAnswer(q7, "7"), true);
+    assert.equal(checkTopicAnswer(q7, "7时"), false);
+    const q133 = await findById("own_g2_034", "own_g2_q133");
+    assert.equal(q133.answer, "230");
+    assert.equal(checkTopicAnswer(q133, "230"), true);
+    assert.equal(checkTopicAnswer(q133, "230分"), false);
+    const q013 = await findById("own_g3_004", "own_g3_q013");
+    assert.equal(q013.answer, "420");
+    assert.equal(checkTopicAnswer(q013, "420"), true);
+    assert.equal(checkTopicAnswer(q013, "7分"), false);
+  });
+  it("没有 kind 的旧题目仍走字符串比较", () => {
+    const q: TaxonomyQuestion = { id: "x", topicId: "t", type: "numeric", difficulty: "basic", prompt: "p", answer: "4时", explanation: "e", verify: null };
+    assert.equal(checkTopicAnswer(q, "4时"), true);
+    assert.equal(checkTopicAnswer(q, "4"), false);
+  });
+  it("classify 解析按 verify.ask 取类别：q066 正方体、q065 长方体", async () => {
+    assert.equal((await findById("own_g1_017", "own_g1_q066")).explanation, "正方体：魔方、骰子，共 2 个");
+    assert.equal((await findById("own_g1_017", "own_g1_q065")).explanation, "长方体：牙膏盒、数学书，共 2 个");
+  });
+  it("classify 回归：两类数量相同时按 ask 取，不按数量猜；ask 缺失返回空", () => {
+    const items = [
+      { name: "牙膏盒", cat: "长方体" },
+      { name: "数学书", cat: "长方体" },
+      { name: "魔方", cat: "正方体" },
+      { name: "骰子", cat: "正方体" },
+      { name: "水杯", cat: "圆柱" },
+      { name: "皮球", cat: "球" },
+    ];
+    const base: OwnQuestion = { id: "r", point_id: "t", kind: "classify", stem: "s", answer: 2, verify: { kind: "classify", items, ask: "正方体" } };
+    assert.equal(explainOwnQuestion(base), "正方体：魔方、骰子，共 2 个");
+    assert.equal(explainOwnQuestion({ ...base, verify: { kind: "classify", items, ask: "长方体" } }), "长方体：牙膏盒、数学书，共 2 个");
+    assert.equal(explainOwnQuestion({ ...base, verify: { kind: "classify", items } }), "");
+    assert.equal(explainOwnQuestion({ ...base, verify: { kind: "classify", items, ask: "圆柱" } }), "圆柱：水杯，共 2 个");
+  });
+  it("扫全库 14 道 classify 题：解析类别与 ask 一致、所列物品确属该类别", async () => {
+    const raws = [...(raw1 as unknown as OwnQuestion[]), ...(raw2 as unknown as OwnQuestion[]), ...(raw3 as unknown as OwnQuestion[]), ...(raw4 as unknown as OwnQuestion[]), ...(raw5 as unknown as OwnQuestion[]), ...(raw6 as unknown as OwnQuestion[])];
+    const classify = raws.filter((q) => q.kind === "classify");
+    assert.equal(classify.length, 14);
+    for (const raw of classify) {
+      const v = raw.verify ?? {};
+      const ask = v.ask;
+      assert.ok(ask, `${raw.id} 应有 ask`);
+      const items = ((v.items ?? []) as { name: string; cat: string }[]).filter((it) => it.cat === ask);
+      assert.ok(items.length > 0, `${raw.id} 的 ${ask} 类应有物品`);
+      assert.equal(items.length, Number(raw.answer), `${raw.id} 的 ${ask} 类数量应等于答案`);
+      const expected = `${ask}：${items.map((it) => it.name).join("、")}，共 ${raw.answer} 个`;
+      const bank = await findById(raw.point_id, raw.id);
+      assert.equal(bank.explanation, expected, `${raw.id} 解析应为 ${expected}`);
+    }
   });
 });
