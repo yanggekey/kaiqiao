@@ -11,7 +11,6 @@ import rawQuestions3 from "./own/own-grade3-questions.json" with { type: "json" 
 import rawQuestions4 from "./own/own-grade4-questions.json" with { type: "json" };
 import rawQuestions5 from "./own/own-grade5-questions.json" with { type: "json" };
 import rawQuestions6 from "./own/own-grade6-questions.json" with { type: "json" };
-import rawSolutions from "./own/own-model-solutions.json" with { type: "json" };
 
 export interface TaxonomyDiagnosticQuestion {
   question: string;
@@ -29,8 +28,6 @@ export interface TaxonomyTopic {
   description: string;
   mastery_criteria: string[];
   diagnostic_question: TaxonomyDiagnosticQuestion;
-  /** 开窍自写的母题多步解答（仅逐题核对并绑定诊断题编号的单元母题有，见 verified_for；其余退回答案自然分句）。 */
-  solution_steps?: string[];
   standards: string[];
   /** 对应的开窍课程单元 id（人教版 2024 新版）；无对应单元的为 null（收进图谱题库“其他知识点”） */
   kaiqiao_unit: string | null;
@@ -58,21 +55,11 @@ interface OwnQuestion {
   answer: string | number;
 }
 
-interface OwnSolutions {
-  /** verified_for：已逐题核对的诊断题编号（own_gN_qNNN）；未核对为 null，一律不挂接。 */
-  solutions: { unit: string; steps: string[]; verified_for: string | null }[];
-}
-
 /**
  * 自有知识图谱：一至六年级 428 个知识点（一年级 65 个、二年级 76 个、
  * 三年级 79 个、四年级 78 个、五年级 64 个、六年级 66 个；先修边 494 条，
  * 原创编写与程序生成，All Rights Reserved，见 src/lib/lesson/own/own-README.md）。
- * 诊断题取本知识点的第一道自有题（题干与答案）；母题精讲步骤优先用保全的
- * 自写 solution_steps，但只挂接逐题核对过的解答：解答的 verified_for 须等于
- * 该单元母题的诊断题编号（own_gN_qNNN），且末步与诊断题答案逐字一致。
- * 未核对（verified_for 为 null）或题号不符的解答一律不挂接，退回答案分句。
- * 逐题核对方法见 own-model-solutions.json 的 verify_note：逐条读解答的每一步，
- * 确认每一步讲的对象、步骤与所绑诊断题一一对应，通过后把 verified_for 填上题号。
+ * 诊断题取本知识点的第一道自有题，母题沿用对应诊断题的答案。
  */
 const POINTS = [
   ...(rawPoints1 as unknown as OwnPoint[]),
@@ -90,7 +77,6 @@ const QUESTIONS = [
   ...(rawQuestions5 as unknown as OwnQuestion[]),
   ...(rawQuestions6 as unknown as OwnQuestion[]),
 ];
-const SOLUTIONS = (rawSolutions as unknown as OwnSolutions).solutions;
 
 /**
  * 2012 版单元名 → 人教版 2024 新版单元 id（按内容对应）。
@@ -282,52 +268,6 @@ function toTopic(p: OwnPoint): TaxonomyTopic {
 
 export const TAXONOMY_TOPICS: TaxonomyTopic[] = POINTS.map(toTopic);
 
-/**
- * 母题挂接的判定（Bug 3）：保全的母题解答只能挂到它逐题核对过的那道诊断题上。
- * 仅当以下两条同时成立时才挂接：
- * ① 解答的 verified_for 非空，且等于该单元母题的诊断题编号（own_gN_qNNN）；
- * ② 解答末步与该诊断题答案逐字一致。
- * 只比答案不够：两道不同的题可能碰巧答案相同（如诊断题问牙膏盒、解答讲积木盒，
- * 答案都是“长方体”），必须用题号绑定。任一条件不成立都不挂接，母题精讲退回
- * splitAnswerSteps 的答案自然分句。diagnosticQuestionId 取 FIRST_QUESTION 里
- * 该母题第一道自有题的 id。
- */
-export function attachModelSolution(
-  solution: { steps: string[]; verified_for: string | null },
-  model: TaxonomyTopic | undefined,
-  diagnosticQuestionId: string | undefined,
-): boolean {
-  if (!model || !diagnosticQuestionId) return false;
-  if (!solution.verified_for || solution.verified_for !== diagnosticQuestionId) return false;
-  if (solution.steps.length === 0) return false;
-  return solution.steps[solution.steps.length - 1] === model.diagnostic_question.answer;
-}
-
-/**
- * 保全的母题解答挂接到单元母题上：仅挂接逐题核对并绑定了诊断题编号的解答。
- * 其余单元的母题解答仍保存在 own-model-solutions.json，逐题核对（填 verified_for）后恢复挂接。
- */
-{
-  const solutionByUnit = new Map(SOLUTIONS.map((s) => [s.unit, s]));
-  const byUnit = new Map<string, TaxonomyTopic[]>();
-  for (const t of TAXONOMY_TOPICS) {
-    if (!t.kaiqiao_unit) continue;
-    const list = byUnit.get(t.kaiqiao_unit) ?? [];
-    list.push(t);
-    byUnit.set(t.kaiqiao_unit, list);
-  }
-  for (const [unit, solution] of solutionByUnit) {
-    const topics = byUnit.get(unit);
-    if (!topics) continue;
-    const model = modelTopic(topics);
-    if (!model) continue;
-    const diagnosticQuestionId = FIRST_QUESTION.get(model.id)?.id;
-    if (attachModelSolution(solution, model, diagnosticQuestionId)) {
-      model.solution_steps = [...solution.steps];
-    }
-  }
-}
-
 /** 取某一课程单元对应的知识点（按 kaiqiao_unit 匹配）。 */
 export function topicsByUnit(unitId: string): TaxonomyTopic[] {
   return TAXONOMY_TOPICS.filter((t) => t.kaiqiao_unit === unitId);
@@ -380,10 +320,8 @@ export function splitAnswerSteps(answer: string): string[] {
   return parts.length > 0 ? parts : [answer];
 }
 
-/** 母题精讲的步骤：优先用自写的 solution_steps；没有时退回答案自然分句。 */
+/** 母题展示当前自有诊断题的答案。 */
 export function modelSteps(topic: TaxonomyTopic): string[] {
-  const steps = (topic.solution_steps ?? []).map((s) => s.trim()).filter(Boolean);
-  if (steps.length > 0) return steps;
   return splitAnswerSteps(topic.diagnostic_question.answer);
 }
 

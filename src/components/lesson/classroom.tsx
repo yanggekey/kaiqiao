@@ -202,7 +202,7 @@ function DiagnosticSelfCheck({ topic, onPractice, onPlay }: { topic: TaxonomyTop
 }
 
 /** 母题精讲：取本单元代表题（拓扑排序后第一个有诊断题的知识点），
- *  步骤优先用自写的 solution_steps（无时退回答案自然分句）；无题时不渲染。 */
+ *  展示这道自有诊断题的答案；无题时不渲染。 */
 function ModelProblem({ topics }: { topics: TaxonomyTopic[] }) {
   const topic = useMemo(() => modelTopic(topics), [topics]);
   // 初始 -1：步骤未揭示，先点“看解答”再逐条出现；单步答案也一样，

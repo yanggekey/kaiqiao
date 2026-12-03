@@ -2,9 +2,8 @@
 /** 自有知识图谱（一至六年级）：知识点数量、单元映射有效、每点都有诊断题。 */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TAXONOMY_TOPICS, attachModelSolution, modelSteps, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
+import { TAXONOMY_TOPICS, modelSteps, modelTopic, splitAnswerSteps, topoSortTopics, topicsByUnit, topicById, traceBack, type TaxonomyTopic } from "./taxonomy.ts";
 import { PEP_MATH, PEP_MATH_2012 } from "./curriculum.ts";
-import rawSolutions from "./own/own-model-solutions.json" with { type: "json" };
 
 function allUnitIds(): Set<string> {
   const ids = new Set<string>();
@@ -229,77 +228,13 @@ describe("单元讲义 topoSortTopics / modelTopic / splitAnswerSteps", () => {
     assert.deepEqual(splitAnswerSteps("先算 3×4＝12；再算 12＋5＝17。"), ["先算 3×4＝12", "再算 12＋5＝17"]);
     assert.deepEqual(splitAnswerSteps(""), [""]);
   });
-  it("母题步骤：未逐题核对的保全解答一律不挂接，退回答案分句（Bug 3）", () => {
-    // 认识图形（一）单元的母题是“认识长方体”：诊断题问牙膏盒（own_g1_q049），
-    // 保全步骤第一步却讲积木盒，末步“长方体”只是碰巧与答案相同；该解答未经核对
-    // （verified_for 为 null），现在不挂接，母题精讲退回答案分句。
-    const tops = topicsByUnit("pep24-1a-4");
-    const topic = modelTopic(tops)!;
+  it("母题答案来自当前诊断题，保留单步和分句展示", () => {
+    const topic = modelTopic(topicsByUnit("pep24-1a-4"))!;
     assert.equal(topic.name, "认识长方体");
     assert.equal(topic.diagnostic_question.question, "牙膏盒是（ ）。");
-    assert.equal(topic.solution_steps, undefined);
     assert.deepEqual(modelSteps(topic), ["长方体"]);
-  });
-  it("保全的 90 个单元母题解答原样在册，每条两步、无空步骤、初始全部未核对", () => {
-    const sols = (rawSolutions as { solutions: { unit: string; steps: string[]; verified_for: string | null }[] }).solutions;
-    assert.equal(sols.length, 90);
-    for (const s of sols) {
-      assert.equal(s.steps.length, 2, `单元 ${s.unit} 应有 2 步`);
-      assert.ok(s.steps.every((x) => x.trim().length > 0), `单元 ${s.unit} 有空步骤`);
-      assert.equal(s.verified_for, null, `单元 ${s.unit} 初始应未核对（verified_for 为 null）`);
-    }
-  });
-  it("未核对的解答一律不挂接：全库没有任何 topic 挂上 solution_steps（Bug 3a）", () => {
-    const attached = TAXONOMY_TOPICS.filter((t) => t.solution_steps && t.solution_steps.length > 0);
-    assert.equal(attached.length, 0, "初始 90 条解答全部未核对，全库应无挂接");
-    // 原先挂接的 4 处（认识长方体、整十整百数乘一位数、认识复式统计表、百分数的意义与读写）现全部退回答案分句。
-    for (const name of ["认识长方体", "整十、整百数乘一位数（口算）", "认识复式统计表", "百分数的意义与读写"]) {
-      const t = byName(name);
-      assert.equal(t.solution_steps, undefined, `${name} 应退回答案分句`);
+    for (const t of TAXONOMY_TOPICS) {
       assert.deepEqual(modelSteps(t), splitAnswerSteps(t.diagnostic_question.answer));
     }
-  });
-});
-
-describe("母题挂接须经逐题核对绑定（Bug 3）", () => {
-  const mini = (id: string, question: string, answer: string): TaxonomyTopic => ({
-    id, name: id, grade: 1, semester: "上", chapter: "", domain: "", type: "",
-    description: "", mastery_criteria: [], diagnostic_question: { question, answer },
-    standards: [], kaiqiao_unit: "pep24-1a-4", match_quality: "", match_note: "",
-    prerequisites: [],
-  });
-  // 审计实例的保全解答：第一步讲积木盒，末步“长方体”。
-  const jimuSteps = ["积木盒子有 6 个面，相对的面一样", "长方体"];
-
-  it("(b) 注入一条 verified 绑定后，对应单元正确挂接", () => {
-    // 诊断题 own_g1_q049 问牙膏盒，答案“长方体”；解答经逐题核对绑定到该题。
-    const topic = mini("own_g1_013", "牙膏盒是（ ）。", "长方体");
-    const solution = { steps: ["牙膏盒有平平的长方形面", "长方体"], verified_for: "own_g1_q049" };
-    assert.equal(attachModelSolution(solution, topic, "own_g1_q049"), true);
-    topic.solution_steps = [...solution.steps];
-    assert.deepEqual(modelSteps(topic), ["牙膏盒有平平的长方形面", "长方体"]);
-  });
-  it("(c) 回归：答案相同但题号未绑定的解答不得挂接（牙膏盒/积木盒情形）", () => {
-    const topic = mini("own_g1_013", "牙膏盒是（ ）。", "长方体");
-    // 末步与答案逐字一致，但 verified_for 为 null（未核对）：不挂接。
-    assert.equal(attachModelSolution({ steps: jimuSteps, verified_for: null }, topic, "own_g1_q049"), false);
-    // verified_for 绑的是另一道题（数学书是 own_g1_q050，答案同样是“长方体”）：也不挂接。
-    assert.equal(attachModelSolution({ steps: jimuSteps, verified_for: "own_g1_q050" }, topic, "own_g1_q049"), false);
-    // 两种情形下母题精讲都退回答案分句。
-    assert.deepEqual(modelSteps(topic), ["长方体"]);
-  });
-  it("(d) 末步与答案不一致的已绑定解答也不挂接", () => {
-    const topic = mini("own_g1_013", "牙膏盒是（ ）。", "长方体");
-    // 题号绑定正确，但末步“正方体”与答案“长方体”不一致：不挂接。
-    const solution = { steps: ["牙膏盒有平平的长方形面", "正方体"], verified_for: "own_g1_q049" };
-    assert.equal(attachModelSolution(solution, topic, "own_g1_q049"), false);
-    assert.deepEqual(modelSteps(topic), ["长方体"]);
-  });
-  it("无母题或无诊断题编号时不挂接", () => {
-    const topic = mini("own_g1_013", "牙膏盒是（ ）。", "长方体");
-    const solution = { steps: ["牙膏盒有平平的长方形面", "长方体"], verified_for: "own_g1_q049" };
-    assert.equal(attachModelSolution(solution, undefined, "own_g1_q049"), false);
-    assert.equal(attachModelSolution(solution, topic, undefined), false);
-    assert.equal(attachModelSolution({ steps: [], verified_for: "own_g1_q049" }, topic, "own_g1_q049"), false);
   });
 });
