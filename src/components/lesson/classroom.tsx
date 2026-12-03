@@ -25,6 +25,8 @@ import { clearLesson, peekLesson } from "@/lib/lesson/today";
 import { recordActivity } from "@/lib/activity";
 import { Quiz, type QuizRecord } from "./quiz";
 import { TopicPractice } from "./topic-practice";
+import { ExplorationLabs } from "./exploration-labs";
+import type { LabId } from "@/lib/lesson/exploration-labs";
 import { MicroGameButton, MicroGamePanel } from "./micro-games";
 
 /** 图谱题库和课堂同属一个按需加载的包（见 screens.ts），离线也能用。 */
@@ -75,7 +77,9 @@ export function Classroom() {
   const storeGrade = useMath((s) => s.selectedGrade);
   const [grade, setGrade] = useState<Grade>(storeGrade);
   const [term, setTerm] = useState<Term>("上");
-  const [subject, setSubject] = useState<Subject>("math");
+  const [tab, setTab] = useState<Subject | "ai">("math");
+  const [lab, setLab] = useState<LabId | null>(null);
+  const subject: Subject = tab === "ai" ? "math" : tab;
   const [editionId, setEditionId] = useState("pep-math");
   const [open, setOpen] = useState<{ demo: DemoId; unit: string; unitId?: string; grade?: Grade; preset?: Params } | null>(() => peekLesson());
   useEffect(() => { clearLesson(); }, []);
@@ -92,7 +96,7 @@ export function Classroom() {
   // 同一页内再点导航（例如在某节课里点左侧“课堂”）也要回到课堂目录：
   // go 会把 navNonce 加一，这里听到就收起正在上的课。
   const firstNav = useRef(true);
-  useEffect(() => { if (firstNav.current) { firstNav.current = false; return; } setOpen(null); }, [navNonce]);
+  useEffect(() => { if (firstNav.current) { firstNav.current = false; return; } setOpen(null); setLab(null); }, [navNonce]);
   const setStoreGrade = useMath((s) => s.setGrade);
   const setStoreGradeQuiet = useMath((s) => s.setGradeQuiet);
 
@@ -101,22 +105,29 @@ export function Classroom() {
 
   if (open) return <LessonView demo={open.demo} grade={open.grade ?? grade} unitTitle={open.unit} unitId={open.unitId} preset={open.preset} onBack={() => { setOpen(null); window.scrollTo({ top: 0, behavior: "instant" }); }} />;
 
-  const chooseSubject = (s: Subject) => { setSubject(s); setEditionId(editionsFor(s)[0].id); };
+  if (lab) return <ExplorationLabs kind={tab === "ai" ? "ai" : "science"} active={lab} onSelect={setLab} grade={grade} />;
+  const chooseSubject = (s: Subject | "ai") => {
+    setTab(s);
+    if (s !== "ai") setEditionId(editionsFor(s)[0].id);
+  };
   return <div className="page-enter classroom">
-    <PageHeading eyebrow="看见知识 · 动手操作 · 讲给自己听" title="互动课堂" description="选年级、学期和教材，打开带动画板书的课。每节课都能暂停、回放，也能自己动手试。" />
+    <PageHeading eyebrow="看见知识 · 动手操作 · 讲给自己听" title="互动课堂" description="选择数学、科学或 AI 小实验，动手验证自己的猜想。" />
     <section className="class-picker" aria-label="选择课程">
       <div className="class-row" role="group" aria-label="年级">{([1, 2, 3, 4, 5, 6] as Grade[]).map((g) => <button key={g} type="button" aria-pressed={grade === g} onClick={() => { track("grade_select", g); setGrade(g); setStoreGradeQuiet(g); }}>{GRADE_LABEL[g]}</button>)}</div>
       <div className="class-row">
-        <div role="group" aria-label="学期" className="class-seg">{(["上", "下"] as Term[]).map((t) => <button key={t} type="button" aria-pressed={term === t} onClick={() => setTerm(t)}>{`${t}册`}</button>)}</div>
-        <div role="group" aria-label="学科" className="class-seg">{(["math", "science"] as Subject[]).map((s) => <button key={s} type="button" aria-pressed={subject === s} onClick={() => chooseSubject(s)}>{SUBJECT_LABEL[s]}</button>)}</div>
-        <label className="class-edition">教材<select value={edition.id} onChange={(e) => setEditionId(e.target.value)}>{editions.map((e) => <option key={e.id} value={e.id}>{e.name}{e.ready ? "" : "（暂未录入）"}</option>)}</select></label>
+        <div role="group" aria-label="学科" className="class-seg">{(["math", "science", "ai"] as const).map(s =>
+          <button key={s} type="button" aria-pressed={tab === s} onClick={() => chooseSubject(s)}>{s === "ai" ? "AI 小实验" : SUBJECT_LABEL[s]}</button>)}</div>
+        {tab !== "ai" && <><div role="group" aria-label="学期" className="class-seg">{(["上", "下"] as Term[]).map(t =>
+          <button key={t} type="button" aria-pressed={term === t} onClick={() => setTerm(t)}>{`${t}册`}</button>)}</div>
+          <label className="class-edition">教材<select value={edition.id} onChange={(e) => setEditionId(e.target.value)}>{editions.map(e => <option key={e.id} value={e.id}>{e.name}{e.ready ? "" : "（暂未录入）"}</option>)}</select></label></>}
       </div>
-      <p className="class-note">{style.label}：{style.tone}</p>
+      {tab !== "ai" && <p className="class-note">{style.label}：{style.tone}</p>}
     </section>
+    {tab === "ai" ? <ExplorationLabs active={null} onSelect={setLab} kind="ai" grade={grade} /> : <>
     <p className="class-source">{edition.note}</p>
     {fallbackNote ? <p className="class-fallback" role="note">{fallbackNote}</p> : null}
     {!edition.ready ? <div className="class-empty"><BookOpen size={22} /><p>{edition.name}目录还没有录入。为避免把不同版本的内容混在一起，这里暂不显示课程。</p></div>
-      : units.length === 0 ? <div className="class-empty"><FlaskConical size={22} /><p>{GRADE_LABEL[grade]}{term}册的{SUBJECT_LABEL[subject]}暂时没有互动实验。{subject === "science" ? "可以换个学期看看。" : ""}</p></div>
+      : units.length === 0 ? <div className="class-empty"><FlaskConical size={22} /><p>{GRADE_LABEL[grade]}{term}册的{SUBJECT_LABEL[subject]}暂时没有配套互动实验。</p></div>
       : <ol className="class-units">{units.map((u, i) => {
         const topics = unitTopics.get(u.id) ?? [];
         return <li key={u.id} className={cn("class-unit", u.demos?.length && "has-demo")}>
@@ -126,9 +137,11 @@ export function Classroom() {
             : subject === "math" ? <button type="button" className="class-practice" onClick={() => { setStoreGrade(grade); go("map"); }}>去题库</button> : null}
         </li>;
       })}</ol>}
+    {subject === "science" && <ExplorationLabs active={null} onSelect={setLab} kind="science" grade={grade} />}
     {grade === 3 && subject === "math" ? <section className="class-lab-entry"><Lightbulb size={20} /><div><strong>三年级理解实验室</strong><small>18 个知识单元，配分步讲解、动手小实验和单元小测</small></div><button type="button" onClick={() => { setStoreGrade(3); go("learn"); }}>进入理解实验室</button></section> : null}
     <ClassLogCard log={log} onClear={() => { clearClassLog(safeLocalStorage()); setLog({}); }} />
     <ImportPanel grade={grade} onOpen={(demo) => { const g = DEMOS[demo].grades.includes(grade) ? grade : DEMOS[demo].grades[0]; setOpen({ demo, unit: "导入资料", grade: g }); window.scrollTo({ top: 0, behavior: "instant" }); }} />
+    </>}
   </div>;
 }
 
