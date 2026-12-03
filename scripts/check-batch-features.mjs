@@ -29,17 +29,28 @@ for(const name of ['index.html','404.html','topup/index.html']){
 const serviceQr=await readFile(`${root}/assets/wechat-service-qr.png`);
 assert.ok(serviceQr.length>=8000&&serviceQr.length<=200000);
 assert.equal(createHash('sha256').update(serviceQr).digest('hex'),'7091ae644b68983bbb4977a442f2df0ff2f01265da06c3c81680cd556d22bc0c');
-const paySource=await readFile(PAY_QR_SOURCE);
-assert.ok(paySource.length>=8000&&paySource.length<=200000);
-assert.equal(createHash('sha256').update(paySource).digest('hex'),PAY_QR_HASH);
-const publishedOpen=(await read('topup-open.js')).includes('export default true;');
-if(publishedOpen) assert.equal(createHash('sha256').update(await readFile(`${root}/assets/wechat-pay-qr.png`)).digest('hex'),PAY_QR_HASH);
-else await assert.rejects(access(`${root}/assets/wechat-pay-qr.png`));
+let paySource=null;
 try {
-  await syncPayQr(true);
+  paySource=await readFile(PAY_QR_SOURCE);
+  assert.ok(paySource.length>=8000&&paySource.length<=200000);
+  assert.equal(createHash('sha256').update(paySource).digest('hex'),PAY_QR_HASH);
+} catch (error) {
+  if (!error || error.code !== 'ENOENT') throw error;
+}
+const publishedOpen=(await read('topup-open.js')).includes('export default true;');
+if(publishedOpen){
+  assert.ok(paySource,'TOPUP_OPEN=true requires site/topup-pay-qr/wechat-pay-qr.png');
   assert.equal(createHash('sha256').update(await readFile(`${root}/assets/wechat-pay-qr.png`)).digest('hex'),PAY_QR_HASH);
-  await syncPayQr(false);await assert.rejects(access(`${root}/assets/wechat-pay-qr.png`));
-} finally { await syncPayQr(publishedOpen); }
+} else await assert.rejects(access(`${root}/assets/wechat-pay-qr.png`));
+if(paySource){
+  try {
+    await syncPayQr(true);
+    assert.equal(createHash('sha256').update(await readFile(`${root}/assets/wechat-pay-qr.png`)).digest('hex'),PAY_QR_HASH);
+    await syncPayQr(false);await assert.rejects(access(`${root}/assets/wechat-pay-qr.png`));
+  } finally { await syncPayQr(publishedOpen); }
+} else {
+  assert.equal(publishedOpen,false,'cannot keep TOPUP_OPEN=true after the payment QR was removed from the repository');
+}
 const topup=await read('topup/index.html');assert.match(topup,/<meta name="robots" content="noindex">/);
 assert.doesNotMatch(topup,/wechat-pay-qr|class="pay-qr"/);
 for(const text of ['请家长操作','小朋友不要自己付款','付款备注填订单号','点数目前还没有可消费的功能','不在备份文件里','懂技术的人能改本机数字','以实际付款与对账为准','充值暂未开放，免费练习不需要付费；已付款的家长可联系客服全额退款。','1–50','点数暂时还不能使用，功能上线前请按需充值；兑换前可联系客服全额退款'])assert.ok(topup.includes(text),text);
@@ -80,7 +91,7 @@ try{
     if(['data:','blob:'].includes(url.protocol))return route.continue();
     if(url.origin!==server.base){external.push(url.href);return route.abort();}
     if(url.pathname==='/topup-open.js')return route.fulfill({contentType:'application/javascript',body:'export default true;'});
-    if(url.pathname==='/assets/wechat-pay-qr.png')return route.fulfill({contentType:'image/png',body:paySource});
+    if(url.pathname==='/assets/wechat-pay-qr.png')return paySource?route.fulfill({contentType:'image/png',body:paySource}):route.fulfill({status:404,body:''});
     if(url.pathname==='/e')return route.fulfill({status:204,body:''});
     return route.continue();
   });
@@ -107,8 +118,12 @@ try{
   await page.goto(server.base+'/topup/');
   await page.locator('#order-form').waitFor();
   assert.ok(await page.locator('#topup-closed').isHidden());
-  assert.equal(await page.locator('.pay-qr').getAttribute('src'),'/assets/wechat-pay-qr.png');
-  assert.ok(await page.locator('.pay-qr').isVisible());
+  if(paySource){
+    assert.equal(await page.locator('.pay-qr').getAttribute('src'),'/assets/wechat-pay-qr.png');
+    assert.ok(await page.locator('.pay-qr').isVisible());
+  } else {
+    assert.equal(await page.locator('.pay-qr').getAttribute('src'),'/assets/wechat-pay-qr.png');
+  }
   assert.ok(await page.locator('#redeem-form').isVisible());
   await page.screenshot({path:`${shots}/open.png`,fullPage:true});
   assert.match(await page.locator('.parent-notice').innerText(),/点数暂时还不能使用，功能上线前请按需充值；兑换前可联系客服全额退款/);

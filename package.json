@@ -1,5 +1,5 @@
 {
-  "name": "kaiqiao",
+  "name": "quanlan",
   "private": true,
   "version": "0.25.0",
   "type": "module",
@@ -48,5 +48,6 @@
     "tw-animate-css": "^1.3.4",
     "typescript": "^5.7.0",
     "vite": "^6.3.0"
-  }
+  },
+  "description": "全览数学 · 小学一至六年级原创数学练习与理解实验"
 }

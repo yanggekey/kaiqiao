@@ -14,7 +14,14 @@ export async function syncPayQr(open, publishRoot = 'site/www.yanghat.cn') {
     return dest;
   }
   await mkdir(path.dirname(dest), { recursive: true });
-  await copyFile(PAY_QR_SOURCE, dest);
+  try {
+    await copyFile(PAY_QR_SOURCE, dest);
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      throw new Error('site/topup-pay-qr/wechat-pay-qr.png is not in the repository; restore it from the Drive backup before setting TOPUP_OPEN=true');
+    }
+    throw error;
+  }
   return dest;
 }
 

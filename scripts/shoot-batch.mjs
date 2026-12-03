@@ -23,7 +23,14 @@ try{
   await page.goto(server.base+'/404.html',{waitUntil:'networkidle'});await page.screenshot({path:`${output}/404.png`});
   await page.goto(server.base+'/topup/',{waitUntil:'networkidle'});await page.screenshot({path:`${output}/topup-closed.png`,fullPage:true});
   await context.route('**/topup-open.js',route=>route.fulfill({contentType:'application/javascript',body:'export default true;\n'}));
-  await context.route('**/assets/wechat-pay-qr.png',async route=>route.fulfill({contentType:'image/png',body:await readFile('site/topup-pay-qr/wechat-pay-qr.png')}));
+  await context.route('**/assets/wechat-pay-qr.png',async route=>{
+    try {
+      return route.fulfill({contentType:'image/png',body:await readFile('site/topup-pay-qr/wechat-pay-qr.png')});
+    } catch (error) {
+      if (!error || error.code !== 'ENOENT') throw error;
+      return route.fulfill({status:404,body:''});
+    }
+  });
   await page.goto(server.base+'/topup/',{waitUntil:'networkidle'});await page.locator('#order-form button').click();
   await page.screenshot({path:`${output}/topup.png`,fullPage:true});
   const order=await page.evaluate(()=>JSON.parse(localStorage.getItem('kaiqiao.topup.v1')).orders[0]);
