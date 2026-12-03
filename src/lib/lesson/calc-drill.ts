@@ -149,17 +149,27 @@ function makeOne(kind: CalcKind, rng: Rng): { prompt: string; answer: string } {
   }
 }
 
-/** 生成一轮计算专练（默认 10 道）：本年级的题型轮流出，每种都练到。 */
-export function generateCalcDrill(grade: Grade, count = 10, rng: Rng, tag = "0"): CalcQuestion[] {
-  const kinds = CALC_KINDS_BY_GRADE[grade];
-  const order = rng.shuffle(kinds);
+/** 按指定题型生成一组计算题（题型轮流出，每种都练到）。
+ *  unique 为 true 时同一组里不出完全相同的算式（题卡打印用；先尝试换题，题型太窄时才允许重复）。
+ *  不传 unique 时与历史行为完全一致（同一 RNG 序列出同样的题）。 */
+export function generateCalcSet(grade: Grade, kinds: readonly CalcKind[], count: number, rng: Rng, tag = "0", unique = false): CalcQuestion[] {
+  const pool = kinds.length ? kinds : CALC_KINDS_BY_GRADE[grade];
+  const order = rng.shuffle(pool);
   const out: CalcQuestion[] = [];
+  const seen = new Set<string>();
   for (let i = 0; i < count; i++) {
     const kind = order[i % order.length] as CalcKind;
-    const { prompt, answer } = makeOne(kind, rng);
-    out.push({ id: `calc-g${grade}-${tag}-${i}`, prompt, answer, kind });
+    let made = makeOne(kind, rng);
+    for (let tries = 0; unique && seen.has(made.prompt) && tries < 40; tries++) made = makeOne(kind, rng);
+    seen.add(made.prompt);
+    out.push({ id: `calc-g${grade}-${tag}-${i}`, prompt: made.prompt, answer: made.answer, kind });
   }
   return out;
+}
+
+/** 生成一轮计算专练（默认 10 道）：本年级的题型轮流出，每种都练到。 */
+export function generateCalcDrill(grade: Grade, count = 10, rng: Rng, tag = "0"): CalcQuestion[] {
+  return generateCalcSet(grade, CALC_KINDS_BY_GRADE[grade], count, rng, tag);
 }
 
 /** 规范化计算题答案：全角转半角、去空格、小数末尾 0 去掉。 */

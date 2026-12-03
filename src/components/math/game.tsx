@@ -106,6 +106,7 @@ function playTitle(kind: string, chapterId?: string, level?: number, skill?: str
   if (kind === "review") return "错题回炉";
   if (kind === "sprint") return "本年级限时练习";
   if (kind === "drill") return skill && isSkillId(skill) ? `对症 · ${SKILL_LABEL[skill]}` : "对症练";
+  if (kind === "custom") return "自选组卷";
   return `${chapterById(chapterId ?? "warmup").name} · ${level ?? 1} 关`;
 }
 
@@ -392,6 +393,7 @@ function Result() {
     if (session.kind === "unit" && session.unitId) return useMath.getState().startUnit(session.unitId, session.assessment);
     if (session.kind === "daily") return startDaily();
     if (session.kind === "drill") return startDrill(session.skill);
+    if (session.kind === "custom" && session.custom) return useMath.getState().startCustom(session.custom);
     if (sprintEnd) return startSprint();
     if (duelEnd) return startDuel();
     return go("review");

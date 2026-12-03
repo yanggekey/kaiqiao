@@ -1,0 +1,81 @@
+/* 组卷设置与可打印题卡（v0.25）。屏幕上是预览，@media print 只印 .print-root（由 body[data-print] 触发，普通 Ctrl+P 不受影响）。 */
+.compose-panel { display: grid; gap: 12px; }
+.compose-row { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 10px; align-items: start; }
+.compose-label { padding-top: 12px; font-size: 13px; font-weight: 650; color: #35574a; }
+.compose-grade { padding-top: 11px; font-size: 15px; color: #234b38; }
+.compose-grade small { margin-left: 8px; font-size: 12px; font-weight: 450; color: #526959; }
+.compose-panel .theme-tabs button { border-color: #e0e6d8; background: #fffefa; font-size: 13px; }
+.compose-panel .theme-tabs button[aria-pressed="true"] { background: #e7efdf; border-color: #b9ccae; }
+.compose-panel .theme-tabs, .retry-panel .theme-tabs { width: auto; gap: 6px; justify-content: flex-start; }
+.compose-panel .quiz-actions { margin-top: 4px; }
+.sheet-hint { margin: 0; color: #526959; font-size: 13px; line-height: 1.7; }
+.sheet-panel { display: grid; gap: 10px; margin-top: 8px; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheet-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #d3dfc6; background: #fff; color: #285847; font-size: 14px; }
+.sheet-actions button.sheet-primary { background: #285847; border-color: #285847; color: #fff; }
+.retry-panel { margin-bottom: 18px; display: grid; gap: 10px; }
+.retry-panel h2, .retry-panel p { margin: 0; }
+.print-root { display: none; }
+
+/* 纸张（预览与打印共用） */
+.sheet-doc { background: #fff; color: #111; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-bottom: 6px; border-bottom: 1.5px solid #111; }
+.sheet-head strong { font-size: 17px; margin-right: 10px; }
+.sheet-head span { font-size: 12px; color: #333; }
+.sheet-fields { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 12px; font-size: 13px; color: #222; }
+.sheet-fields i, .sheet-reply i { display: inline-block; width: 92px; border-bottom: 1px solid #222; height: 1em; vertical-align: baseline; }
+.sheet-fields i.short, .sheet-reply i.short { width: 34px; }
+.sheet-reply i.short { width: 70px; }
+.sheet-grid, .sheet-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols,1), minmax(0,1fr)); column-gap: 18px; }
+.sheet-grid.cols-1 { --cols: 1; } .sheet-grid.cols-2 { --cols: 2; } .sheet-grid.cols-3 { --cols: 3; }
+.sheet-item { display: flex; gap: 6px; align-items: baseline; min-height: 11mm; padding: 2mm 0; break-inside: avoid; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.sheet-grid.calc .sheet-item { min-height: 10mm; align-items: flex-end; }
+.sheet-grid.roomy .sheet-item { min-height: 19mm; }
+.sheet-grid:not(.calc) .sheet-item { min-height: 14mm; border-bottom: 1px dotted #bbb; }
+.sheet-no { flex: none; min-width: 1.9em; text-align: right; color: #444; font-size: 13px; }
+.sheet-q { display: block; min-width: 0; }
+.sheet-prompt { overflow-wrap: anywhere; }
+.sheet-q .blank { display: inline-block; min-width: 3.2em; width: 3.6em; border-bottom: 1px solid #111; height: 1em; vertical-align: baseline; margin-left: 2px; }
+.sheet-tail { margin-left: 6px; font-size: 12px; color: #444; }
+.sheet-choices { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 3px; font-size: 14.5px; }
+.sheet-reply { display: block; margin-top: 4px; font-size: 13px; color: #333; }
+.sheet-section { grid-column: 1/-1; margin: 10px 0 2px; padding: 3px 8px; font-size: 13px; font-weight: 650; background: #eef1ea; color: #214e3c; border-radius: 4px; break-after: avoid; }
+.sheet-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.1; font-size: .86em; }
+.sheet-frac i { font-style: normal; padding: 0 2px; }
+.sheet-frac i:first-child { border-bottom: 1px solid currentColor; }
+.sheet-key { --cols: 3; row-gap: 3px; font-size: 14px; }
+.sheet-key:not(.calc) { --cols: 1; row-gap: 6px; }
+.sheet-key li { display: flex; gap: 6px; break-inside: avoid; align-items: baseline; }
+.sheet-key b { flex: none; min-width: 1.9em; text-align: right; color: #444; font-weight: 500; font-size: 12.5px; }
+.sheet-ans { font-weight: 650; font-variant-numeric: tabular-nums; }
+.sheet-key small { margin-left: 8px; color: #555; font-size: 11px; }
+.sheet-key em { display: block; font-style: normal; color: #444; font-size: 12px; margin-top: 1px; }
+.sheet-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #bbb; font-size: 11px; color: #555; }
+
+/* 屏幕预览：像一张纸，放在页面里 */
+.sheet-preview { display: grid; gap: 14px; }
+.sheet-preview .sheet-doc { max-width: 794px; width: 100%; margin: 0 auto; padding: clamp(14px,3.5vw,32px); border: 1px solid #d9e1d2; border-radius: 6px; box-shadow: 0 2px 10px #2b432d12; }
+@media (max-width: 640px) {
+  .compose-row { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .compose-label { padding-top: 0; }
+  .sheet-item { font-size: 14px; }
+  .sheet-grid.cols-3 { --cols: 2; }
+  .sheet-key { --cols: 2; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  body[data-print] #root { display: none !important; }
+  body[data-print] .print-root { display: block; }
+  body[data-print] { background: #fff !important; }
+  body[data-print] .print-root .sheet-doc { box-shadow: none; border: 0; padding: 0; margin: 0; max-width: none; }
+  body[data-print] .print-root .sheet-answers { break-before: page; }
+  body[data-print="sheet"] .print-root .sheet-answers,
+  body[data-print="answers"] .print-root .sheet-questions { display: none; }
+  body[data-print="answers"] .print-root .sheet-answers { break-before: auto; }
+  body[data-print] .print-root .sheet-grid.cols-3, body[data-print] .print-root .sheet-key.calc { --cols: 3; }
+  body[data-print] .print-root .sheet-grid.cols-2 { --cols: 2; }
+  body[data-print] .print-root .sheet-grid.cols-1 { --cols: 1; }
+  body[data-print] .print-root .sheet-key:not(.calc) { --cols: 1; }
+  body[data-print] .print-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

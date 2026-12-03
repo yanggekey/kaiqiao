@@ -6,9 +6,10 @@ import { loadClassLog, type ClassLog } from "@/lib/lesson/class-log";
 import { loadActivity, weekSummary, type Activity } from "@/lib/activity";
 import type { DemoId } from "@/lib/lesson/demos";
 import { UnitProgress } from "./learning";
-import { MicroGameRoom, TaxonomyBank } from "./screens";
+import { ComposePanel, MicroGameRoom, PrintCards, RetryPanel, TaxonomyBank } from "./screens";
+import { sortWrong } from "@/lib/math/compose";
 import { CalcDrill } from "@/components/lesson/calc-drill";
-import { ArrowRight, Calculator, Gamepad2, LibraryBig, ListChecks, BookOpen, FlaskConical, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Calculator, Gamepad2, Printer, SlidersHorizontal, LibraryBig, ListChecks, BookOpen, FlaskConical, NotebookPen, Presentation, Check, ChevronRight, Download, Flame, Lightbulb, LockKeyhole, Map as MapIcon, RotateCcw, Search, Sparkles, Star, Target, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS, GRADE_LABEL, LEVELS_PER_CHAPTER, chapterById, chaptersOfGrade } from "@/lib/math/chapters";
 import { unlockAudio, playTap } from "@/lib/math/audio";
@@ -16,6 +17,7 @@ import { chapterStarSum, clearedLevels, currentStreak, isChapterUnlocked, isLeve
 import { SKILL_LABEL, attemptSummary, skillRows, isSkillId, oralPace, weakSkills } from "@/lib/math/skills";
 import { downloadText } from "@/lib/download";
 import { cn } from "@/lib/utils";
+import type { Grade, WrongItem } from "@/lib/math/types";
 import { useMath } from "@/store/math";
 import { Mascot } from "./mascot";
 import { LanternCard } from "./lantern-card";
@@ -166,6 +168,8 @@ const bankModes = [
   { id: "taxonomy", label: "图谱题库", icon: LibraryBig },
   { id: "topic", label: "按知识点练", icon: ListChecks },
   { id: "calc", label: "计算专练", icon: Calculator },
+  { id: "compose", label: "自选组卷", icon: SlidersHorizontal },
+  { id: "cards", label: "题卡打印", icon: Printer },
   { id: "games", label: "小游戏", icon: Gamepad2 },
   { id: "journey", label: "闯关路线", icon: MapIcon },
 ] as const;
@@ -187,7 +191,10 @@ export function Map() {
         <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}><Icon size={17} aria-hidden="true" />{label}</button>
       )}
     </div>
-    {mode === "calc" ? <CalcDrill key={s.selectedGrade} grade={s.selectedGrade} /> : mode === "taxonomy" || mode === "games" ?
+    {mode === "calc" ? <CalcDrill key={s.selectedGrade} grade={s.selectedGrade} /> : mode === "compose" || mode === "cards" ?
+      <Suspense fallback={<p className="bank-muted" role="status">正在加载…</p>}>
+        {mode === "compose" ? <ComposePanel key={s.selectedGrade} grade={s.selectedGrade} /> : <PrintCards key={s.selectedGrade} grade={s.selectedGrade} />}
+      </Suspense> : mode === "taxonomy" || mode === "games" ?
       <Suspense fallback={<p className="bank-muted" role="status">正在加载…</p>}>
         {mode === "taxonomy" ? <TaxonomyBank key={s.selectedGrade} grade={s.selectedGrade} /> : <MicroGameRoom />}
       </Suspense> : mode === "topic" ? <>
@@ -230,9 +237,18 @@ export function Map() {
 
 export function Review() {
   const [, refresh] = useState(0);
+  const [filter, setFilter] = useState<"all" | "multi" | "once">("all");
+  const [order, setOrder] = useState<"recent" | "times">("recent");
+  const [chapterFilter, setChapterFilter] = useState("");
   useEffect(() => { const timer = window.setInterval(() => refresh(n => n + 1), 30000); return () => window.clearInterval(timer); }, []);
   const s = useMath();
   const wrong = s.wrong.filter((w) => chapterById(w.chapterId).grade === s.selectedGrade);
+  const timesOf = (w: { times?: number }) => w.times ?? 1;
+  const multiCount = wrong.filter((w) => timesOf(w) >= 2).length;
+  const wrongChapters = [...new Set(wrong.map((w) => w.chapterId))];
+  const activeChapter = wrongChapters.includes(chapterFilter) ? chapterFilter : "";
+  const filtered = wrong.filter((w) => (filter === "all" || (filter === "multi" ? timesOf(w) >= 2 : timesOf(w) === 1)) && (!activeChapter || w.chapterId === activeChapter));
+  const shown = order === "times" ? sortWrong(filtered) : filtered;
   const due = dueReviews(s.reviewData, s.selectedGrade);
   const pending = Object.entries(s.reviewData.schedule).filter(([id]) => s.reviewData.content[id] && chapterById(s.reviewData.content[id].chapterId).grade === s.selectedGrade);
   const nextDue = pending.length ? Math.min(...pending.map(([, state]) => state.dueAt)) : null;
@@ -245,13 +261,24 @@ export function Review() {
     </section>
     <PageHeading eyebrow={`${GRADE_LABEL[s.selectedGrade]} · 把难点变熟悉`} title="错题本" description="先重做原题，再练同考点。原题答对后移出错题本，仍保留在跨天复习队列。" action={wrong.length ? <Button onClick={s.startReview}><RotateCcw />主动再练<ArrowRight /></Button> : undefined} />
     {!wrong.length ? <section className="empty-state"><span className="empty-illustration"><BookOpen size={40} /><Check size={23} /></span><h2>还没有错题，轻装出发。</h2><p>练习里暂时没答对的题，会收进这里。<br />每次弄懂一道，就是一次进步。</p><Button size="lg" onClick={s.startDaily}>去练一组<ArrowRight /></Button></section> : <>
-      <div className="review-summary"><BookOpen size={18} /><span>本年级还有 <strong>{wrong.length}</strong> 道题可以再想想</span></div>
-      <ul className="wrong-list">{wrong.map((w, index) => <li key={w.at + w.prompt} className="wrong-card">
-        <div className="flex items-start gap-3"><span className="question-number">{String(index + 1).padStart(2, '0')}</span><div className="min-w-0 flex-1"><div className="wrong-tags"><span>{chapterById(w.chapterId).name}</span>{isSkillId(w.skill) ? <span>{SKILL_LABEL[w.skill]}</span> : null}</div><h2>{w.prompt}</h2><details className="explanation" onToggle={(event) => { if (event.currentTarget.open) s.revealReview(reviewId(w)); }}><summary>查看答案与解题思路<ChevronRight size={16} /></summary><div className="answer-comparison"><span>上次回答 <b>{w.given}</b></span><span>正确答案 <strong>{w.answer}</strong></span></div><p>{w.explain}</p>{w.trap ? <p className="explanation-tip"><Lightbulb size={15} />{w.trap}</p> : null}</details></div></div>
+      <div className="review-summary"><BookOpen size={18} /><span>本年级还有 <strong>{wrong.length}</strong> 道题可以再想想{multiCount ? `，其中 ${multiCount} 道错过不止一次，可以多看看` : ""}</span></div>
+      <RetryPanelSlot grade={s.selectedGrade} wrong={wrong} />
+      <div className="wrong-filters" role="group" aria-label="筛选错题">
+        <div className="theme-tabs" role="group" aria-label="按错过次数">{([["all", `全部 ${wrong.length}`], ["multi", `错过 2 次以上 ${multiCount}`], ["once", `只错过 1 次 ${wrong.length - multiCount}`]] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}</div>
+        <div className="theme-tabs" role="group" aria-label="排序">{([["recent", "最近的在前"], ["times", "错得多的在前"]] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={order === id} onClick={() => setOrder(id)}>{label}</button>)}</div>
+        {wrongChapters.length > 1 ? <select className="bank-select" aria-label="按知识点筛选" value={activeChapter} onChange={(e) => setChapterFilter(e.target.value)}><option value="">全部知识点</option>{wrongChapters.map((id) => <option key={id} value={id}>{chapterById(id).name}</option>)}</select> : null}
+      </div>
+      {!shown.length ? <p className="bank-empty" role="status">这个筛选下没有题，换一个看看。</p> : null}
+      <ul className="wrong-list">{shown.map((w, index) => <li key={w.at + w.prompt} className="wrong-card">
+        <div className="flex items-start gap-3"><span className="question-number">{String(index + 1).padStart(2, '0')}</span><div className="min-w-0 flex-1"><div className="wrong-tags"><span>{chapterById(w.chapterId).name}</span><span className="wrong-times">错过 {timesOf(w)} 次</span>{isSkillId(w.skill) ? <span>{SKILL_LABEL[w.skill]}</span> : null}</div><h2>{w.prompt}</h2><details className="explanation" onToggle={(event) => { if (event.currentTarget.open) s.revealReview(reviewId(w)); }}><summary>查看答案与解题思路<ChevronRight size={16} /></summary><div className="answer-comparison"><span>上次回答 <b>{w.given}</b></span><span>正确答案 <strong>{w.answer}</strong></span></div><p>{w.explain}</p>{w.trap ? <p className="explanation-tip"><Lightbulb size={15} />{w.trap}</p> : null}</details></div></div>
       </li>)}</ul>
       <div className="review-footer"><p>记录只保存在当前浏览器，换设备前记得备份。</p><ConfirmAction title="清空本年级错题？" description="跨天复习队列仍保留。清空前可在学情页导出备份。" confirmLabel="清空错题" onConfirm={s.clearWrong}><Button variant="ghost">清空本年级错题</Button></ConfirmAction></div>
     </>}
   </div>;
+}
+
+function RetryPanelSlot({ grade, wrong }: { grade: Grade; wrong: WrongItem[] }) {
+  return <Suspense fallback={null}><RetryPanel grade={grade} wrong={wrong} /></Suspense>;
 }
 
 export function Report() {

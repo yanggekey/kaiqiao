@@ -20,6 +20,7 @@ import {
   unlockedChapterIds,
 } from "../lib/math/progress.ts";
 import { randomRng } from "../lib/math/rng.ts";
+import { composeQuestions, makeRetrySet, sortWrong, type ComposeConfig } from "../lib/math/compose.ts";
 import { SKILL_DRILL, inferSkill, isSkillId, touchSkill, type SkillId } from "../lib/math/skills.ts";
 import type { AnswerLog, Grade, PlayKind, Question, Screen, WrongItem } from "../lib/math/types.ts";
 
@@ -54,6 +55,8 @@ type Session = {
   feedback: null | { ok: boolean; given: string };
   retried: boolean;
   skill?: SkillId;
+  /** 自选组卷的设置：结算页“再来一份”按同样设置重新出题。 */
+  custom?: ComposeConfig;
 };
 
 type Duel = {
@@ -120,6 +123,8 @@ type MathState = PersistShape & {
   startTopic: (chapterId: string, advanced?: boolean) => void;
   startUnit: (unitId: string, assessment?: boolean) => void;
   startReview: () => void;
+  startCustom: (config: ComposeConfig) => void;
+  startRetry: (count: number) => void;
   startDuel: () => void;
   startSprint: () => void;
   startDrill: (skill?: SkillId) => void;
@@ -160,7 +165,10 @@ function touchStreak(s: PersistShape): PersistShape {
 }
 
 function pushWrong(list: WrongItem[], item: WrongItem): WrongItem[] {
-  const next = [item, ...list.filter((w) => w.prompt !== item.prompt || w.chapterId !== item.chapterId)];
+  // 同一道题再错：次数在原来的基础上 +1（没记过次数的旧记录按 1 次算）。
+  const prev = list.find((w) => w.prompt === item.prompt && w.chapterId === item.chapterId);
+  const times = Math.min(999, (prev ? (prev.times ?? 1) : 0) + 1);
+  const next = [{ ...item, times }, ...list.filter((w) => w !== prev)];
   return next.slice(0, 40);
 }
 
@@ -483,10 +491,23 @@ export const useMath = create<MathState>((set, get) => ({
     set({
       screen: "play",
       lastStars: 0,
-      session: newSession("review", makeReviewSet(wrong, randomRng())),
+      session: newSession("review", makeReviewSet(sortWrong(wrong), randomRng())),
       duel: null,
       sprintRemain: 0,
     });
+  },
+  startCustom: (config) => {
+    const s = get();
+    const cfg = { ...config, grade: s.selectedGrade };
+    const { questions } = composeQuestions(cfg, gradeWrong(s), randomRng());
+    if (!questions.length) return;
+    set({ screen: "play", lastStars: 0, session: newSession("custom", questions, { custom: cfg }), duel: null, sprintRemain: 0 });
+  },
+  startRetry: (count) => {
+    const wrong = gradeWrong(get());
+    if (!wrong.length) { set({ screen: "review" }); return; }
+    const { questions } = makeRetrySet(wrong, count, randomRng());
+    set({ screen: "play", lastStars: 0, session: newSession("review", questions), duel: null, sprintRemain: 0 });
   },
   startDuel: () => {
     const ids = unlockedChapterIds(get().stars, get().selectedGrade);

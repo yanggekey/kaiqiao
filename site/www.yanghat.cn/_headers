@@ -13,7 +13,7 @@
 # Only hashed application bundles and this versioned cover are immutable.
 /app/assets/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/og-cover-20261029.jpg
+/assets/og-cover-20261203.jpg
   Cache-Control: public, max-age=31536000, immutable
 
 # Unversioned brand/media files: short cache, safe to replace under the same name.

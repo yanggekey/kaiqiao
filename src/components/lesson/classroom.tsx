@@ -30,6 +30,7 @@ import { MicroGameButton, MicroGamePanel } from "./micro-games";
 /** 图谱题库和课堂同属一个按需加载的包（见 screens.ts），离线也能用。 */
 export { MicroGameRoom } from "./micro-games";
 export { TaxonomyBank } from "./taxonomy-bank";
+export { ComposePanel, PrintCards, RetryPanel } from "./print-panels";
 import { AddSubStage, AngleStage, BalanceStage, CircleStage, CylinderStage, DecimalMulStage, FractionStage, GroupShareStage, LawStage, PerimeterAreaStage, type StageProps } from "./stages-math";
 import { CircuitStage, MagnetStage, PendulumStage, ShadowStage } from "./stages-science";
 import { BarChartStage, MakeTenStage, PolyAreaStage } from "./stages-v10";

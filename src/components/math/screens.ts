@@ -9,3 +9,8 @@ export const Classroom = lazy(() => import("@/components/lesson/classroom").then
 export const TaxonomyBank = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.TaxonomyBank })));
 
 export const MicroGameRoom = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.MicroGameRoom })));
+
+// v0.25：自选组卷、口算题卡打印、错题再练卷，同样放进课堂块（离线预缓存按这个块算）。
+export const ComposePanel = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.ComposePanel })));
+export const PrintCards = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.PrintCards })));
+export const RetryPanel = lazy(() => import("@/components/lesson/classroom").then((m) => ({ default: m.RetryPanel })));

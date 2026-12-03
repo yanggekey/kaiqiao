@@ -1,7 +1,7 @@
 {
   "name": "kaiqiao",
   "private": true,
-  "version": "0.24.0",
+  "version": "0.25.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
@@ -9,12 +9,13 @@
     "preview": "vite preview --host 0.0.0.0 --port 5173",
     "mock:ai": "node scripts/mock-ai.mjs",
     "test:ai": "node --test workers/ai/*.test.ts",
-    "test": "node --test src/lib/utils.test.ts src/lib/help-history.test.ts src/lib/help.test.ts src/lib/sw-update.test.ts src/lib/safe-storage.test.ts src/lib/error-reset.test.ts workers/ai/*.test.ts src/lib/math/*.test.ts src/lib/lesson/*.test.ts src/store/*.test.ts workers/metrics/*.test.ts workers/help/*.test.ts scripts/metrics-sql.test.ts scripts/topup-core.test.mjs scripts/topup-switch.test.mjs scripts/contrast.test.mjs scripts/bundle-size.test.mjs scripts/help-pii-copy.test.mjs",
+    "test": "node --test src/lib/utils.test.ts src/lib/help-history.test.ts src/lib/help.test.ts src/lib/sw-update.test.ts src/lib/safe-storage.test.ts src/lib/error-reset.test.ts workers/ai/*.test.ts src/lib/math/*.test.ts src/lib/print/*.test.ts src/lib/lesson/*.test.ts src/store/*.test.ts workers/metrics/*.test.ts workers/help/*.test.ts scripts/metrics-sql.test.ts scripts/topup-core.test.mjs scripts/topup-switch.test.mjs scripts/contrast.test.mjs scripts/bundle-size.test.mjs scripts/help-pii-copy.test.mjs",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test && npm run test:render && npm run build",
     "release": "node scripts/build-grade-pages.mjs && npm run build && node scripts/release.mjs",
     "test:render": "node scripts/check-render.mjs",
     "test:smoke": "node scripts/smoke.mjs",
+    "test:print": "node scripts/check-print.mjs",
     "test:state": "node scripts/state-regression.mjs",
     "test:site": "node scripts/check-site-seo.mjs && node scripts/check-site-cache.mjs && node scripts/check-site-app.mjs && node scripts/check-home-simplify.mjs && node scripts/check-site-pages.mjs && node scripts/check-trust-backup.mjs && node scripts/check-metrics-backend.mjs && node scripts/check-help-backend.mjs && node scripts/check-deploy-guard.mjs && node scripts/check-batch-features.mjs && node scripts/check-storage-blocked.mjs && node scripts/check-error-boundary.mjs && node scripts/check-topup-cls.mjs && node scripts/check-help-timeout.mjs && node scripts/check-help-pii.mjs && node scripts/check-csp.mjs && node scripts/check-offline-classroom.mjs && node scripts/check-sw-update.mjs",
     "deploy:site": "node scripts/deploy-site.mjs",

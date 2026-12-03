@@ -37,6 +37,8 @@ export type WrongItem = {
   mode?: InputMode;
   choices?: string[];
   keypad?: KeypadKind;
+  /** 这道题在错题本里累计错过几次（缺省按 1 次；v0.25 起记录，只存本机）。 */
+  times?: number;
 };
 
 export type AnswerLog = {
@@ -57,6 +59,6 @@ export type SkillStat = {
   sumMs: number;
 };
 
-export type PlayKind = "topic" | "unit" | "campaign" | "daily" | "review" | "duel" | "sprint" | "drill";
+export type PlayKind = "topic" | "unit" | "campaign" | "daily" | "review" | "duel" | "sprint" | "drill" | "custom";
 
 export type Screen = "class" | "learn" | "home" | "map" | "play" | "result" | "review" | "duel" | "report";
