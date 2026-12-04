@@ -53,7 +53,8 @@ if(paySource){
 }
 const topup=await read('topup/index.html');assert.match(topup,/<meta name="robots" content="noindex">/);
 assert.doesNotMatch(topup,/wechat-pay-qr|class="pay-qr"/);
-for(const text of ['请家长操作','小朋友不要自己付款','付款备注填订单号','点数目前还没有可消费的功能','不在备份文件里','懂技术的人能改本机数字','以实际付款与对账为准','充值暂未开放，免费练习不需要付费；已付款的家长可联系客服全额退款。','1–50','点数暂时还不能使用，功能上线前请按需充值；兑换前可联系客服全额退款'])assert.ok(topup.includes(text),text);
+for(const text of ['请家长操作','小朋友不要自己付款','付款备注填订单号','点数目前还没有可消费的功能','懂技术的人能改本机数字','以实际付款与对账为准','充值暂未开放，免费练习不需要付费；已付款的家长可联系客服全额退款。','1–50','点数暂时还不能使用，功能上线前请按需充值；兑换前可联系客服全额退款'])assert.ok(topup.includes(text),text);
+assert.match(topup,/点数和充值订单只保存在本机浏览器，会随练习空间的「备份与恢复」一起导出/);
 assert.equal(await read('topup-open.js'),`// Baked from TOPUP_OPEN at release. Unset closes payment. Only the exact string true opens it.\nexport default ${publishedOpen};\n`);
 assert.match(await read('_headers'),/\/assets\/wechat-pay-qr\.png\n  Cache-Control: no-cache/);
 assert.doesNotMatch(topup,/1–200/);
@@ -62,6 +63,41 @@ assert.match(await read('index.html'),/href="\/topup">家长充值/);
 assert.match(await read('pelican.css'),/prefers-reduced-motion:reduce/);
 const artwork=await read('assets/pelican.svg');for(const name of ['index.html','404.html'])assert.ok((await read(name)).includes(artwork));
 const publicConfig=await read('topup-config.js');const jwk=JSON.parse(publicConfig.slice(publicConfig.indexOf('export default ')+15).replace(/;\s*$/,''));assert.deepEqual(Object.keys(jwk.publicKeyJwk).sort(),['crv','kty','x','y']);assert.equal(jwk.publicKeyJwk.crv,'P-256');
+const jwkKinds = new Set(['EC', 'OKP', 'RSA']);
+const privateParameter = /^[A-Za-z0-9_-]{43,}$/;
+const literalKind = /(?:^|[,{])\s*(?:"kty"|'kty'|kty)\s*:\s*(["'])(?:EC|OKP|RSA)\1/;
+const literalPrivate = /(?:^|[,{])\s*(?:"d"|'d'|d)\s*:\s*(["'])[A-Za-z0-9_-]{43,}\1/;
+
+function jsonHasPrivateJwk(value) {
+  if (!value || typeof value !== 'object') return false;
+  if (jwkKinds.has(value.kty) && typeof value.d === 'string' && privateParameter.test(value.d)) return true;
+  return Object.values(value).some(jsonHasPrivateJwk);
+}
+
+function hasPrivateJwk(source) {
+  try {
+    return jsonHasPrivateJwk(JSON.parse(source));
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+  }
+  // Bundled JS and inline snippets may use unquoted members or single quotes.
+  // Match both fields within one object literal, ignoring ordinary fields such as "d":null.
+  if (!literalPrivate.test(source)) return false;
+  for (const [object] of source.matchAll(/\{[^{}]*\}/g)) {
+    if (literalKind.test(object) && literalPrivate.test(object)) return true;
+  }
+  return false;
+}
+
+const syntheticScalar = 'A'.repeat(42) + 'Q';
+const syntheticPrivate = { kty: 'EC', crv: 'P-256', x: '_'.repeat(43), y: '-'.repeat(43), d: syntheticScalar };
+assert.equal(hasPrivateJwk(JSON.stringify({ keys: [syntheticPrivate] })), true, '应拦住 JSON 里的合成私钥参数');
+assert.equal(hasPrivateJwk("export default {kty:'EC',crv:'P-256',d:'" + syntheticScalar + "'};"), true, '应拦住生成脚本里的合成私钥参数');
+assert.equal(hasPrivateJwk(JSON.stringify({ a: 2, b: 3, c: 8, d: null })), false, '应允许比例题的未知数 d');
+assert.equal(hasPrivateJwk('const lesson={a:2,b:3,c:8,"d":null};'), false, '应允许打包后的比例题');
+assert.equal(hasPrivateJwk(publicConfig), false, '应允许站点公钥配置');
+console.log('PASS private JWK scan: synthetic parameters rejected, public key and ratio problem accepted');
+
 // Inspect source and generated artifacts, including ignored files, but never environment files,
 // dependencies, Git internals, or local Wrangler state. Only assert, never print matching contents.
 let inspected=0;
@@ -71,7 +107,7 @@ async function inspect(dir){for(const entry of await readdir(dir,{withFileTypes:
   assert.ok(!/\.jwk$|^private-key/.test(entry.name),`Issuer file must be outside repository: ${file}`);
   if(entry.isDirectory())await inspect(file);
   else if(/\.(?:m?js|tsx?|json|webmanifest|html|css|svg|md)$/.test(entry.name)){
-    const source=await readFile(file,'utf8');assert.ok(!/"d"\s*:/.test(source),`Private JWK field forbidden: ${file}`);inspected++;
+    const source=await readFile(file,'utf8');assert.ok(!hasPrivateJwk(source),`Private JWK field forbidden: ${file}`);inspected++;
   }
 }}
 await inspect('.');
@@ -96,14 +132,22 @@ try{
     return route.continue();
   });
   const sign=await testSigner(context),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(server.base);assert.ok(await page.locator('.pelican').isVisible());
+  await page.goto(server.base);
+  const homeMascot=page.locator('.hero .pelican');
+  await homeMascot.waitFor({state:'attached'});
+  assert.ok(await homeMascot.isHidden(), '首页吉祥物应保持隐藏');
   assert.ok(await page.locator('#install-hint').isVisible());
   await page.evaluate(()=>{window.installCalls=0;const event=new Event('beforeinstallprompt',{cancelable:true});event.prompt=async()=>{window.installCalls++;};window.dispatchEvent(event);});
   assert.equal(await page.evaluate(()=>window.installCalls),0);await page.locator('[data-install]').click();assert.equal(await page.evaluate(()=>window.installCalls),1);
   await page.locator('[data-dismiss]').click();await page.reload();assert.ok(await page.locator('#install-hint').isHidden());
   assert.equal(await page.evaluate(()=>localStorage.getItem('kaiqiao.install-dismissed')),'true');
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const part of ['.pelican-body','.pelican-eye','.pelican-stars'])assert.equal(await page.locator(part).evaluate(el=>getComputedStyle(el).animationName),'none');
+  const animatedParts=['.pelican-body','.pelican-eye','.pelican-stars'];
+  for(const part of animatedParts)assert.equal(await homeMascot.locator(part).evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal((await page.goto(server.base+'/__missing-pelican-check__')).status(),404);
+  const errorMascot=page.locator('.pelican');
+  await errorMascot.waitFor();
+  for(const part of animatedParts)assert.equal(await errorMascot.locator(part).evaluate(el=>getComputedStyle(el).animationName),'none');
   await page.goto(server.base+'/?practice=1');assert.ok(await page.locator('#install-hint').isHidden());
   const shots=process.env.ARTIFACT_DIR||path.join(os.tmpdir(),'kaiqiao-topup-shots');await mkdir(shots,{recursive:true});
   const closed=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});

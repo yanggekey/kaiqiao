@@ -98,9 +98,10 @@ export function PrintCards({ grade }: { grade: Grade }) {
   const [columns, setColumns] = useState<2 | 3>(2);
   const [roomy, setRoomy] = useState(grade >= 4);
   const [nonce, setNonce] = useState(0);
-  const sheet = useMemo(() => buildCalcSheet({ grade, kinds: kinds.length ? kinds : kindsAll, count, columns, workSpace: roomy, rng: randomRng() }),
+  // 排版参数在渲染时应用，避免只改版式也重新出题。
+  const generatedSheet = useMemo(() => buildCalcSheet({ grade, kinds: kinds.length ? kinds : kindsAll, count }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [grade, kinds, count, columns, roomy, nonce]);
+    [grade, kinds, kindsAll, count, nonce]);
   const toggle = (k: CalcKind) => setKinds((cur) => cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]);
   return <div className="compose-panel">
     <p className="gentle-note">打印口算题卡：题目由全览自带的出题器现场生成，每次都不一样，不联网、不收费，也不上传任何东西。</p>
@@ -111,7 +112,7 @@ export function PrintCards({ grade }: { grade: Grade }) {
     <Chips label="题量" value={count} options={SHEET_COUNTS} onChange={setCount} fmt={(n) => `${n} 道`} />
     <Chips label="每行" value={columns} options={[2, 3] as const} onChange={setColumns} fmt={(n) => `${n} 题`} />
     <div className="compose-row"><span className="compose-label">笔算空间</span><div className="theme-tabs"><button type="button" aria-pressed={roomy} onClick={() => setRoomy((v) => !v)}>每题多留一些空白</button></div></div>
-    <SheetPrint sheet={sheet} onRegenerate={() => setNonce((n) => n + 1)} />
+    <SheetPrint sheet={{ ...generatedSheet, columns, workSpace: roomy }} onRegenerate={() => setNonce((n) => n + 1)} />
   </div>;
 }
 

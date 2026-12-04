@@ -1,6 +1,6 @@
 # 全览数学
 
-当前版本：**v0.25.0**。对外产品名为「全览数学」。仓库名已改为 quanlan，内部标识仍为 kaiqiao；历史名称「开窍」「开窍数学」的许可说明见下方。
+当前版本：**v0.25.1**。对外产品名为「全览数学」。仓库名已改为 quanlan，内部标识仍为 kaiqiao；历史名称「开窍」「开窍数学」的许可说明见下方。
 
 适合家长陪练的小学数学网页工具。先选年级，再完成一组练习；答错时看解析、做同考点巩固，最后导出学情。
 
@@ -19,6 +19,8 @@
 正式入口：[全览数学在线练习](https://www.yanghat.cn/?practice=1) · [全览数学主站](https://www.yanghat.cn)
 
 第一次使用请看[使用指南](USAGE.md)：按年级选择题库或互动课，三年级可从理解实验室开始；包含操作、计分、备份迁移和问题反馈方法。
+
+GitHub 的 v0.25.1 源码归档附带同版本的公开静态产物。将归档中的 `site/www.yanghat.cn/` 作为本地 HTTP 服务根目录，打开 `/?practice=1` 即可练习。
 
 离线使用：直接打开单文件版 `site/www.yanghat.cn/app/offline.html`（也可在本地 `npm run release` 后取 `docs/offline.html`，两者相同）。也可以把 `docs/` 部署到静态网页服务，访问 `index.html`。旧版下载包不会自动升级。
 
@@ -63,7 +65,7 @@ npm run test:state  # 单独运行题目生命周期与 AI 竞态回归（同样
 - `scripts/smoke.mjs`：浏览器冒烟测试，CI 每次运行；包含 `scripts/state-regression.mjs` 的状态回归。
 - `src/store/math.ts`：练习状态、年级和结算。
 - `src/components/math/`：首页、练习、错题、学情及电脑/手机自适应界面。
-- `docs/`：`npm run release` 在本地生成的可部署产物，与已提交的 `site/www.yanghat.cn/app/` 完全相同，已加入 `.gitignore`，不再入库。
+- `docs/`：`npm run release` 在本地生成的应用文件，已加入 `.gitignore`。提交的 `site/www.yanghat.cn/app/` 另外保留旧版带哈希的资源，用于继续响应这些资源的旧链接。
 - `reports/`：验收报告。截图（`*.png`）不入库，作为 PR 附件上传。
 
 ## 发布
@@ -71,6 +73,17 @@ npm run test:state  # 单独运行题目生命周期与 AI 竞态回归（同样
 `npm run build` 将完整 dist 同步到 `site/www.yanghat.cn/app/`，这是内部资源目录，不是对外入口。相对 Vite base 支持内嵌 `/app/`、docs 与离线包。顶层打开 `/app/` 会回到 `/?practice=1` 并保留课程参数。`npm run release` 生成离线文件和 Service Worker 后再次同步。发布上传整个 `site/www.yanghat.cn/` 到 **yanghat-cn Direct Upload**，包含主页和 `/app/`；不要把 app 或 docs 当成主站根目录。
 
 统计、AI 客服、充值开关、部署护栏和旧域名等管理员操作见 [site/README.md](site/README.md)。
+
+### 从发布标签重新构建
+
+GitHub 的自动 ZIP 没有 `.git`，可直接使用内附的静态站点和单文件离线页。发布清单通过 Git 索引列出源文件，重新构建请克隆对应标签。
+
+```bash
+git clone --branch v0.25.1 --single-branch https://github.com/yanggekey/quanlan.git
+cd quanlan
+npm ci
+TOPUP_OPEN=false npm run release
+```
 
 ### 上线步骤（PR 合并后）
 

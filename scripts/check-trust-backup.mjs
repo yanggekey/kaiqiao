@@ -1,7 +1,8 @@
 // 验证主站对外入口是 /?practice=1：地址栏不出现 /app/，练习用同域 iframe 内嵌 /app/。
 import { mkdir } from 'node:fs/promises';
-import { readPracticeBackup } from '../src/lib/math/practice-backup.ts';
+import { PRACTICE_KEYS, readPracticeBackup } from '../src/lib/math/practice-backup.ts';
 import assert from 'node:assert/strict';
+import { STORAGE_KEY } from '../site/www.yanghat.cn/topup-core.js';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -39,6 +40,11 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
+// 合成的本机记录：包含余额、未兑换订单和已兑换标记，无真实支付数据。
+const topup = { balance: 300, orders: [
+  { id: 'KQ2345', points: 300, payableFen: 301, createdAt: 1790000000000, redeemed: true },
+  { id: 'KQ6789', points: 200, payableFen: 205, createdAt: 1790000000001, redeemed: false },
+] };
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
@@ -75,14 +81,19 @@ try {
     await app.getByRole('dialog').getByRole('button', { name: '结束练习', exact: true }).click();
     await app.getByRole('button', { name: '学情', exact: true }).click();
     await app.getByRole('heading', { name: '学习小结' }).waitFor();
-    const read = () => frame.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /^(kaiqiao\.save\.v1$|kaiqiao\.review\.|kaiqiao-class-log$|kaiqiao-activity$)/.test(k)).map(k => [k, JSON.parse(localStorage.getItem(k))])));
+    await frame.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: STORAGE_KEY, value: topup });
+    const read = () => frame.evaluate((topupKey) => Object.fromEntries(Object.keys(localStorage).filter(k => k === topupKey || /^(kaiqiao\.save\.v1$|kaiqiao\.review\.|kaiqiao-class-log$|kaiqiao-activity$)/.test(k)).map(k => [k, JSON.parse(localStorage.getItem(k))])), STORAGE_KEY);
     const before = await read();
     assert.equal(before['kaiqiao.save.v1'].stats.answered, 3);
     const downloading = page.waitForEvent('download'); await app.getByRole('button', { name: '导出备份', exact: true }).click();
     const download = await downloading; assert.match(download.suggestedFilename(), /^全览数学练习备份-\d{8}-\d{4}\.json$/);
     const file = await download.path(), raw = await readFile(file, 'utf8');
     const parsed = readPracticeBackup(raw); assert.equal(parsed.data.stats.answered, 3);
-    assert.equal(JSON.parse(raw).origin, base);
+    const envelope = JSON.parse(raw);
+    assert.equal(envelope.origin, base);
+    assert.deepEqual(Object.keys(envelope.data).sort(), [...PRACTICE_KEYS].sort());
+    assert.deepEqual(envelope.topup, topup, '导出的顶层 topup 应完整保存余额、订单和兑换标记');
+    assert.deepEqual(parsed.extras.topup, topup);
     await app.locator('#backup-title').scrollIntoViewIfNeeded();
     await page.screenshot({ path: `reports/trust-shots/report-${width}.png` });
     await frame.evaluate(() => localStorage.clear());
@@ -105,7 +116,9 @@ try {
     const after = await read();
     for (const [key, value] of Object.entries(before)) assert.deepEqual(after[key], value, key);
     assert.equal(after['kaiqiao.save.v1'].stats.answered, 3);
-    const oldPayload = { app: 'kaiqiao', format: 1, exportedAt: '2026-10-29T00:00:00.000Z', data: parsed.data, extras: parsed.extras };
+    assert.deepEqual(after[STORAGE_KEY], topup, '确认导入后应恢复充值记录');
+    const { classLog, activity, review } = parsed.extras;
+    const oldPayload = { app: 'kaiqiao', format: 1, exportedAt: '2026-10-29T00:00:00.000Z', data: parsed.data, extras: { classLog, activity, review } };
     await input.setInputFiles({ name: '旧格式备份.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(oldPayload)) });
     await app.getByRole('button', { name: '确认替换并恢复' }).click();
     await app.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click();
@@ -148,7 +161,7 @@ try {
     assert.deepEqual(external, []); assert.deepEqual(dialogs, []);
     assertSameOriginMetrics(events, base);
     assert.ok(events.some(event => JSON.parse(event.body).event === 'backup_export_click'), '导出备份点击应发往同源 /e，载荷仍只有 v/event/grade/count');
-    console.log(`PASS ${width}: 首页/练习/学情零非同源请求；3题导出→清空→取消不写入→确认恢复五键；旧format:1确认/取消/坏数据/写入失败回滚；坏文件提示；无原生 dialog/溢出；反馈 subject 正确`);
+    console.log(`PASS ${width}: 首页/练习/学情零非同源请求；3题导出→清空→取消不写入→确认恢复五键及合成余额/订单；旧format:1保留本机充值记录，确认/取消/坏数据/写入失败回滚；坏文件提示；无原生 dialog/溢出；反馈 subject 正确`);
     await context.close();
   }
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }

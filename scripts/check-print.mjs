@@ -35,6 +35,51 @@ async function open(viewport, storage) {
 const pdfPages = async (page) => (await page.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g)?.length ?? 0;
 const display = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? getComputedStyle(e).display : 'missing'; }, sel);
 
+async function captureCard(page, root) {
+  return page.locator(root).evaluate((card) => {
+    const text = (selector) => card.querySelector(selector).textContent.trim();
+    const allText = (selector) => [...card.querySelectorAll(selector)].map((el) => el.textContent.trim());
+    return {
+      questionId: text('.sheet-questions .sheet-id'),
+      answerId: text('.sheet-answers .sheet-id'),
+      questions: allText('.sheet-questions .sheet-item'),
+      answers: allText('.sheet-answers .sheet-key li'),
+    };
+  });
+}
+
+async function checkPrintCopies(page, columns, roomy) {
+  const preview = '.sheet-preview';
+  const copy = '.print-root';
+  const content = await captureCard(page, preview);
+  assert.match(content.questionId, /^卷号 [A-Z2-9]{4}$/);
+  assert.equal(content.questionId, content.answerId);
+  assert.equal(content.questions.length, 20);
+  assert.equal(content.answers.length, 20);
+  for (const root of [preview, copy]) {
+    const grid = page.locator(`${root} .sheet-grid`);
+    assert.equal(await grid.evaluate((el, n) => el.classList.contains(`cols-${n}`), columns), true);
+    assert.equal(await grid.evaluate((el) => el.classList.contains('roomy')), roomy);
+  }
+  await page.emulateMedia({ media: 'print' });
+  try {
+    for (const [label, part] of [['打印题卡', 'sheet'], ['打印答案页', 'answers'], ['题卡 + 答案页', 'both']]) {
+      const before = await page.evaluate(() => window.printCalls);
+      await page.getByRole('button', { name: label, exact: true }).click();
+      assert.equal(await page.evaluate(() => window.printCalls), before + 1, label);
+      assert.equal(await page.locator('body').getAttribute('data-print'), part);
+      assert.equal(await page.locator(`${copy} .sheet-questions`).isVisible(), part !== 'answers');
+      assert.equal(await page.locator(`${copy} .sheet-answers`).isVisible(), part !== 'sheet');
+      assert.deepEqual(await captureCard(page, copy), content, `${label}：打印副本与预览一致`);
+      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      assert.equal(await page.locator('body').getAttribute('data-print'), null);
+    }
+  } finally {
+    await page.emulateMedia({ media: 'screen' });
+  }
+  return content;
+}
+
 try {
   // 1. 口算题卡
   {
@@ -77,6 +122,51 @@ try {
     ok('换题量、列数、换一份');
     await done();
   }
+  // 改版式时，预览和打印应保留同一份卷；主动换卷时则应生成新卷。
+  const layoutFailures = [];
+  for (const [width, height] of [[1280, 900], [390, 844]]) {
+    const { page, done } = await open({ width, height }, { 'kaiqiao.save.v1': JSON.stringify({ ...save, selectedGrade: 4, wrong: [] }) });
+    await page.addInitScript(() => {
+      // 可复现两次抽题，并避免随机卷号碰巧重复。
+      let seed = 5245154;
+      Math.random = () => {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      window.printCalls = 0;
+      window.print = () => { window.printCalls += 1; };
+    });
+    await page.goto(BASE);
+    await page.getByRole('button', { name: '题库' }).first().click();
+    await page.getByRole('button', { name: '题卡打印' }).click();
+    await page.locator('.print-root').waitFor({ state: 'attached' });
+
+    const original = await checkPrintCopies(page, 2, true);
+    await page.getByRole('button', { name: '3 题', exact: true }).click();
+    const wider = await checkPrintCopies(page, 3, true);
+    await page.getByRole('button', { name: '每题多留一些空白', exact: true }).click();
+    const tighter = await checkPrintCopies(page, 3, false);
+    for (const [label, before, after] of [['只改列数', original, wider], ['只切换笔算留白', wider, tighter]]) {
+      const questionsChanged = before.questions.filter((text, i) => text !== after.questions[i]).length;
+      const answersChanged = before.answers.filter((text, i) => text !== after.answers[i]).length;
+      const report = `${width}px ${label}：${before.questionId} → ${after.questionId}，变更题目 ${questionsChanged}/20、答案 ${answersChanged}/20，预览与三种打印副本一致`;
+      if (before.questionId !== after.questionId || before.answerId !== after.answerId || questionsChanged || answersChanged) {
+        layoutFailures.push(report);
+        console.error(`✗ ${report}`);
+      } else {
+        ok(report);
+      }
+    }
+
+    await page.getByRole('button', { name: '换一份', exact: true }).click();
+    const replaced = await checkPrintCopies(page, 3, false);
+    assert.notEqual(replaced.questionId, tighter.questionId);
+    assert.notDeepEqual(replaced.questions, tighter.questions);
+    assert.notDeepEqual(replaced.answers, tighter.answers);
+    ok(`${width}px 换一份：${tighter.questionId} → ${replaced.questionId}，题目和答案更新，预览与三种打印副本一致`);
+    await done();
+  }
+  assert.deepEqual(layoutFailures, [], '改版式不应更换题目、答案或卷号');
   // 2. 自选组卷
   {
     const { page, done } = await open({ width: 390, height: 844 }, { 'kaiqiao.save.v1': JSON.stringify(save) });
